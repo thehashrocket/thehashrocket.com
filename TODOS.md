@@ -169,12 +169,12 @@
 - **Context:** Deferred from expansion proposal #7 (2026-04-10). Add only if creative/agency audience feedback suggests it.
 
 ### CMS Integration (Phase 3)
-- **What:** Migrate blog from MDX files to a headless CMS (Sanity, Contentful, or similar)
+- **What:** Migrate blog posts from repo files to a headless CMS (Sanity, Contentful, or similar)
 - **Why:** Better authoring experience if blog grows beyond ~10 posts or if non-dev collaborators need to publish
 - **Effort:** M (CC: ~45 min) | **Priority:** P3
-- **Depends on:** Blog launched, 10+ posts written, pain point validated
+- **Depends on:** Blog launched (v0.11.0.0, /writing), 10+ posts written, pain point validated
 - **Risk:** Vendor lock-in, hosting cost, another dependency to maintain
-- **Context:** MDX-in-repo is the right choice for v1 (simple, no dependencies). Revisit if content velocity demands it.
+- **Context:** /writing launched with posts as typed data in `lib/posts.ts` (like `lib/case-studies.ts`), which keeps copy under `test/claims.test.ts`. The owner's plan: move to MDX in the repo at three or more posts, and only consider a CMS after that if content velocity demands it.
 
 ## Completed
 
