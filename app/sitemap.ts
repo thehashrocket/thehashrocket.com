@@ -1,7 +1,13 @@
 import type { MetadataRoute } from "next";
 import { locationSlugs } from "@/lib/locations";
 import { caseStudySlugs } from "@/lib/case-studies";
+import { getPostsByDate } from "@/lib/posts";
 import { OFFER_ROUTES, OFFER_ROUTE_UPDATED } from "@/lib/site";
+
+/** The /writing index changes when a post is added, so it takes the newest post's date. */
+function latestPostDate(): string {
+  return getPostsByDate()[0].date;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.jasonshultz.com";
@@ -23,6 +29,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
+  const writingEntries: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/writing`, lastModified: latestPostDate(), changeFrequency: "monthly", priority: 0.6 },
+    ...getPostsByDate().map((post) => ({
+      url: `${baseUrl}/writing/${post.slug}`,
+      lastModified: post.date,
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+  ];
+
   const offerEntries: MetadataRoute.Sitemap = OFFER_ROUTES.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: OFFER_ROUTE_UPDATED[route],
@@ -37,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...locationEntries,
     { url: `${baseUrl}/about`, lastModified: "2025-01-01", changeFrequency: "monthly", priority: 0.6 },
     ...offerEntries,
+    ...writingEntries,
     { url: `${baseUrl}/lab`, lastModified: "2026-11-04", changeFrequency: "monthly", priority: 0.4 },
     { url: `${baseUrl}/contact`, lastModified: "2025-01-01", changeFrequency: "yearly", priority: 0.5 },
   ];

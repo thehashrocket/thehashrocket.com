@@ -1,5 +1,6 @@
 import { caseStudySlugs } from "@/lib/case-studies";
 import { locationSlugs } from "@/lib/locations";
+import { postSlugs } from "@/lib/posts";
 
 const KNOWN_SOURCES = new Set<string>([
   "home",
@@ -17,6 +18,7 @@ const KNOWN_SOURCES = new Set<string>([
   "referral",
   ...locationSlugs,
   ...caseStudySlugs.map((slug) => `work-${slug}`),
+  ...postSlugs.map((slug) => `writing-${slug}`),
 ]);
 
 /**

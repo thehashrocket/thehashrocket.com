@@ -17,6 +17,18 @@ test("Locations moved from the top nav to the footer", async ({ page }) => {
   await expect(footer.getByRole("link", { name: "Locations" })).toBeVisible();
 });
 
+test("Writing is reachable from the footer and lists its posts", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Footer navigation" }).getByRole("link", { name: "Writing" }).click();
+  await expect(page).toHaveURL(/\/writing$/);
+  await page.getByRole("link", { name: "Automate the boring job first" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Automate the boring job first");
+  await expect(page.getByRole("link", { name: "Pick your first automation (PDF)" })).toHaveAttribute(
+    "href",
+    "/pick-your-first-automation.pdf",
+  );
+});
+
 test("the Manteca page renders three studies", async ({ page }) => {
   await page.goto("/locations/manteca-tracy-lathrop");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Manteca");

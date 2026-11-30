@@ -10,6 +10,7 @@ const internalLinks = [
   { href: "/care-plan", label: "Care plan" },
   { href: "/print-shops", label: "Print shops" },
   { href: "/talks", label: "Talks" },
+  { href: "/writing", label: "Writing" },
   { href: "/locations", label: "Locations" },
   { href: "/contact", label: "Contact" },
 ];
