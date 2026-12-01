@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.11.0.0] - 2026-11-30
+
+### Added
+- A Writing section at /writing, linked from the site footer. It lists each post with its date and a one-line summary.
+- The first post, "Automate the boring job first", at /writing/automate-the-boring-job-first. It tells how Jason's own timesheet automation logged 1.9 hours for an 11.6-hour day, and the rules he now builds every client automation by. It ends with a link to the worksheet and a "Book a 20-minute call" button.
+- A shared post on LinkedIn or elsewhere shows the post's own title, summary and preview image, not the site's default card.
+- The /talks page now shows the talk abstract organizers can paste into their event listing, and a download link for the one-page "Pick your first automation" worksheet.
+- Calls booked from the post are tagged with the post they came from, so you can see which post brought someone in.
+
 ## [0.10.4.0] - 2026-11-16
 
 ### Changed

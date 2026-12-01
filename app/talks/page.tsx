@@ -9,7 +9,7 @@ import { accentLink, eyebrow, heroFact, inlineLink, section, sectionHeading } fr
 import { talkFormat, talkScope } from "@/lib/offer-content";
 import { TALK_MINUTES_MAX, TALK_MINUTES_MIN } from "@/lib/offers";
 import { getContactHref } from "@/lib/site";
-import { TALK_TAKEAWAYS, TALK_TITLE } from "@/lib/talk";
+import { TALK_ABSTRACT, TALK_TAKEAWAYS, TALK_TITLE, WORKSHEET } from "@/lib/talk";
 
 const SOURCE = "talks";
 const ASK_LABEL = "Ask about a date";
@@ -91,6 +91,21 @@ export default function TalksPage() {
             <Link href={contactHref} className={inlineLink}>
               Ask about one →
             </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className={section}>
+        <div className="mx-auto max-w-[720px]">
+          <h2 className={sectionHeading}>Talk abstract</h2>
+          <p className="mt-6 text-lg leading-relaxed text-[var(--text-secondary)]">
+            <strong className="font-semibold text-[var(--text-primary)]">{TALK_ABSTRACT.lead}</strong>{" "}
+            {TALK_ABSTRACT.body}
+          </p>
+          <p className="mt-8 text-lg leading-relaxed">
+            <a href={WORKSHEET.href} download className={inlineLink}>
+              {WORKSHEET.label} (PDF)
+            </a>
           </p>
         </div>
       </section>

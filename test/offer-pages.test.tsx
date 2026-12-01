@@ -338,6 +338,19 @@ describe("/talks", () => {
     expect(headings[1]).toBe("H2");
   });
 
+  // Value: protects=/talks shows the program abstract organizers paste, and a download link to the worksheet PDF;
+  //   fails_when=the abstract section or the worksheet link is dropped, or the link loses download or its href;
+  //   why_new=#131 adds both and the /talks tests above assert neither; seam=none;
+  //   no_claim=the PDF's content (routes.test.ts checks the file exists in public/)
+  it("gives organizers the abstract and the worksheet download", () => {
+    const { container, text } = renderPage(TalksPage);
+    expect(text).toContain(`${talk.TALK_ABSTRACT.lead} ${talk.TALK_ABSTRACT.body}`);
+    const worksheet = [...container.querySelectorAll("a")].filter((a) => a.getAttribute("href") === talk.WORKSHEET.href);
+    expect(worksheet).toHaveLength(1);
+    expect(worksheet[0].hasAttribute("download")).toBe(true);
+    expect(worksheet[0].textContent).toBe(`${talk.WORKSHEET.label} (PDF)`);
+  });
+
   it("asks about a date first, with booking as the secondary action", () => {
     vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", "https://example.com/me");
     const on = renderPage(TalksPage).container;

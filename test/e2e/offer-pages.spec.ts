@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { OFFER_ROUTES } from "../../lib/site";
+import { postSlugs } from "../../lib/posts";
 import { TALK_TITLE } from "../../lib/talk";
 
 // No WebGL: lib/webgl.ts sees a null context and the site falls back to static.
@@ -174,6 +175,19 @@ for (const { path, firstScreen, localLine } of pages) {
 //   why_new=no test requests any opengraph-image route, and /talks adds a new one; seam=none;
 //   no_claim=how the card looks or whether the title fits the 1200×630 frame
 for (const path of OFFER_ROUTES) {
+  test(`${path} serves its Open Graph image`, async ({ request }) => {
+    const response = await request.get(`${path}/opengraph-image`);
+    expect(response.status(), path).toBe(200);
+    expect(response.headers()["content-type"], path).toBe("image/png");
+    expect((await response.body()).length, path).toBeGreaterThan(1000);
+  });
+}
+
+// Value: protects=/writing and each post serve their share card as a PNG; fails_when=a writing opengraph-image throws
+//   (font load, a post field it reads, its generateStaticParams) and link previews fall back to nothing;
+//   why_new=writing-pages.test.tsx disclaims rendering and the loop above covers OFFER_ROUTES only; seam=none;
+//   no_claim=how the card looks or whether a long summary fits the 1200×630 frame
+for (const path of ["/writing", ...postSlugs.map((slug) => `/writing/${slug}`)]) {
   test(`${path} serves its Open Graph image`, async ({ request }) => {
     const response = await request.get(`${path}/opengraph-image`);
     expect(response.status(), path).toBe(200);

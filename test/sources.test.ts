@@ -24,11 +24,12 @@ describe("normalizeSource", () => {
       "referral",
       ...locationSlugs,
       ...caseStudySlugs.map((slug) => `work-${slug}`),
+      "writing-automate-the-boring-job-first",
     ];
     for (const source of emitted) expect(normalizeSource(source), source).toBe(source);
 
     // A repeated ?source=a&source=b arrives as an array
-    const rejected = [undefined, null, 7, ["home", "work"], "", "HOME", "work-nope", "constructor", "home\r\nBcc: x"];
+    const rejected = [undefined, null, 7, ["home", "work"], "", "HOME", "work-nope", "constructor", "home\r\nBcc: x", "writing-nope"];
     for (const value of rejected) expect(normalizeSource(value)).toBeUndefined();
   });
 });

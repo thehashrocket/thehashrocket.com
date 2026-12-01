@@ -15,8 +15,10 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
-/** True when app/ has a page for this path, allowing dynamic [segment] folders. */
+/** True when app/ has a page for this path (allowing dynamic [segment] folders), or public/ serves a file there. */
 function routeExists(pathname: string): boolean {
+  const publicFile = join("public", pathname);
+  if (existsSync(publicFile) && statSync(publicFile).isFile()) return true;
   const segments = pathname.split("/").filter(Boolean);
   let dirs = ["app"];
   for (const segment of segments) {
@@ -57,6 +59,10 @@ describe("internal links", () => {
     expect(routeExists("/work/print-portal")).toBe(true);
     expect(routeExists("/talks")).toBe(true);
     expect(routeExists("/care-plan")).toBe(true);
+    expect(routeExists("/writing")).toBe(true);
+    expect(routeExists("/writing/automate-the-boring-job-first")).toBe(true);
+    expect(routeExists("/images/jason-shultz.jpg")).toBe(true);
     expect(routeExists("/maintenance-plan")).toBe(false);
+    expect(routeExists("/images")).toBe(false);
   });
 });

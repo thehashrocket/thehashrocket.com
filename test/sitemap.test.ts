@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { caseStudySlugs } from "../lib/case-studies";
 import { locationSlugs } from "../lib/locations";
+import { postSlugs, posts } from "../lib/posts";
 import sitemap from "../app/sitemap";
 import { OFFER_ROUTES, OFFER_ROUTE_UPDATED } from "../lib/site";
 
@@ -17,6 +18,18 @@ describe("sitemap", () => {
   it("includes all location slugs", () => {
     for (const slug of locationSlugs) {
       expect(urls).toContain(`https://www.jasonshultz.com/locations/${slug}`);
+    }
+  });
+
+  // Value: protects=the /writing index is dated by its newest post, each post by its own date;
+  //   fails_when=the index date is hardcoded or picks the oldest post, or a post entry drops its date;
+  //   why_new=the index entry's lastModified was unasserted; seam=none; no_claim=crawlers re-fetch on that date
+  it("includes /writing and every post, dated by its publish date", () => {
+    const newest = postSlugs.map((slug) => posts[slug].date).sort().at(-1);
+    expect(entries.find((e) => e.url === "https://www.jasonshultz.com/writing")?.lastModified).toBe(newest);
+    for (const slug of postSlugs) {
+      const entry = entries.find((e) => e.url === `https://www.jasonshultz.com/writing/${slug}`);
+      expect(entry?.lastModified, slug).toBe(posts[slug].date);
     }
   });
 
