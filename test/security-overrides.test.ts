@@ -13,9 +13,12 @@ import { load } from "js-yaml";
 //             8.5.23.
 //   sharp   — resolves to 0.34.5, below the libvips advisory floor of 0.35.0.
 //   minimatch — typescript-estree depends on ^10, inside GHSA-g3hv-75wg-m249.
-//               Scoped to that parent; eslint is the only thing that runs it.
+//               11.0.8 also closes GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4
+//               and GHSA-hqmv-qgp3-jx75. Scoped to that parent; eslint is the
+//               only thing that runs it.
 //   glob    — @sentry/bundler-plugins before 11.11 depends on ^13, inside
-//             GHSA-3g3m-2fjr-6pw4. Drop this pin once Sentry is on 11.11+.
+//             GHSA-3g3m-2fjr-6pw4. 14.0.6 closes GHSA-qxr8-q827-836c and
+//             GHSA-c6wh-w8c3-cv3g. Drop this pin once Sentry is on 11.11+.
 //
 // Nothing else catches a regression here on ordinary PRs. `pnpm audit` would, but
 // it only blocks Dependabot security PRs; everywhere else it is advisory. So deleting a pin, or
@@ -23,7 +26,7 @@ import { load } from "js-yaml";
 // vulnerable tree on green CI. That is the same silent-failure shape that let
 // 35 alerts sit for twelve weeks, so it gets the same treatment: a test.
 //
-// These floors are correct as of 2026-11-05. Raise them when a new advisory
+// These floors are correct as of 2026-12-11. Raise them when a new advisory
 // lands; never lower them. The block should stay exactly this small — an
 // override outlives its advisory and then silently pins the tree to a stale
 // resolution, so re-audit (delete the block, `pnpm install --lockfile-only`,
@@ -45,8 +48,8 @@ const overrides = workspace.overrides ?? {};
 const ADVISORY_FLOORS: Record<string, [number, number, number]> = {
   postcss: [8, 5, 23],
   sharp: [0, 35, 0],
-  "@typescript-eslint/typescript-estree>minimatch": [11, 0, 1],
-  "@sentry/bundler-plugins>glob": [14, 0, 2],
+  "@typescript-eslint/typescript-estree>minimatch": [11, 0, 8],
+  "@sentry/bundler-plugins>glob": [14, 0, 6],
 };
 
 function parseFloor(range: string): [number, number, number] {
@@ -97,12 +100,12 @@ describe("pnpm-workspace.yaml security pins", () => {
 
     expect(resolved("glob").length).toBeGreaterThan(0);
     for (const version of resolved("glob")) {
-      expect(gte(version, [14, 0, 2]), `glob ${version.join(".")}`).toBe(true);
+      expect(gte(version, [14, 0, 6]), `glob ${version.join(".")}`).toBe(true);
     }
 
     expect(resolved("minimatch").length).toBeGreaterThan(0);
     for (const version of resolved("minimatch")) {
-      const affected = gte(version, [7, 0, 0]) && !gte(version, [11, 0, 1]);
+      const affected = gte(version, [7, 0, 0]) && !gte(version, [11, 0, 8]);
       expect(affected, `minimatch ${version.join(".")}`).toBe(false);
     }
   });
