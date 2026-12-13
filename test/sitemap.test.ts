@@ -3,6 +3,7 @@ import { caseStudySlugs } from "../lib/case-studies";
 import { locationSlugs } from "../lib/locations";
 import { postSlugs, posts } from "../lib/posts";
 import sitemap from "../app/sitemap";
+import { SAMPLE_REVIEW } from "../lib/sample-review";
 import { OFFER_ROUTES, OFFER_ROUTE_UPDATED } from "../lib/site";
 
 describe("sitemap", () => {
@@ -31,6 +32,11 @@ describe("sitemap", () => {
       const entry = entries.find((e) => e.url === `https://www.jasonshultz.com/writing/${slug}`);
       expect(entry?.lastModified, slug).toBe(posts[slug].date);
     }
+  });
+
+  it("includes the sample review report, dated by the review", () => {
+    const entry = entries.find((e) => e.url === "https://www.jasonshultz.com/ai-app-review/sample-report");
+    expect(entry?.lastModified).toBe(SAMPLE_REVIEW.date);
   });
 
   it("includes core pages", () => {

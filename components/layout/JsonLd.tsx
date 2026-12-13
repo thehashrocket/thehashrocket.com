@@ -1,4 +1,4 @@
-import { GITHUB_URL, JOB_TITLE, LINKEDIN_URL, SITE_TITLE } from "@/lib/site";
+import { GITHUB_URL, JOB_TITLE, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
 export const PERSON_ID = "https://www.jasonshultz.com/#person";
 
@@ -10,8 +10,7 @@ export function PersonJsonLd() {
     name: "Jason Shultz",
     url: "https://www.jasonshultz.com",
     jobTitle: JOB_TITLE,
-    description:
-      "Senior software engineer and consultant with 20+ years building and rescuing the systems owner-operated and mid-size businesses run on, and keeping them running.",
+    description: SITE_DESCRIPTION,
     sameAs: [
       LINKEDIN_URL,
       GITHUB_URL,

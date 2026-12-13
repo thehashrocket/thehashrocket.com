@@ -3,6 +3,7 @@ import { locationSlugs } from "@/lib/locations";
 import { caseStudySlugs } from "@/lib/case-studies";
 import { getPostsByDate } from "@/lib/posts";
 import { OFFER_ROUTES, OFFER_ROUTE_UPDATED } from "@/lib/site";
+import { SAMPLE_REVIEW } from "@/lib/sample-review";
 
 /** The /writing index changes when a post is added, so it takes the newest post's date. */
 function latestPostDate(): string {
@@ -53,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...locationEntries,
     { url: `${baseUrl}/about`, lastModified: "2025-01-01", changeFrequency: "monthly", priority: 0.6 },
     ...offerEntries,
+    { url: `${baseUrl}/ai-app-review/sample-report`, lastModified: SAMPLE_REVIEW.date, changeFrequency: "yearly", priority: 0.7 },
     ...writingEntries,
     { url: `${baseUrl}/lab`, lastModified: "2026-11-04", changeFrequency: "monthly", priority: 0.4 },
     { url: `${baseUrl}/contact`, lastModified: "2025-01-01", changeFrequency: "yearly", priority: 0.5 },

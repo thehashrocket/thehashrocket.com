@@ -9,6 +9,10 @@ export const GITHUB_URL = "https://github.com/thehashrocket";
 export const JOB_TITLE = "Software & Automation Consultant";
 export const SITE_TITLE = `Jason Shultz — ${JOB_TITLE}`;
 
+/** The default meta description, share-card text and Person JSON-LD description. Outcome first, for owners. */
+export const SITE_DESCRIPTION =
+  "Custom software, automation, and rescues of legacy or AI-built apps for owner-operated businesses, from a consultant with 20+ years of experience.";
+
 /**
  * The Cal.com booking URL, tagged with where the visitor came from. Returns
  * null when NEXT_PUBLIC_CALCOM_URL is unset or invalid, so callers can fall back
@@ -39,7 +43,7 @@ export type OfferRoute = (typeof OFFER_ROUTES)[number];
 /** Sitemap lastModified per offer route (YYYY-MM-DD). Refresh a route's date when its page changes. */
 export const OFFER_ROUTE_UPDATED: Record<OfferRoute, string> = {
   "/automation-sprint": "2026-11-15",
-  "/ai-app-review": "2026-11-15",
+  "/ai-app-review": "2026-12-13",
   "/care-plan": "2026-11-15",
   "/print-shops": "2026-11-14",
   "/talks": "2026-11-30",
