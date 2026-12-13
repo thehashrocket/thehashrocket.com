@@ -8,7 +8,7 @@ import { metadata as sprintMetadata } from "../app/automation-sprint/page";
 import { metadata as talksMetadata } from "../app/talks/page";
 import { metadata as careMetadata } from "../app/care-plan/page";
 import type { Metadata } from "next";
-import { OFFER_ROUTES, type OfferRoute } from "../lib/site";
+import { OFFER_ROUTES, SITE_DESCRIPTION, type OfferRoute } from "../lib/site";
 import { offerLadderText } from "../lib/offers";
 
 // One row per offer route; a new route is a compile error here until it has one.
@@ -21,13 +21,9 @@ const offerMetadata: Record<OfferRoute, Metadata> = {
 };
 
 describe("metadata", () => {
-  it("root layout openGraph values are defined (checked statically)", () => {
-    // These values are hardcoded in app/layout.tsx and validated here as constants
-    const ogTitle = "Jason Shultz — Software & Automation Consultant";
-    const ogDescription =
-      "Senior software engineer and consultant with 20+ years building and rescuing the systems owner-operated and mid-size businesses run on, and keeping them running.";
-    expect(ogTitle).toBeTruthy();
-    expect(ogDescription).toBeTruthy();
+  it("the default description fits a search snippet and keeps the experience claim", () => {
+    expect(SITE_DESCRIPTION.length).toBeLessThanOrEqual(160);
+    expect(SITE_DESCRIPTION).toContain("20+ years");
   });
 
   it("PersonJsonLd sameAs is non-empty", () => {

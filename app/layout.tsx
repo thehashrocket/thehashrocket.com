@@ -6,7 +6,7 @@ import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { SceneProvider } from "@/components/layout/SceneProvider";
 import { PersonJsonLd, WebSiteJsonLd } from "@/components/layout/JsonLd";
-import { SITE_TITLE } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,16 +14,14 @@ export const metadata: Metadata = {
     default: SITE_TITLE,
     template: "%s | Jason Shultz",
   },
-  description:
-    "Senior software engineer and consultant with 20+ years building and rescuing the systems owner-operated and mid-size businesses run on, and keeping them running.",
+  description: SITE_DESCRIPTION,
   metadataBase: new URL("https://www.jasonshultz.com"),
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Jason Shultz",
     title: SITE_TITLE,
-    description:
-      "Senior software engineer and consultant with 20+ years building and rescuing the systems owner-operated and mid-size businesses run on, and keeping them running.",
+    description: SITE_DESCRIPTION,
   },
 };
 

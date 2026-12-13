@@ -122,6 +122,9 @@ export default function AiAppReviewPage() {
                 </li>
               ))}
             </ul>
+            <Link href="/ai-app-review/sample-report" className={`mt-6 ${accentLink}`}>
+              Read a sample report →
+            </Link>
           </div>
         </div>
       </section>
