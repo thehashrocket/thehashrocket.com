@@ -96,3 +96,15 @@ describe("ContactForm ARIA roles", () => {
     expect(btn.getAttribute("type")).toBe("submit");
   });
 });
+
+// "What happens next" used to sit between the dropdowns and the message box, splitting the form (review, Dec 2026).
+describe("ContactForm layout", () => {
+  it("puts the next steps after the send button, not between the fields", () => {
+    const { container } = renderWithState({ success: false, error: null });
+    const button = container.querySelector('button[type="submit"]')!;
+    const message = container.querySelector("#message")!;
+    const steps = container.querySelector('[data-testid="next-steps"]')!;
+    expect(message.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(button.compareDocumentPosition(steps) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});

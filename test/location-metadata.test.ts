@@ -40,3 +40,14 @@ describe("location page generateMetadata", () => {
     expect(unique.size).toBe(titles.length);
   });
 });
+
+// Owners search for the work, not a job title: "Software Engineer in …" read like a job seeker (review, Dec 2026).
+describe("location page titles", () => {
+  it("lead with what an owner searches for", async () => {
+    const { locations } = await import("../lib/locations");
+    for (const loc of Object.values(locations)) {
+      expect(loc.metaTitle, loc.slug).toMatch(/^Custom Software & Automation in /);
+      expect(loc.metaTitle, loc.slug).not.toMatch(/engineer/i);
+    }
+  });
+});

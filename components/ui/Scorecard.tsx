@@ -49,6 +49,8 @@ export function Scorecard() {
   const [answers, setAnswers] = useState<Partial<ScorecardAnswers>>({});
   const [revealed, setRevealed] = useState(false);
   const [missingNote, setMissingNote] = useState(false);
+  // The first question left blank when "See my result" was pressed; its note shows right under it.
+  const [missingId, setMissingId] = useState<string | null>(null);
   const [state, formAction, isPending] = useActionState(submitScorecard, initialState);
   const resultRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -64,6 +66,7 @@ export function Scorecard() {
       if (!isScorecardAnswer(value)) return;
       setAnswers((prev) => ({ ...prev, [name]: value }));
       setMissingNote(false);
+      setMissingId(null);
     }
   }
 
@@ -72,6 +75,7 @@ export function Scorecard() {
       setMissingNote(true);
       // Move to the first unanswered question, so the visitor isn't left hunting.
       const first = SCORECARD_QUESTIONS.find((q) => !answers[q.id]);
+      setMissingId(first?.id ?? null);
       const input = first && formRef.current?.querySelector<HTMLInputElement>(`input[name="${first.id}"]`);
       input?.focus();
       return;
@@ -118,6 +122,11 @@ export function Scorecard() {
               </legend>
               {question.hint && (
                 <p className="mt-2 pl-6 text-base leading-relaxed text-[var(--text-muted)]">{question.hint}</p>
+              )}
+              {missingId === question.id && (
+                <p className="mt-2 pl-6 text-sm text-[var(--warning)]">
+                  This one still needs an answer. &ldquo;Not sure&rdquo; is fine.
+                </p>
               )}
               <div className="mt-4 flex flex-wrap gap-3 pl-6">
                 {SCORECARD_ANSWERS.map((option) => (
@@ -203,8 +212,9 @@ export function Scorecard() {
           <div className="mt-12 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-6 md:p-8">
             <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">Get the full write-up</h3>
             <p className={`mt-3 ${heroFact}`}>
-              For each item above: why it matters to the business, and one thing you can do about it this week. One
-              email, no mailing list.
+              {result.flagged.length > 0
+                ? "For each item above: why it matters to the business, and one thing you can do about it this week. One email, no mailing list."
+                : "A copy of this result and the two habits that keep it this low. One email, no mailing list."}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end">
               <div className="flex flex-1 flex-col gap-1.5">

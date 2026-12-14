@@ -40,7 +40,7 @@ export const locations: Record<string, Location> = {
     slug: "sacramento",
     name: "Sacramento",
     region: "Sacramento County, CA",
-    metaTitle: "Software Engineer in Sacramento, CA",
+    metaTitle: "Custom Software & Automation in Sacramento, CA",
     metaDescription:
       "Software and automation consultant in Sacramento building custom software for businesses running on paper, spreadsheets, or systems nobody wants to touch.",
     heroHeadline: "I build complex systems\nfor Sacramento businesses",
@@ -83,7 +83,7 @@ export const locations: Record<string, Location> = {
     slug: "stockton",
     name: "Stockton",
     region: "San Joaquin County, CA",
-    metaTitle: "Software Engineer in Stockton & San Joaquin County, CA",
+    metaTitle: "Custom Software & Automation in Stockton, CA",
     metaDescription:
       "Software and automation consultant serving Stockton and San Joaquin County. Custom software for logistics, distribution, and manufacturing operations.",
     heroHeadline: "Senior engineering for\nSan Joaquin County businesses",
@@ -131,7 +131,7 @@ export const locations: Record<string, Location> = {
     slug: "modesto",
     name: "Modesto",
     region: "Stanislaus County, CA",
-    metaTitle: "Software Engineer in Modesto & Stanislaus County, CA",
+    metaTitle: "Custom Software & Automation in Modesto, CA",
     metaDescription:
       "Software and automation consultant serving Modesto and Stanislaus County. Custom software for manufacturing, distribution, and operations teams replacing paper and spreadsheets.",
     heroHeadline: "Complex software systems\nfor Stanislaus County",
@@ -180,7 +180,7 @@ export const locations: Record<string, Location> = {
     name: "Manteca, Tracy & Lathrop",
     cities: ["Manteca", "Tracy", "Lathrop"],
     region: "South San Joaquin County, CA",
-    metaTitle: "Software Engineer in Manteca, Tracy & Lathrop, CA",
+    metaTitle: "Custom Software & Automation in Manteca, Tracy & Lathrop, CA",
     metaDescription:
       "Software and automation consultant based in Manteca, building custom software for Manteca, Tracy, and Lathrop businesses running on paper and spreadsheets.",
     heroHeadline: "Your local engineer\nin Manteca, Tracy & Lathrop",
