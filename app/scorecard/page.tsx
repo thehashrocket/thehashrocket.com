@@ -10,6 +10,7 @@ const DESCRIPTION = `Ten plain-language questions for owners whose business runs
 export const metadata: Metadata = {
   title: "Is your AI-built app a risk? A free scorecard",
   description: DESCRIPTION,
+  alternates: { canonical: SCORECARD_URL },
   openGraph: {
     url: SCORECARD_URL,
   },

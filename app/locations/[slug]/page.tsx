@@ -29,6 +29,7 @@ export async function generateMetadata({
   return {
     title: location.metaTitle,
     description: location.metaDescription,
+    alternates: { canonical: `https://www.jasonshultz.com/locations/${slug}` },
     openGraph: {
       title: location.metaTitle,
       description: location.metaDescription,

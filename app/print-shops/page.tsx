@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   title: "Software for print shops",
   description:
     `Get your print shop off paper job tickets: live department queues, online proofs, and QuickBooks that syncs itself. Built for a print shop that now handles ${study.results[0]} through it.`,
+  alternates: { canonical: "https://www.jasonshultz.com/print-shops" },
   openGraph: {
     url: "https://www.jasonshultz.com/print-shops",
   },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { BookingLink } from "@/components/ui/BookingLink";
+import { BlogPostingJsonLd } from "@/components/layout/JsonLd";
 import { DimCanvas } from "@/components/ui/DimCanvas";
 import { inlineLink } from "@/components/ui/styles";
 import { formatPostDate, getPost, paragraphText, postSlugs, type Paragraph } from "@/lib/posts";
@@ -27,6 +28,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.summary,
+    alternates: { canonical: `https://www.jasonshultz.com/writing/${slug}` },
     openGraph: {
       type: "article",
       title: post.title,
@@ -49,6 +51,12 @@ export default async function PostPage({
   return (
     <div className="px-6 pt-32 pb-24">
       <DimCanvas />
+      <BlogPostingJsonLd
+        title={post.title}
+        description={post.summary}
+        url={`https://www.jasonshultz.com/writing/${slug}`}
+        datePublished={post.date}
+      />
       <article className="mx-auto max-w-[720px]">
         <Link
           href="/writing"

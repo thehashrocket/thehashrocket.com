@@ -44,6 +44,7 @@ const DESCRIPTION = `Monitoring, backups, updates, ${HOURS} hours of work each m
 export const metadata: Metadata = {
   title: "Care plan",
   description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     url: PAGE_URL,
   },

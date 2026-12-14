@@ -29,6 +29,7 @@ export async function generateMetadata({
   return {
     title: study.title,
     description: study.subtitle,
+    alternates: { canonical: `https://www.jasonshultz.com/work/${slug}` },
     openGraph: {
       url: `https://www.jasonshultz.com/work/${slug}`,
     },

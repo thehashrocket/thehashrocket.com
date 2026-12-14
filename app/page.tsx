@@ -21,6 +21,7 @@ import {
 } from "@/lib/offers";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://www.jasonshultz.com" },
   openGraph: {
     url: "https://www.jasonshultz.com",
   },
@@ -180,7 +181,8 @@ export default function Home() {
               Your business runs on spreadsheets and duct tape. I can fix that.
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-[var(--text-secondary)] md:mt-6 md:text-xl">
-              I&apos;ve spent 20+ years replacing paper job tickets, rescuing
+              {/* The name in the first screen's text, not only the nav wordmark, so a search for "Jason Shultz" lands here. */}
+              I&apos;m Jason Shultz. I&apos;ve spent 20+ years replacing paper job tickets, rescuing
               legacy platforms, and keeping production servers alive. You get
               one senior engineer who designs it, builds it, and still picks up
               the phone when something goes sideways.

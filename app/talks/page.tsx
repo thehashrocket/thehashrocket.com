@@ -19,6 +19,7 @@ const DESCRIPTION = `${TALK_TITLE}: a free ${TALK_MINUTES_MIN}–${TALK_MINUTES_
 export const metadata: Metadata = {
   title: "A free talk for your group",
   description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     url: PAGE_URL,
   },

@@ -8,6 +8,7 @@ const DESCRIPTION = "What I've learned automating work for small businesses, inc
 export const metadata: Metadata = {
   title: "Writing",
   description: DESCRIPTION,
+  alternates: { canonical: "https://www.jasonshultz.com/writing" },
   openGraph: {
     title: "Writing",
     description: DESCRIPTION,

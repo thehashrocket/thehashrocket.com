@@ -45,6 +45,7 @@ const DESCRIPTION = `A fixed-fee review of one app built with AI or inherited fr
 export const metadata: Metadata = {
   title: "AI-built app review",
   description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     url: PAGE_URL,
   },

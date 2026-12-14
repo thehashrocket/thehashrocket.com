@@ -48,6 +48,7 @@ const DESCRIPTION = `One painful process in your business, automated in ${SPRINT
 export const metadata: Metadata = {
   title: "Automation sprint",
   description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     url: PAGE_URL,
   },
