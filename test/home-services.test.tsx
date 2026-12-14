@@ -61,4 +61,9 @@ describe("footer", () => {
     const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     for (const route of OFFER_ROUTES) expect(hrefs, route).toContain(route);
   });
+
+  it("links the free scorecard, so it isn't only at the bottom of the homepage", () => {
+    const { container } = render(<Footer />);
+    expect([...container.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toContain("/scorecard");
+  });
 });

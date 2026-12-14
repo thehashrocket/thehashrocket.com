@@ -93,7 +93,13 @@ const serviceChoices: { href: string; name: string; price: string; body: string;
   },
 ];
 
-const services: { title: string; body: string; link?: { href: string; label: string } }[] = [
+const services: {
+  title: string;
+  body: string;
+  link?: { href: string; label: string };
+  /** A lighter second step for a visitor who isn't ready to buy. */
+  secondary?: { href: string; label: string };
+}[] = [
   {
     title: "Build it.",
     body: "Custom software that replaces the paper, the spreadsheets, and the six disconnected tools. Quotes, job tracking, inventory, production queues, invoicing, integrations with QuickBooks and whatever else you already pay for.",
@@ -103,6 +109,7 @@ const services: { title: string; body: string; link?: { href: string; label: str
     title: "Rescue it.",
     body: "You inherited a system and the person who built it is long gone. Maybe it's a legacy app, a pile of WordPress sites, or an automation that worked great until it didn't. Or someone on your team built it with AI, it's running the business now, and nobody knows what's risky in it. I figure out what it actually does, tell you plainly what it'll take, and fix it.",
     link: { href: "/ai-app-review", label: "Get an AI-built app reviewed →" },
+    secondary: { href: "/scorecard", label: "Or check it yourself with the free two-minute scorecard →" },
   },
   {
     title: "Keep it running.",
@@ -252,6 +259,13 @@ export default function Home() {
                     <Link href={service.link.href} className={`mt-4 ${accentLink}`}>
                       {service.link.label}
                     </Link>
+                  )}
+                  {service.secondary && (
+                    <div>
+                      <Link href={service.secondary.href} className={accentLink}>
+                        {service.secondary.label}
+                      </Link>
+                    </div>
                   )}
                 </div>
               </div>
