@@ -7,6 +7,7 @@ const internalLinks = [
   { href: "/lab", label: "Lab" },
   { href: "/automation-sprint", label: "Automation sprint" },
   { href: "/ai-app-review", label: "App review" },
+  { href: "/scorecard", label: "Free app scorecard" },
   { href: "/care-plan", label: "Care plan" },
   { href: "/print-shops", label: "Print shops" },
   { href: "/talks", label: "Talks" },
