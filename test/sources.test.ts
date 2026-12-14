@@ -18,6 +18,7 @@ describe("normalizeSource", () => {
       "print-shops",
       "quickbooks-integration",
       "app-rescue",
+      "spreadsheet-replacement",
       "automation-sprint",
       "care-plan",
       "talks",

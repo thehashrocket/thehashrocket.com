@@ -67,6 +67,11 @@ export function contactIntro(source: string | undefined): ContactIntro {
           termsType: "Rescue",
         },
       };
+    case "spreadsheet-replacement":
+      return {
+        text: "Tell me what the spreadsheet tracks, how many people touch it and what goes wrong with it.",
+        context: "You came from the spreadsheet replacement page.",
+      };
     case "automation-sprint":
       return {
         text: GENERIC_OPENING,

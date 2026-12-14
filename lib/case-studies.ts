@@ -49,6 +49,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       heading: "Running a warehouse on spreadsheets?",
       body: "I build inventory and compliance systems that hold up when the auditor shows up. Tell me what you're working with.",
     },
+    relatedLanding: { href: "/spreadsheet-replacement", label: "Outgrown a spreadsheet of your own? See what replacing it looks like →" },
     beats: [
       {
         heading: "The Problem",

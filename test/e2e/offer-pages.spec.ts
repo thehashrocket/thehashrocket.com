@@ -84,6 +84,14 @@ const pages: PageRow[] = [
     firstScreen: false,
   },
   {
+    path: "/spreadsheet-replacement",
+    source: "spreadsheet-replacement",
+    h1: /only one person understands/,
+    fact: /pharmaceutical distributor/,
+    ctaText: /Book a 20-minute call|Start a conversation/,
+    firstScreen: false,
+  },
+  {
     path: "/talks",
     source: "talks",
     h1: TALK_TITLE,

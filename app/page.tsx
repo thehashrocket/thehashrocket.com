@@ -101,12 +101,20 @@ const serviceChoices: { href: string; name: string; price: string; body: string;
     span: "lg:col-span-6",
   },
   {
+    href: "/spreadsheet-replacement",
+    name: "Spreadsheet replacement",
+    price: "Scoped to your spreadsheet",
+    body: "The spreadsheet only one person understands, replaced with a system everyone works from, or left alone if it's fine.",
+    cta: "See the spreadsheet page",
+    span: "lg:col-span-6",
+  },
+  {
     href: "/talks",
     name: "Free talk",
     price: "Free",
     body: `A ${TALK_MINUTES_MIN}–${TALK_MINUTES_MAX} minute talk for your chamber, SBDC or business group.`,
     cta: "Ask about a date",
-    span: "lg:col-span-6",
+    span: "md:col-span-2 lg:col-span-12",
   },
 ];
 
