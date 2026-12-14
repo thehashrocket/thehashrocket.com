@@ -27,6 +27,7 @@ export const CARE_PROJECT_TYPE = "Ongoing support" satisfies ProjectType;
 /** Preselects the form's project type for visitors arriving from an offer page. Still editable. */
 export const PROJECT_TYPE_BY_SOURCE = {
   "ai-app-review": REVIEW_PROJECT_TYPE,
+  scorecard: REVIEW_PROJECT_TYPE,
   "automation-sprint": SPRINT_PROJECT_TYPE,
   "care-plan": CARE_PROJECT_TYPE,
   "print-shops": "New build",

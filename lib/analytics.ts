@@ -16,6 +16,8 @@ export const EVENTS = {
   book_call_click: { ga: ["source"], vercel: ["source"] },
   generate_lead: { ga: ["method", "source", "offer"], vercel: ["source", "offer"] },
   offer_click: { ga: ["route", "placement"], vercel: ["route", "placement"] },
+  // A visitor saw their scorecard result (no email needed). The band only, never an answer.
+  scorecard_result: { ga: ["band"], vercel: ["band"] },
 } as const satisfies Record<string, { ga: readonly string[]; vercel: readonly string[] }>;
 
 export type EventName = keyof typeof EVENTS;
