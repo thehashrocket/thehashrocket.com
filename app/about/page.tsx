@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "20+ years building, rescuing, and running the software businesses depend on. The person who designs your system is the person who gets the call when it breaks.",
+  alternates: { canonical: "https://www.jasonshultz.com/about" },
   openGraph: {
     url: "https://www.jasonshultz.com/about",
   },

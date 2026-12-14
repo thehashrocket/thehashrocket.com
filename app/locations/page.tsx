@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Locations",
   description:
     "Software and automation consultant serving Sacramento, Stockton, Modesto, Manteca, Tracy, and Lathrop. Local software engineering for Central Valley businesses.",
+  alternates: { canonical: "https://www.jasonshultz.com/locations" },
 };
 
 export default function LocationsPage() {

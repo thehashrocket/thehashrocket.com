@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     `Running on spreadsheets, duct tape, or software nobody wants to touch? Book a 20-minute call or send a message. ${offerLadderText()} Reply within one business day.`,
+  alternates: { canonical: "https://www.jasonshultz.com/contact" },
   openGraph: {
     url: "https://www.jasonshultz.com/contact",
   },

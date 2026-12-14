@@ -6,7 +6,7 @@ import { describe, it, expect } from "vitest";
 import "@testing-library/jest-dom/vitest";
 import { render } from "@testing-library/react";
 import React from "react";
-import { PERSON_ID, PersonJsonLd, ServiceJsonLd, WebSiteJsonLd, type ServiceOffer } from "../components/layout/JsonLd";
+import { BlogPostingJsonLd, PERSON_ID, PersonJsonLd, ServiceJsonLd, WEBSITE_ID, WebSiteJsonLd, type ServiceOffer } from "../components/layout/JsonLd";
 import { LocationJsonLd, FAQJsonLd } from "../components/layout/LocationJsonLd";
 import { getLocation } from "../lib/locations";
 
@@ -130,7 +130,8 @@ describe("LocationJsonLd rendering", () => {
     const data = parseJsonLdScript(container);
     expect(data.provider["@type"]).toBe("Person");
     expect(data.provider.name).toBe("Jason Shultz");
-    expect(data.serviceType).toBe("Software Engineering");
+    expect(data.serviceType).toBe("Custom software and automation");
+    expect(data.provider["@id"]).toBe(PERSON_ID);
     expect(data.priceRange).toBeTruthy();
   });
 });
@@ -155,5 +156,34 @@ describe("FAQJsonLd rendering", () => {
       expect(entity.acceptedAnswer["@type"]).toBe("Answer");
       expect(entity.acceptedAnswer.text).toBeTruthy();
     }
+  });
+});
+
+// Value: protects=the entity signals that separate this Jason Shultz from the others in brand search (photo, Manteca, services)
+//   and tie posts and the WebSite back to him by @id;
+//   fails_when=the Person loses image/address/knowsAbout, or posts stop crediting PERSON_ID;
+//   why_new=Person carried only name, title and two links before; seam=none; no_claim=Google building a knowledge panel
+describe("entity graph", () => {
+  it("Person carries a photo, home town and services", () => {
+    const person = parseJsonLdScript(render(<PersonJsonLd />).container);
+    expect(person.image).toBe("https://www.jasonshultz.com/images/jason-shultz.jpg");
+    expect(person.address.addressLocality).toBe("Manteca");
+    expect(person.knowsAbout.length).toBeGreaterThan(0);
+  });
+
+  it("WebSite is published by the Person", () => {
+    const site = parseJsonLdScript(render(<WebSiteJsonLd />).container);
+    expect(site["@id"]).toBe(WEBSITE_ID);
+    expect(site.publisher).toEqual({ "@id": PERSON_ID });
+  });
+
+  it("BlogPosting credits the Person as author", () => {
+    const post = parseJsonLdScript(
+      render(<BlogPostingJsonLd title="t" description="d" url="https://www.jasonshultz.com/writing/x" datePublished="2026-11-30" />).container,
+    );
+    expect(post["@type"]).toBe("BlogPosting");
+    expect(post.author).toEqual({ "@id": PERSON_ID });
+    expect(post.isPartOf).toEqual({ "@id": WEBSITE_ID });
+    expect(post.datePublished).toBe("2026-11-30");
   });
 });

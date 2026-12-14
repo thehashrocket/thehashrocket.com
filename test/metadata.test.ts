@@ -74,3 +74,26 @@ describe("metadata", () => {
     expect(contactMetadata.description).toContain(offerLadderText());
   });
 });
+
+// Value: protects=every page names its own www.jasonshultz.com URL as canonical, so tracking params (?source=, ?utm_*)
+//   and the old thehashrocket.com copies Google still lists consolidate onto one URL;
+//   fails_when=a page's metadata drops alternates.canonical or points it somewhere other than its share URL;
+//   why_new=no page set a canonical before (none rendered live, 2026-12-14); seam=none; no_claim=Google honoring it
+describe("canonical URLs", () => {
+  it("static pages set a canonical that matches their share URL", () => {
+    const pages: Metadata[] = [workMetadata, aboutMetadata, contactMetadata, ...Object.values(offerMetadata)];
+    for (const meta of pages) {
+      expect(meta.alternates?.canonical, String(meta.title)).toBe(meta.openGraph?.url);
+      expect(String(meta.alternates?.canonical)).toMatch(/^https:\/\/www\.jasonshultz\.com/);
+    }
+  });
+
+  it("every page file that exports metadata declares a canonical", async () => {
+    const { readFileSync, globSync } = await import("node:fs");
+    const files = globSync("app/**/page.tsx").filter((f) => /export (const metadata|async function generateMetadata)/.test(readFileSync(f, "utf8")));
+    expect(files.length).toBeGreaterThan(10);
+    for (const f of files) {
+      expect(readFileSync(f, "utf8"), f).toContain("canonical:");
+    }
+  });
+});

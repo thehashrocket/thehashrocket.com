@@ -1,5 +1,6 @@
 import type { Location, FAQ } from "@/lib/locations";
 import { JOB_TITLE } from "@/lib/site";
+import { PERSON_ID } from "@/components/layout/JsonLd";
 
 function city(name: string) {
   return {
@@ -16,17 +17,18 @@ export function LocationJsonLd({ location, slug }: { location: Location; slug: s
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Jason Shultz — Software Engineering",
+    name: "Jason Shultz — Software & Automation Consulting",
     description: location.metaDescription,
     url: `https://www.jasonshultz.com/locations/${slug}`,
     areaServed: location.cities?.map(city) ?? city(location.name),
     provider: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: "Jason Shultz",
       jobTitle: JOB_TITLE,
       url: "https://www.jasonshultz.com",
     },
-    serviceType: "Software Engineering",
+    serviceType: "Custom software and automation",
     priceRange: "$$$",
   };
 

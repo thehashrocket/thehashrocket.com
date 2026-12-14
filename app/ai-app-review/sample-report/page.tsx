@@ -21,6 +21,7 @@ const DESCRIPTION = `A real AI-built app review of ${SAMPLE_REVIEW.app}, my own 
 export const metadata: Metadata = {
   title: "Sample AI-built app review",
   description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     url: PAGE_URL,
   },

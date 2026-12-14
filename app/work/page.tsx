@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Work",
   description:
     "Case studies from 20+ years building complex, high-stakes software — web applications, legacy modernization, infrastructure, pharma logistics, nonprofit platforms, and print production systems.",
+  alternates: { canonical: "https://www.jasonshultz.com/work" },
   openGraph: {
     url: "https://www.jasonshultz.com/work",
   },

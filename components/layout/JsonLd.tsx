@@ -1,6 +1,21 @@
 import { GITHUB_URL, JOB_TITLE, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
-export const PERSON_ID = "https://www.jasonshultz.com/#person";
+export const SITE_URL = "https://www.jasonshultz.com";
+export const PERSON_ID = `${SITE_URL}/#person`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+/**
+ * What the Person node says Jason does. Search engines use it to tell this Jason Shultz
+ * from the others with the same name, so keep it to the services the site sells.
+ */
+export const KNOWS_ABOUT = [
+  "Custom software development",
+  "Business process automation",
+  "Legacy application modernization",
+  "AI-built app review and rescue",
+  "Systems integration",
+  "QuickBooks integration",
+];
 
 export function PersonJsonLd() {
   const jsonLd = {
@@ -8,9 +23,19 @@ export function PersonJsonLd() {
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Jason Shultz",
-    url: "https://www.jasonshultz.com",
+    url: SITE_URL,
+    image: `${SITE_URL}/images/jason-shultz.jpg`,
     jobTitle: JOB_TITLE,
     description: SITE_DESCRIPTION,
+    // The site already says Jason is based in Manteca (lib/locations.ts); naming it here helps
+    // search engines tell him from the other Jason Shultzes, one of them a Modesto software firm partner.
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Manteca",
+      addressRegion: "CA",
+      addressCountry: "US",
+    },
+    knowsAbout: KNOWS_ABOUT,
     sameAs: [
       LINKEDIN_URL,
       GITHUB_URL,
@@ -29,8 +54,12 @@ export function WebSiteJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: SITE_TITLE,
-    url: "https://www.jasonshultz.com",
+    alternateName: "Jason Shultz",
+    url: SITE_URL,
+    publisher: { "@id": PERSON_ID },
+    inLanguage: "en-US",
   };
 
   return (
@@ -85,6 +114,39 @@ export function ServiceJsonLd({ name, description, url, offer }: ServiceJsonLdPr
     provider: { "@id": PERSON_ID },
     areaServed: "US",
     offers: offerJsonLd(offer),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
+interface BlogPostingJsonLdProps {
+  title: string;
+  description: string;
+  url: string;
+  /** YYYY-MM-DD */
+  datePublished: string;
+}
+
+/** A /writing post, credited to the site-wide Person so posts build his name, not an anonymous byline. */
+export function BlogPostingJsonLd({ title, description, url, datePublished }: BlogPostingJsonLdProps) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    url,
+    mainEntityOfPage: url,
+    datePublished,
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    image: `${url}/opengraph-image`,
+    inLanguage: "en-US",
   };
 
   return (
