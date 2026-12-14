@@ -93,7 +93,13 @@ const serviceChoices: { href: string; name: string; price: string; body: string;
   },
 ];
 
-const services: { title: string; body: string; link?: { href: string; label: string } }[] = [
+const services: {
+  title: string;
+  body: string;
+  link?: { href: string; label: string };
+  /** A lighter second step for a visitor who isn't ready to buy. */
+  secondary?: { href: string; label: string };
+}[] = [
   {
     title: "Build it.",
     body: "Custom software that replaces the paper, the spreadsheets, and the six disconnected tools. Quotes, job tracking, inventory, production queues, invoicing, integrations with QuickBooks and whatever else you already pay for.",
@@ -103,6 +109,7 @@ const services: { title: string; body: string; link?: { href: string; label: str
     title: "Rescue it.",
     body: "You inherited a system and the person who built it is long gone. Maybe it's a legacy app, a pile of WordPress sites, or an automation that worked great until it didn't. Or someone on your team built it with AI, it's running the business now, and nobody knows what's risky in it. I figure out what it actually does, tell you plainly what it'll take, and fix it.",
     link: { href: "/ai-app-review", label: "Get an AI-built app reviewed →" },
+    secondary: { href: "/scorecard", label: "Or check it yourself with the free two-minute scorecard →" },
   },
   {
     title: "Keep it running.",
@@ -156,9 +163,19 @@ export default function Home() {
       <section className="flex min-h-screen flex-col justify-center px-6 pt-20 pb-12 md:pt-24">
         <div className="mx-auto grid w-full max-w-[1280px] items-center gap-12 md:grid-cols-[3fr_2fr]">
           <div>
-            <p className="mb-4 font-mono text-sm text-[var(--accent)]">
-              Software engineer and consultant &middot; Central Valley and remote
-            </p>
+            {/* On phones the photo column falls below the fold, so the face sits next to the eyebrow instead. */}
+            <div className="mb-4 flex items-center gap-3">
+              <Image
+                src="/images/jason-shultz.jpg"
+                alt=""
+                width={56}
+                height={56}
+                className="h-14 w-14 shrink-0 rounded-[var(--radius-full)] border border-[var(--border)] object-cover md:hidden"
+              />
+              <p className="font-mono text-sm text-[var(--accent)]">
+                Software and automation consultant &middot; Central Valley and remote
+              </p>
+            </div>
             <h1 className="font-display text-[clamp(40px,5.5vw,64px)] font-bold leading-[1.05] tracking-[-0.02em] text-[var(--text-primary)]">
               Your business runs on spreadsheets and duct tape. I can fix that.
             </h1>
@@ -176,13 +193,13 @@ export default function Home() {
               </TrackedLink>
             </div>
           </div>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)]">
+          <div className="relative mx-auto hidden aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] md:block">
             <Image
               src="/images/jason-shultz.jpg"
               alt="Jason Shultz"
               fill
               priority
-              sizes="(max-width: 768px) 100vw, 384px"
+              sizes="384px"
               className="object-cover"
             />
           </div>
@@ -252,6 +269,13 @@ export default function Home() {
                     <Link href={service.link.href} className={`mt-4 ${accentLink}`}>
                       {service.link.label}
                     </Link>
+                  )}
+                  {service.secondary && (
+                    <div>
+                      <Link href={service.secondary.href} className={accentLink}>
+                        {service.secondary.label}
+                      </Link>
+                    </div>
                   )}
                 </div>
               </div>
@@ -346,6 +370,9 @@ export default function Home() {
       <section className="border-t border-[var(--border)] px-6 py-24 md:py-32">
         <div className="mx-auto max-w-[1280px]">
           <ClosingCta source="home" />
+          <Link href="/scorecard" className={`mt-10 ${accentLink}`}>
+            Not ready to talk? Check whether your AI-built app is a risk in two minutes →
+          </Link>
         </div>
       </section>
     </div>

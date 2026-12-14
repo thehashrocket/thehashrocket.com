@@ -33,6 +33,18 @@ describe("getBookingUrl", () => {
     }
   });
 
+  it("sends a cal.com profile URL straight to the 20-minute event", () => {
+    vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", "https://cal.com/jason");
+    expect(getBookingUrl("home")).toBe("https://cal.com/jason/20min?source=home");
+    vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", "https://cal.com/jason/");
+    expect(getBookingUrl()).toBe("https://cal.com/jason/20min");
+  });
+
+  it("keeps a cal.com URL that already names an event", () => {
+    vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", "https://cal.com/jason/intro");
+    expect(getBookingUrl("home")).toBe("https://cal.com/jason/intro?source=home");
+  });
+
   it("omits the query when there is no source", () => {
     vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", "https://example.com/me");
     expect(getBookingUrl()).toBe("https://example.com/me");

@@ -34,9 +34,9 @@ describe("sitemap", () => {
     }
   });
 
-  it("includes the sample review report, dated by the review", () => {
+  it("includes the sample review report, dated by its last update", () => {
     const entry = entries.find((e) => e.url === "https://www.jasonshultz.com/ai-app-review/sample-report");
-    expect(entry?.lastModified).toBe(SAMPLE_REVIEW.date);
+    expect(entry?.lastModified).toBe(SAMPLE_REVIEW.updated);
   });
 
   it("includes core pages", () => {

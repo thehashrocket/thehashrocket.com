@@ -40,6 +40,15 @@ export function contactIntro(source: string | undefined): ContactIntro {
           termsType: REVIEW_PROJECT_TYPE,
         },
       };
+    case "scorecard":
+      return {
+        text: "Tell me what the app does and which answers worried you.",
+        context: "You came from the AI-built app scorecard.",
+        terms: {
+          text: `The review is a flat ${formatReviewPrice()}, with the written report within ${REVIEW_TURNAROUND}.`,
+          termsType: REVIEW_PROJECT_TYPE,
+        },
+      };
     case "automation-sprint":
       return {
         text: GENERIC_OPENING,

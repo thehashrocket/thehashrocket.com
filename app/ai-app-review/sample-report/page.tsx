@@ -65,6 +65,11 @@ export default function SampleReportPage() {
       <section className={section}>
         <div className="mx-auto max-w-[720px]">
           <h2 className={sectionHeading}>The short answer</h2>
+          {SAMPLE_REVIEW.followUp && (
+            <p data-testid="sample-follow-up" className="mt-8 text-lg leading-relaxed text-[var(--text-secondary)]">
+              <span className="font-semibold text-[var(--text-primary)]">Update:</span> {SAMPLE_REVIEW.followUp}
+            </p>
+          )}
           <p className="mt-8 border-l-2 border-[var(--accent)] pl-4 text-xl leading-relaxed text-[var(--text-primary)]">
             {SAMPLE_REVIEW.verdict}
           </p>
@@ -98,6 +103,12 @@ export default function SampleReportPage() {
               >
                 <p className="font-mono text-sm text-[var(--accent)]">
                   {index + 1}. {finding.priority}
+                  {finding.fixed && (
+                    <>
+                      {" "}
+                      &middot; Fixed <time dateTime={finding.fixed.date}>{formatPostDate(finding.fixed.date)}</time>
+                    </>
+                  )}
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
                   {finding.title}
@@ -116,6 +127,12 @@ export default function SampleReportPage() {
                     <dt className="font-semibold text-[var(--text-primary)]">Effort</dt>
                     <dd className="mt-1 leading-relaxed">{finding.effort}</dd>
                   </div>
+                  {finding.fixed && (
+                    <div className="border-l-2 border-[var(--accent)] pl-4">
+                      <dt className="font-semibold text-[var(--text-primary)]">What changed</dt>
+                      <dd className="mt-1 leading-relaxed">{finding.fixed.change}</dd>
+                    </div>
+                  )}
                 </dl>
               </li>
             ))}
