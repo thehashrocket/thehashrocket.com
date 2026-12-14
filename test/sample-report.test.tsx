@@ -47,6 +47,15 @@ describe("sample AI-built app review", () => {
     for (const item of sampleNotVerified) expect(text).toContain(item);
   });
 
+  it("keeps fixed findings on the page and says what changed", () => {
+    const { container } = render(React.createElement(reportPage.default));
+    const text = container.textContent ?? "";
+    for (const finding of sampleFindings.filter((f) => f.fixed)) {
+      expect(text).toContain(finding.title);
+      expect(text).toContain(finding.fixed!.change);
+    }
+  });
+
   it("is linked from the offer page", () => {
     const { container } = render(React.createElement(offerPage.default));
     expect(container.querySelector('a[href="/ai-app-review/sample-report"]')).not.toBeNull();
