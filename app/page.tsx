@@ -346,6 +346,9 @@ export default function Home() {
       <section className="border-t border-[var(--border)] px-6 py-24 md:py-32">
         <div className="mx-auto max-w-[1280px]">
           <ClosingCta source="home" />
+          <Link href="/scorecard" className={`mt-10 ${accentLink}`}>
+            Not ready to talk? Check whether your AI-built app is a risk in two minutes →
+          </Link>
         </div>
       </section>
     </div>

@@ -80,6 +80,9 @@ export default function AiAppReviewPage() {
             {reviewLocalLine}
           </p>
           <OfferHeroActions source={SOURCE} spacing={offerActionsSpacing} />
+          <Link href="/scorecard" className={`mt-6 ${accentLink}`}>
+            Not ready yet? Take the free two-minute scorecard →
+          </Link>
         </div>
       </section>
       <DimCanvasBelow />

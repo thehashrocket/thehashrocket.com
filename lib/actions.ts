@@ -5,6 +5,14 @@ import { headers } from "next/headers";
 import { Resend } from "resend";
 import { PROJECT_TYPES, TIMELINES } from "@/lib/contact-options";
 import { NAME_MAX, contactFromAddress, contactSubject, isSingleEmailAddress, tooManyMessage } from "@/lib/contact-email";
+import {
+  readScorecardAnswers,
+  scorecardEmailSubject,
+  scorecardEmailText,
+  scorecardNoticeText,
+  scoreScorecard,
+  type RiskBand,
+} from "@/lib/scorecard";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { normalizeSource } from "@/lib/sources";
 
@@ -70,6 +78,18 @@ export interface ContactDraft {
 
 type LimiterName = "ip-day" | "ip" | "email" | "burst";
 
+/**
+ * Which form the limits belong to. Each form counts in its own Redis keys, so a visitor who
+ * takes the scorecard keeps their full contact allowance, and the other way round.
+ */
+interface LimitScope {
+  prefix: string;
+  /** Leads each log line, e.g. "Contact rate limit denied". */
+  label: string;
+}
+const CONTACT_SCOPE: LimitScope = { prefix: "contact", label: "Contact" };
+const SCORECARD_SCOPE: LimitScope = { prefix: "scorecard", label: "Scorecard" };
+
 /** Limiter calls give up after this long and fail open. */
 const LIMIT_TIMEOUT_MS = 1000;
 /**
@@ -133,11 +153,12 @@ const deniedGate = (resetAt: number | undefined): LimitGate => ({ denied: true, 
  * and a failed or timed-out check skips only that limiter. Upstash counts in weighted
  * fixed windows (the daily one aligned to UTC midnight).
  */
-async function checkLimits(email: string): Promise<LimitGate> {
+async function checkLimits(email: string, scope: LimitScope = CONTACT_SCOPE): Promise<LimitGate> {
+  const { prefix, label } = scope;
   if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
     // Expected locally; in production it means a missing or misspelled secret left the form unprotected.
     if (process.env.VERCEL_ENV === "production") {
-      console.warn("Contact rate limit disabled: Upstash env vars are not set", { limiter: "setup" });
+      console.warn(`${label} rate limit disabled: Upstash env vars are not set`, { limiter: "setup" });
     }
     return OPEN_GATE;
   }
@@ -165,13 +186,13 @@ async function checkLimits(email: string): Promise<LimitGate> {
     const emailKey = createHash("sha256").update(email.toLowerCase()).digest("hex");
 
     limiters = [
-      { name: "ip-day", limiter: make("contact:ip-day", Ratelimit.slidingWindow(30, "1 d")), key: ip },
-      { name: "ip", limiter: make("contact:ip", Ratelimit.slidingWindow(10, "1 h")), key: ip },
-      { name: "email", limiter: make("contact:email", Ratelimit.slidingWindow(3, "1 h")), key: emailKey },
+      { name: "ip-day", limiter: make(`${prefix}:ip-day`, Ratelimit.slidingWindow(30, "1 d")), key: ip },
+      { name: "ip", limiter: make(`${prefix}:ip`, Ratelimit.slidingWindow(10, "1 h")), key: ip },
+      { name: "email", limiter: make(`${prefix}:email`, Ratelimit.slidingWindow(3, "1 h")), key: emailKey },
     ];
-    burst = { limiter: make("contact:burst", Ratelimit.slidingWindow(10, "1 m")), key: ip };
+    burst = { limiter: make(`${prefix}:burst`, Ratelimit.slidingWindow(10, "1 m")), key: ip };
   } catch (err) {
-    console.warn("Contact rate limit unavailable, failing open", { limiter: "setup", reason: errorReason(err) });
+    console.warn(`${label} rate limit unavailable, failing open`, { limiter: "setup", reason: errorReason(err) });
     return OPEN_GATE;
   }
 
@@ -183,14 +204,14 @@ async function checkLimits(email: string): Promise<LimitGate> {
         const { remaining, reset } = await withTimeout(limiter.getRemaining(key), LIMIT_TIMEOUT_MS);
         return { name, denied: remaining <= 0, reset };
       } catch (err) {
-        console.warn("Contact rate limit unavailable, failing open", { limiter: name, reason: errorReason(err) });
+        console.warn(`${label} rate limit unavailable, failing open`, { limiter: name, reason: errorReason(err) });
         return { name, denied: false, reset: undefined };
       }
     }),
   );
   const denial = checks.find((check) => check.denied);
   if (denial) {
-    console.warn("Contact rate limit denied", { limiter: denial.name });
+    console.warn(`${label} rate limit denied`, { limiter: denial.name });
     return deniedGate(denial.reset);
   }
 
@@ -198,11 +219,11 @@ async function checkLimits(email: string): Promise<LimitGate> {
     // limit() honors the constructor timeout itself, resolving as allowed.
     const { success, reset } = await burst.limiter.limit(burst.key);
     if (!success) {
-      console.warn("Contact rate limit denied", { limiter: "burst" });
+      console.warn(`${label} rate limit denied`, { limiter: "burst" });
       return deniedGate(reset);
     }
   } catch (err) {
-    console.warn("Contact rate limit unavailable, failing open", { limiter: "burst", reason: errorReason(err) });
+    console.warn(`${label} rate limit unavailable, failing open`, { limiter: "burst", reason: errorReason(err) });
   }
 
   return {
@@ -213,10 +234,10 @@ async function checkLimits(email: string): Promise<LimitGate> {
           try {
             const result = await limiter.limit(key);
             if (result.reason === "timeout") {
-              console.warn("Contact rate limit not recorded", { limiter: name, reason: "timeout" });
+              console.warn(`${label} rate limit not recorded`, { limiter: name, reason: "timeout" });
             }
           } catch (err) {
-            console.warn("Contact rate limit not recorded", { limiter: name, reason: errorReason(err) });
+            console.warn(`${label} rate limit not recorded`, { limiter: name, reason: errorReason(err) });
           }
         }),
       );
@@ -321,4 +342,105 @@ export async function submitContact(
 
   // A test run sent nothing, so it is not a lead.
   return { success: true, error: null, code: null, submittedProjectType: projectType ?? "", leadSent: !testRun };
+}
+
+export interface ScorecardFormState {
+  success: boolean;
+  error: string | null;
+  /** Same meaning as ContactFormState.code: both get an email/booking way through. */
+  code: "rate_limited" | "send_failed" | null;
+  /** The address the write-up went to, for the confirmation line. */
+  sentTo?: string;
+  /** The band the server scored, so analytics never trusts the browser's own count. */
+  band?: RiskBand;
+  /** True only when the write-up really went out (see ContactFormState.leadSent). */
+  leadSent?: boolean;
+}
+
+const SCORECARD_SEND_FAILED = "The write-up wasn't sent. Your answers are still here, so you can try again in a minute.";
+
+/**
+ * Emails the visitor their scorecard write-up, then tells Jason who took it and how they
+ * answered. Same guards as the contact form: honeypot, one plain address, the same
+ * fail-open limits under their own "scorecard:" keys, and the test-run switch.
+ *
+ * The visitor's email holds only fixed copy and their own Yes/No/Not sure answers, so a
+ * stranger's address entered here gets one plain, harmless note, at most 3 an hour.
+ * Their reply goes to Jason's inbox. The note to Jason is best effort: a failure there is
+ * logged and the visitor still hears "sent", because their write-up did go out.
+ */
+export async function submitScorecard(
+  _prevState: ScorecardFormState,
+  formData: FormData,
+): Promise<ScorecardFormState> {
+  const email = text(formData.get("email")).trim();
+  const honeypot = text(formData.get("website"));
+  const answers = readScorecardAnswers(formData);
+
+  if (honeypot) {
+    return { success: true, error: null, code: null, sentTo: email };
+  }
+
+  const fail = (error: string, code: ScorecardFormState["code"] = null): ScorecardFormState => ({
+    success: false,
+    error,
+    code,
+  });
+
+  if (!answers) {
+    return fail("Answer every question first, then send.");
+  }
+  if (!email || email.length > EMAIL_MAX || !isSingleEmailAddress(email)) {
+    return fail("Please enter a valid email address.");
+  }
+
+  const band = scoreScorecard(answers).band;
+  const testRun = process.env.TEST_EMAIL_ENABLED === "true" && process.env.VERCEL_ENV !== "production";
+  const gate = testRun ? OPEN_GATE : await checkLimits(email, SCORECARD_SCOPE);
+  if (gate.denied) {
+    return fail(tooManyMessage(gate.resetAt), "rate_limited");
+  }
+
+  if (!testRun) {
+    const fromEmail = contactFromAddress(process.env.RESEND_FROM_EMAIL);
+    try {
+      const { error: sendError } = await withTimeout(
+        getResend().emails.send({
+          from: `Jason Shultz <${fromEmail}>`,
+          to: email,
+          // A reply reaches Jason, not the no-reply sending subdomain.
+          replyTo: CONTACT_EMAIL,
+          subject: scorecardEmailSubject(answers),
+          text: scorecardEmailText(answers),
+        }),
+        SEND_TIMEOUT_MS,
+      );
+      if (sendError) {
+        console.error("Resend scorecard send failed:", sendError);
+        return fail(SCORECARD_SEND_FAILED, "send_failed");
+      }
+    } catch (err) {
+      console.error("Scorecard send error:", err);
+      return fail(SCORECARD_SEND_FAILED, "send_failed");
+    }
+    await gate.record();
+
+    try {
+      const { error: noticeError } = await withTimeout(
+        getResend().emails.send({
+          from: `Scorecard <${fromEmail}>`,
+          to: CONTACT_EMAIL,
+          replyTo: email,
+          subject: `Scorecard: ${band} risk from ${email}`,
+          text: scorecardNoticeText(email, answers),
+        }),
+        SEND_TIMEOUT_MS,
+      );
+      if (noticeError) console.error("Scorecard notice failed:", noticeError);
+    } catch (err) {
+      console.error("Scorecard notice error:", err);
+    }
+  }
+
+  return { success: true, error: null, code: null, sentTo: email, band, leadSent: !testRun };
 }
