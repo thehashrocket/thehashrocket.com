@@ -49,6 +49,9 @@ export const TALK_MINUTES_MAX = 45;
 /** Larger builds. */
 export const BUILD_PRICE_FLOOR = 10000;
 
+/** Know Your Way Out's town study (knowyourwayout.com), quoted in the launch post. Not a consulting offer; it lives here so the price guard in test/claims.test.ts still covers it. */
+export const KYWO_STUDY_PRICE = 99;
+
 // Fixed locale and currency so server and client render the same string.
 const priceFormat = new Intl.NumberFormat("en-US", {
   style: "currency",
