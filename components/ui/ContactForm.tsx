@@ -283,28 +283,17 @@ export function ContactForm({
         )}
       </div>
 
-      {/* Follows the select (or the sent type, under a receipt); never animated. */}
-      <div data-testid="contact-flow">
+      {/* Follows the select (or the sent type, under a receipt); never animated. `contents` so it
+          leaves no empty gap in the form when there are no terms to show. */}
+      <div data-testid="contact-flow" className="contents">
         <p className="sr-only" aria-live="polite" data-testid="steps-announcement">
           {stepsAnnouncement}
         </p>
         {showTerms && (
-          <p data-testid="offer-terms" className={`mb-4 ${heroFact}`}>
+          <p data-testid="offer-terms" className={heroFact}>
             {terms.text}
           </p>
         )}
-        <h2 className="mb-3 font-mono text-sm text-[var(--accent)]">What happens next</h2>
-        <ol data-testid="next-steps" className="space-y-2 text-[var(--text-secondary)]">
-          {flow.nextSteps.map((step, i) => (
-            <li key={step} className="flex gap-3">
-              <span aria-hidden="true" className="font-mono text-sm text-[var(--text-muted)]">
-                {i + 1}
-              </span>
-              {step}
-            </li>
-          ))}
-        </ol>
-        {flow.note && <p className="mt-3 text-base text-[var(--text-secondary)]">{flow.note}</p>}
       </div>
 
       <div className="flex flex-col gap-1.5">
@@ -363,6 +352,22 @@ export function ContactForm({
       <Button type="submit" disabled={isPending}>
         {isPending ? "Sending…" : "Send message"}
       </Button>
+
+      {/* Below the button, so the steps don't split the fields; they still follow the select. */}
+      <div data-testid="next-steps-block" className="mt-4 border-t border-[var(--border)] pt-6">
+        <h2 className="mb-3 font-mono text-sm text-[var(--accent)]">What happens next</h2>
+        <ol data-testid="next-steps" className="space-y-2 text-[var(--text-secondary)]">
+          {flow.nextSteps.map((step, i) => (
+            <li key={step} className="flex gap-3">
+              <span aria-hidden="true" className="font-mono text-sm text-[var(--text-muted)]">
+                {i + 1}
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+        {flow.note && <p className="mt-3 text-base text-[var(--text-secondary)]">{flow.note}</p>}
+      </div>
     </form>
   );
 }

@@ -27,7 +27,7 @@ export default function ScorecardPage() {
             Is your AI-built app a risk?
           </h1>
           <p className="mt-6 text-xl leading-relaxed text-[var(--text-secondary)]">
-            Ten yes-or-no questions about the app someone built for your business with an AI
+            Ten quick questions about the app someone built for your business with an AI
             tool. You don&apos;t need to read code to answer them, and your result shows as soon as you finish.
           </p>
           <p className={`mt-6 ${heroFact}`}>
