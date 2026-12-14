@@ -12,9 +12,14 @@ export const SAMPLE_REVIEW = {
   appUrl: "https://www.modelchef.tv/",
   /** Date of the review, YYYY-MM-DD. Also the sitemap lastModified. */
   date: "2026-12-13",
+  /** Last change to the page, YYYY-MM-DD. The sitemap lastModified. */
+  updated: "2026-12-14",
   commit: "3bc7f13",
   summary:
     "A weekly cooking competition for language models: every week a script asks several AI models to build a small web app, has other AI models judge the results, and publishes the scores and the apps to a public website. It was built in about three weeks, largely with an AI coding assistant, with me directing and reviewing the work.",
+  /** What happened after the report. Shown above the original verdict, which stays as written. */
+  followUp:
+    "All three fixes shipped the same day as the report, and I retested each one: the test app from finding 1 can no longer get out, the live site now seals the AI-written pages, and the weekly job's building blocks are pinned. The findings below stay as I first wrote them, with what changed under each.",
   verdict:
     "Safe to keep running. The code is in better shape than most AI-built apps I see: no leaked keys, no vulnerable libraries, real tests, and a written plan for when a weekly run fails. Two fixes matter, they're both small, and together they're about half a day of work. Fix it; don't rebuild it.",
 };
@@ -62,6 +67,13 @@ export interface SampleFinding {
   protects: string;
   fix: string;
   effort: string;
+  /** Set once the fix has shipped and been retested. The finding stays on the page. */
+  fixed?: {
+    /** YYYY-MM-DD the fix shipped. */
+    date: string;
+    /** What changed and how it was checked, in plain words. */
+    change: string;
+  };
 }
 
 /** Fixes in priority order. */
@@ -75,6 +87,11 @@ export const sampleFindings: SampleFinding[] = [
       "The fairness of the scores, and the paid AI accounts. Code no person has reviewed should run with nothing it could misuse.",
     fix: "Block that kind of connection too, record it like the others, and start the test browser with none of the keys.",
     effort: "About 2 hours, including a test that proves the block holds.",
+    fixed: {
+      date: "2026-12-13",
+      change:
+        "Fixed and retested. The test browser now blocks WebSockets and the other ways past the old block: live-call connections (WebRTC), address lookups (DNS) and background helpers (service workers). Each try is recorded. It starts with a short list of harmless settings and none of the keys. I reran the same test app against the fix: nothing reached the server, and the attempt showed up in the record.",
+    },
   },
   {
     priority: "Fix soon",
@@ -84,6 +101,11 @@ export const sampleFindings: SampleFinding[] = [
     protects: "Visitors, and the site's cookie consent, which the law expects to reflect what the visitor chose.",
     fix: "Tell the web host to seal those pages too, with one setting, so they behave the same opened directly or in the frame.",
     effort: "About 1 hour.",
+    fixed: {
+      date: "2026-12-13",
+      change:
+        "Fixed and checked on the live site. Those pages now arrive with the sealing setting, and an app opened directly can no longer read or change anything the site saves, the cookie choice included.",
+    },
   },
   {
     priority: "When convenient",
@@ -93,6 +115,11 @@ export const sampleFindings: SampleFinding[] = [
     protects: "The AI accounts and the published site, against a rare but real kind of attack.",
     fix: "Pin each building block to an exact version, and turn on an automatic tool that proposes upgrades.",
     effort: "About 30 minutes.",
+    fixed: {
+      date: "2026-12-13",
+      change:
+        "Fixed. Every building block is pinned to an exact version, and an update tool now proposes upgrades once a month for a person to approve.",
+    },
   },
 ];
 
