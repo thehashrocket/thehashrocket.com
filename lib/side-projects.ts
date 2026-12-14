@@ -1,3 +1,5 @@
+import { KYWO_STUDY_PRICE, formatUsd } from "./offers";
+
 export interface SideProject {
   slug: string;
   name: string;
@@ -5,11 +7,22 @@ export interface SideProject {
   description: string;
   tags: string[];
   url?: string;
+  /** Slug of a /writing post about the project, linked from its card. */
+  postSlug?: string;
 }
 
 // The Lab: things built for fun or for my own use. Keep descriptions factual;
 // no client or employer names (see docs/DOMAIN.md confidentiality rule).
 export const sideProjects: SideProject[] = [
+  {
+    slug: "know-your-way-out",
+    name: "Know Your Way Out",
+    status: "Live",
+    description: `Evacuation routes on real roads instead of straight lines. Look up any US address for a free hazard card with official sources, see which roads you'd share on the way out in the four towns I've studied, and compare Paradise, California, drawn both ways. Any other town can order a ${formatUsd(KYWO_STUDY_PRICE)} study.`,
+    tags: ["Next.js", "Valhalla", "PostGIS", "MapLibre"],
+    url: "https://www.knowyourwayout.com/",
+    postSlug: "cars-cant-drive-straight-lines",
+  },
   {
     slug: "modelchef",
     name: "ModelChef",
