@@ -103,6 +103,7 @@ describe("ContactPage", () => {
       ["print-shops", "New build", /Start with a/, true],
       ["quickbooks-integration", "Automation sprint", /You came from the QuickBooks integration page\./, true],
       ["app-rescue", "Rescue", /You came from the app rescue page\./, true],
+      ["spreadsheet-replacement", "New build", /You came from the spreadsheet replacement page\./, true],
       ["home", "", /Start with a/, true],
       ["evil&x=1", "", /Start with a/, true],
       [["home", "work"], "", /Start with a/, true],

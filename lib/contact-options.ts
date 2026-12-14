@@ -33,6 +33,7 @@ export const PROJECT_TYPE_BY_SOURCE = {
   "print-shops": "New build",
   "quickbooks-integration": SPRINT_PROJECT_TYPE,
   "app-rescue": "Rescue",
+  "spreadsheet-replacement": "New build",
   talks: TALK_PROJECT_TYPE,
 } satisfies Partial<Record<string, ProjectType>>;
 
