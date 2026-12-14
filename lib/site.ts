@@ -14,9 +14,17 @@ export const SITE_DESCRIPTION =
   "Custom software, automation, and rescues of legacy or AI-built apps for owner-operated businesses, from a consultant with 20+ years of experience.";
 
 /**
+ * Every booking button says "Book a 20-minute call", so a Cal.com profile URL is sent
+ * straight to that event. The profile page lists every event type (15, 20 and 30 minutes)
+ * and makes the visitor choose again.
+ */
+export const BOOKING_EVENT_SLUG = "20min";
+
+/**
  * The Cal.com booking URL, tagged with where the visitor came from. Returns
  * null when NEXT_PUBLIC_CALCOM_URL is unset or invalid, so callers can fall back
- * to the contact form instead of rendering a dead button.
+ * to the contact form instead of rendering a dead button. A cal.com profile URL
+ * (one path segment) goes to BOOKING_EVENT_SLUG; a URL that already names an event is kept.
  */
 export function getBookingUrl(source?: string): string | null {
   const base = process.env.NEXT_PUBLIC_CALCOM_URL?.trim();
@@ -24,6 +32,10 @@ export function getBookingUrl(source?: string): string | null {
 
   const url = new URL(base);
   if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  const segments = url.pathname.split("/").filter(Boolean);
+  if (url.hostname === "cal.com" && segments.length === 1) {
+    url.pathname = `/${segments[0]}/${BOOKING_EVENT_SLUG}`;
+  }
   if (source) url.searchParams.set("source", source);
   return url.toString();
 }

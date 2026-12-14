@@ -32,7 +32,10 @@ export interface ScorecardQuestion {
   why: string;
   /** One thing the owner can do this week, for the write-up. */
   firstStep: string;
-  /** A risky answer here makes the result at least medium on its own. */
+  /**
+   * A risky answer here makes the result high on its own, and "Not sure" makes it at least
+   * medium: an owner who can't say whether the business owns its accounts has a real gap.
+   */
   critical?: boolean;
 }
 
@@ -141,7 +144,10 @@ export const RISKY_POINTS = 2;
 export const UNSURE_POINTS = 1;
 export const MAX_POINTS = SCORECARD_QUESTIONS.length * RISKY_POINTS;
 
-/** Up to LOW_MAX points is low; up to MEDIUM_MAX is medium; anything above is high. */
+/**
+ * Up to LOW_MAX points is low; up to MEDIUM_MAX is medium; anything above is high. A risky
+ * answer to a critical question overrides the points (see ScorecardQuestion.critical).
+ */
 export const LOW_MAX = 4;
 export const MEDIUM_MAX = 10;
 
@@ -179,6 +185,7 @@ export function scoreScorecard(answers: ScorecardAnswers): ScorecardResult {
   const unsure: ScorecardFlag[] = [];
   let points = 0;
   let criticalHit = false;
+  let criticalUnsure = false;
   for (const question of SCORECARD_QUESTIONS) {
     const answer = answers[question.id];
     if (answer === question.riskyAnswer) {
@@ -188,10 +195,12 @@ export function scoreScorecard(answers: ScorecardAnswers): ScorecardResult {
     } else if (answer === "unsure") {
       points += UNSURE_POINTS;
       unsure.push({ question, answer });
+      if (question.critical) criticalUnsure = true;
     }
   }
   let band: RiskBand = points <= LOW_MAX ? "low" : points <= MEDIUM_MAX ? "medium" : "high";
-  if (band === "low" && criticalHit) band = "medium";
+  if (criticalHit) band = "high";
+  else if (band === "low" && criticalUnsure) band = "medium";
   return { points, band, flagged: [...risky, ...unsure] };
 }
 
@@ -211,17 +220,27 @@ export const BAND_COPY: Record<RiskBand, BandCopy> = {
   },
   medium: {
     label: "Medium risk",
-    headline: "Some real gaps. None is an emergency alone, but together they add up.",
+    headline: "Some real gaps, and together they add up.",
     body: "Each gap here is the kind that turns a bad day into a bad month: a lost login, a failed update, a backup that doesn't restore.",
     next: "Work through the flagged items in the order the write-up gives. If nobody on your side can, that's exactly what the review is for.",
   },
   high: {
     label: "High risk",
-    headline: "Several things that protect a business are missing.",
+    headline: "Something that protects the business is missing.",
     body: "At least one of them could cost you customers, money or the app itself if something goes wrong, and with an app nobody is watching, something usually does.",
     next: "Hold off on new features until the flagged items are handled. A review tells you which to fix first, and whether to fix the app or replace it.",
   },
 };
+
+/** From this many "Not sure" answers, the result says so: not knowing is the finding. */
+export const UNSURE_NOTE_MIN = 5;
+
+/** A line for a result where the owner couldn't answer much; null otherwise. */
+export function unsureNote(result: ScorecardResult): string | null {
+  const count = result.flagged.filter((f) => f.answer === "unsure").length;
+  if (count < UNSURE_NOTE_MIN) return null;
+  return `You weren't sure about ${count} of the ${SCORECARD_QUESTIONS.length}. That's a finding in itself: right now nobody on your side can see what's going on inside this app, and that's the first thing a review fixes.`;
+}
 
 /** The one line about the paid review. Kept soft: it is a next step, not a pitch. */
 export function reviewLine(): string {
@@ -245,6 +264,8 @@ export function scorecardEmailText(answers: ScorecardAnswers): string {
     copy.body,
     "",
   ];
+  const note = unsureNote(result);
+  if (note) lines.push(note, "");
 
   if (result.flagged.length === 0) {
     lines.push("You didn't flag anything. Nice work.", "");
