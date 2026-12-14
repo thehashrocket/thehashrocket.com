@@ -164,6 +164,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       heading: "Got a pile of aging WordPress sites?",
       body: "I'll get them onto supported PHP, then keep them patched and backed up on a monthly maintenance retainer.",
     },
+    relatedLanding: { href: "/app-rescue", label: "Stuck with an app nobody wants to touch? See how a rescue works →" },
     beats: [
       {
         heading: "The Problem",
@@ -238,6 +239,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       heading: "Got an automation nobody understands anymore?",
       body: "I'll figure out what it actually does, tell you plainly what it'll take, and get it working again.",
     },
+    relatedLanding: { href: "/app-rescue", label: "Stuck with an app nobody wants to touch? See how a rescue works →" },
     beats: [
       {
         heading: "The Problem",

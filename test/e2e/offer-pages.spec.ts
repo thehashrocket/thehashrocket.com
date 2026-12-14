@@ -76,6 +76,14 @@ const pages: PageRow[] = [
     firstScreen: false,
   },
   {
+    path: "/app-rescue",
+    source: "app-rescue",
+    h1: /nobody wants to touch/,
+    fact: /recruiting firm/,
+    ctaText: /Book a 20-minute call|Start a conversation/,
+    firstScreen: false,
+  },
+  {
     path: "/talks",
     source: "talks",
     h1: TALK_TITLE,

@@ -93,12 +93,20 @@ const serviceChoices: { href: string; name: string; price: string; body: string;
     span: "lg:col-span-6",
   },
   {
+    href: "/app-rescue",
+    name: "App rescue",
+    price: `Starts with a ${formatReviewPrice()} review`,
+    body: "The legacy or AI-built app nobody wants to touch, mapped, made safe and fixed in priority order.",
+    cta: "See the rescue page",
+    span: "lg:col-span-6",
+  },
+  {
     href: "/talks",
     name: "Free talk",
     price: "Free",
     body: `A ${TALK_MINUTES_MIN}–${TALK_MINUTES_MAX} minute talk for your chamber, SBDC or business group.`,
     cta: "Ask about a date",
-    span: "md:col-span-2 lg:col-span-12",
+    span: "lg:col-span-6",
   },
 ];
 

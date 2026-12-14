@@ -1,3 +1,5 @@
+import { readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect } from "vitest";
 import { caseStudySlugs } from "../lib/case-studies";
 import { locationSlugs } from "../lib/locations";
@@ -6,9 +8,34 @@ import sitemap from "../app/sitemap";
 import { SAMPLE_REVIEW } from "../lib/sample-review";
 import { OFFER_ROUTES, OFFER_ROUTE_UPDATED } from "../lib/site";
 
+/** Every static route under app/: folders holding a page.tsx, skipping dynamic [segment] folders (covered by their slug lists). */
+function staticPageRoutes(dir = "app", prefix = ""): string[] {
+  return readdirSync(dir).flatMap((entry) => {
+    const path = join(dir, entry);
+    if (!statSync(path).isDirectory()) return entry === "page.tsx" ? [prefix || "/"] : [];
+    if (entry.startsWith("[") || entry.startsWith("(") || entry.startsWith("_")) return [];
+    return staticPageRoutes(path, `${prefix}/${entry}`);
+  });
+}
+
 describe("sitemap", () => {
   const entries = sitemap();
   const urls = entries.map((e) => e.url);
+
+  // Value: protects=a new page reaches Google without anyone remembering app/sitemap.ts; fails_when=a static page.tsx
+  //   ships with no sitemap entry; why_new=offer routes come from OFFER_ROUTES but one-off pages (/scorecard, the sample
+  //   report) are listed by hand; seam=none; no_claim=dynamic [slug] pages (covered by the slug-list tests below)
+  it("lists every static page in app/", () => {
+    const routes = staticPageRoutes();
+    expect(routes.length).toBeGreaterThan(10);
+    for (const route of routes) {
+      expect(urls, route).toContain(route === "/" ? "https://www.jasonshultz.com" : `https://www.jasonshultz.com${route}`);
+    }
+  });
+
+  it("lists only www.jasonshultz.com URLs", () => {
+    for (const url of urls) expect(url, url).toMatch(/^https:\/\/www\.jasonshultz\.com(\/|$)/);
+  });
 
   it("includes all case study slugs", () => {
     for (const slug of caseStudySlugs) {

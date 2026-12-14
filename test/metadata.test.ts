@@ -8,6 +8,7 @@ import { metadata as sprintMetadata } from "../app/automation-sprint/page";
 import { metadata as talksMetadata } from "../app/talks/page";
 import { metadata as careMetadata } from "../app/care-plan/page";
 import { metadata as quickbooksMetadata } from "../app/quickbooks-integration/page";
+import { metadata as rescueMetadata } from "../app/app-rescue/page";
 import type { Metadata } from "next";
 import { OFFER_ROUTES, SITE_DESCRIPTION, type OfferRoute } from "../lib/site";
 import { offerLadderText } from "../lib/offers";
@@ -19,6 +20,7 @@ const offerMetadata: Record<OfferRoute, Metadata> = {
   "/care-plan": careMetadata,
   "/print-shops": printMetadata,
   "/quickbooks-integration": quickbooksMetadata,
+  "/app-rescue": rescueMetadata,
   "/talks": talksMetadata,
 };
 

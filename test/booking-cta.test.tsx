@@ -102,6 +102,7 @@ describe("ContactPage", () => {
       ["talk-attendee", "", /Heard me speak\?/, true],
       ["print-shops", "New build", /Start with a/, true],
       ["quickbooks-integration", "Automation sprint", /You came from the QuickBooks integration page\./, true],
+      ["app-rescue", "Rescue", /You came from the app rescue page\./, true],
       ["home", "", /Start with a/, true],
       ["evil&x=1", "", /Start with a/, true],
       [["home", "work"], "", /Start with a/, true],
@@ -127,6 +128,7 @@ describe("ContactPage", () => {
       const terms = container.querySelector('[data-testid="offer-terms"]')?.textContent ?? null;
       if (source === "automation-sprint" || source === "quickbooks-integration") expect(terms, label).toMatch(/fixed before work starts/);
       else if (source === "ai-app-review") expect(terms, label).toMatch(/It's a flat \$/);
+      else if (source === "app-rescue") expect(terms, label).toMatch(/Most rescues start with a written review/);
       else if (source === "care-plan") expect(terms, label).toMatch(/a month, with \d+–\d+ hours included\./);
       else expect(terms, label).toBeNull();
       if (source === "talks" || source === "talk-attendee") {
