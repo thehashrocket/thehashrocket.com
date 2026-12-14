@@ -30,10 +30,16 @@ beforeAll(() => {
     readonly thresholds = [0];
     constructor(private callback: IntersectionObserverCallback) {}
     observe(target: Element) {
-      // Immediately trigger as intersecting
-      this.callback(
-        [{ isIntersecting: true, target } as IntersectionObserverEntry],
-        this as unknown as IntersectionObserver
+      // Report the target as intersecting. A real IntersectionObserver never
+      // calls back synchronously from observe(); it queues the callback.
+      // motion 15's useInView relies on that: its callback calls the `stop`
+      // returned by observe, which a synchronous call reaches before it is
+      // assigned ("Cannot access 'stop' before initialization").
+      queueMicrotask(() =>
+        this.callback(
+          [{ isIntersecting: true, target } as IntersectionObserverEntry],
+          this as unknown as IntersectionObserver
+        )
       );
     }
     unobserve() {}
