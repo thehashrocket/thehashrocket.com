@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { spaceGrotesk, inter, jetbrainsMono } from "@/lib/fonts";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { SceneProvider } from "@/components/layout/SceneProvider";
+import { SiteAnalytics } from "@/components/layout/SiteAnalytics";
 import { PersonJsonLd, WebSiteJsonLd } from "@/components/layout/JsonLd";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import "./globals.css";
@@ -48,7 +48,7 @@ export default function RootLayout({
           </main>
         </SceneProvider>
         <Footer />
-        <Analytics />
+        <SiteAnalytics />
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
         )}

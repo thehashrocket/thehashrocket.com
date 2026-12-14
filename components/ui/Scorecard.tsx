@@ -15,6 +15,7 @@ import {
   scoreScorecard,
   type RiskBand,
   type ScorecardAnswers,
+  unsureNote,
 } from "@/lib/scorecard";
 import { CONTACT_EMAIL, getContactHref } from "@/lib/site";
 import { Button } from "./Button";
@@ -172,6 +173,9 @@ export function Scorecard() {
             {BAND_COPY[result.band].headline}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">{BAND_COPY[result.band].body}</p>
+          {unsureNote(result) && (
+            <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">{unsureNote(result)}</p>
+          )}
 
           {result.flagged.length > 0 && (
             <>
