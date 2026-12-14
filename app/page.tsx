@@ -77,11 +77,11 @@ const serviceChoices: { href: string; name: string; price: string; body: string;
     span: "lg:col-span-3",
   },
   {
-    href: "/talks",
-    name: "Free talk",
-    price: "Free",
-    body: `A ${TALK_MINUTES_MIN}–${TALK_MINUTES_MAX} minute talk for your chamber, SBDC or business group.`,
-    cta: "Ask about a date",
+    href: "/quickbooks-integration",
+    name: "QuickBooks integration",
+    price: formatSprintPrice(),
+    body: "Orders and invoices that reach QuickBooks on their own, so nobody types them in twice.",
+    cta: "See the QuickBooks page",
     span: "lg:col-span-6",
   },
   {
@@ -91,6 +91,14 @@ const serviceChoices: { href: string; name: string; price: string; body: string;
     body: "The production portal that runs a print shop's every job, from quote to QuickBooks.",
     cta: "See the print-shop page",
     span: "lg:col-span-6",
+  },
+  {
+    href: "/talks",
+    name: "Free talk",
+    price: "Free",
+    body: `A ${TALK_MINUTES_MIN}–${TALK_MINUTES_MAX} minute talk for your chamber, SBDC or business group.`,
+    cta: "Ask about a date",
+    span: "md:col-span-2 lg:col-span-12",
   },
 ];
 

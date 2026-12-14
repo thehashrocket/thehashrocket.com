@@ -49,6 +49,15 @@ export function contactIntro(source: string | undefined): ContactIntro {
           termsType: REVIEW_PROJECT_TYPE,
         },
       };
+    case "quickbooks-integration":
+      return {
+        text: "Tell me which system your orders or jobs live in, and what gets retyped into QuickBooks.",
+        context: "You came from the QuickBooks integration page.",
+        terms: {
+          text: `Most QuickBooks integrations fit an automation sprint: ${formatSprintPrice()}, fixed before work starts.`,
+          termsType: SPRINT_PROJECT_TYPE,
+        },
+      };
     case "automation-sprint":
       return {
         text: GENERIC_OPENING,

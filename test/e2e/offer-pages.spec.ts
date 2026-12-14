@@ -68,6 +68,14 @@ const pages: PageRow[] = [
     firstScreen: false,
   },
   {
+    path: "/quickbooks-integration",
+    source: "quickbooks-integration",
+    h1: /QuickBooks twice/,
+    fact: /pharmaceutical wholesaler/,
+    ctaText: /Book a 20-minute call|Start a conversation/,
+    firstScreen: false,
+  },
+  {
     path: "/talks",
     source: "talks",
     h1: TALK_TITLE,
