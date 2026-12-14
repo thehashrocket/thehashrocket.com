@@ -31,6 +31,7 @@ export const PROJECT_TYPE_BY_SOURCE = {
   "automation-sprint": SPRINT_PROJECT_TYPE,
   "care-plan": CARE_PROJECT_TYPE,
   "print-shops": "New build",
+  "quickbooks-integration": SPRINT_PROJECT_TYPE,
   talks: TALK_PROJECT_TYPE,
 } satisfies Partial<Record<string, ProjectType>>;
 

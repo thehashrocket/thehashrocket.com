@@ -101,6 +101,7 @@ describe("ContactPage", () => {
       ["talks", "A talk for my group", /Tell me about your group/, false],
       ["talk-attendee", "", /Heard me speak\?/, true],
       ["print-shops", "New build", /Start with a/, true],
+      ["quickbooks-integration", "Automation sprint", /You came from the QuickBooks integration page\./, true],
       ["home", "", /Start with a/, true],
       ["evil&x=1", "", /Start with a/, true],
       [["home", "work"], "", /Start with a/, true],
@@ -116,7 +117,7 @@ describe("ContactPage", () => {
       const expectedSteps =
         source === "talks"
           ? /We pick a date and a format\./
-          : source === "automation-sprint"
+          : source === "automation-sprint" || source === "quickbooks-integration"
             ? /We do a 20-minute call about the process\./
             : source === "ai-app-review"
               ? /confirm the app fits the review’s scope\./
@@ -124,7 +125,7 @@ describe("ContactPage", () => {
       expect(steps, label).toMatch(expectedSteps);
       // The offer's price line sits with its steps, only for the priced offers.
       const terms = container.querySelector('[data-testid="offer-terms"]')?.textContent ?? null;
-      if (source === "automation-sprint") expect(terms, label).toMatch(/fixed before work starts/);
+      if (source === "automation-sprint" || source === "quickbooks-integration") expect(terms, label).toMatch(/fixed before work starts/);
       else if (source === "ai-app-review") expect(terms, label).toMatch(/It's a flat \$/);
       else if (source === "care-plan") expect(terms, label).toMatch(/a month, with \d+–\d+ hours included\./);
       else expect(terms, label).toBeNull();

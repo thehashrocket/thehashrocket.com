@@ -16,6 +16,7 @@ describe("normalizeSource", () => {
       "locations",
       "ai-app-review",
       "print-shops",
+      "quickbooks-integration",
       "automation-sprint",
       "care-plan",
       "talks",
