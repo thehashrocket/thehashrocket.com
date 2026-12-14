@@ -24,8 +24,8 @@ importers:
         specifier: ^9.8.2
         version: 9.8.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0)
       '@sentry/nextjs':
-        specifier: ^11.24.0
-        version: 11.24.0(next@16.5.1(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4))(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
+        specifier: ^11.26.0
+        version: 11.26.0(next@16.5.1(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4))(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
       '@upstash/ratelimit':
         specifier: ^2.2.4
         version: 2.2.4(@upstash/redis@1.41.1)
@@ -48,8 +48,8 @@ importers:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
       resend:
-        specifier: ^6.42.0
-        version: 6.42.0
+        specifier: ^6.43.2
+        version: 6.43.2
       three:
         specifier: ^0.187.0
         version: 0.187.0
@@ -1231,16 +1231,16 @@ packages:
   '@rtsao/scc@1.1.0':
     resolution: {integrity: sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==}
 
-  '@sentry/browser-utils@11.24.0':
-    resolution: {integrity: sha512-l4BdNeou22JbZAa3C9v8H/cqtvnIFB9sf2AxA25pu6SPBA6+Eleys9JjqUNP8baaFUT9pW2Lv9gKLoh88oTplg==}
+  '@sentry/browser-utils@11.26.0':
+    resolution: {integrity: sha512-ml5RueSRXNr6srq3fXOZSLeeuSm+GaZCq0ojMpKak3WaEinmJpMf8N3CJUgFpUlwyDqn9WOPT26cjeOGSbpLcQ==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/browser@11.24.0':
-    resolution: {integrity: sha512-BDfNBIo9TNcoLFz1Fa0Ca0CB6OAbDsZNdyibxWsXdmDviGsFUy8zopbR5/AbpZPpLY/pJtLJlywgFxXq4jnfvQ==}
+  '@sentry/browser@11.26.0':
+    resolution: {integrity: sha512-d5ExN9siriPAXjpxT6tmzLrXN8WeJpcytMDBzmv9szBqBh6G9eOtFL44J5nzdJChh20fKDmnSkx9lxiQrCxHwg==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/bundler-plugins@11.24.0':
-    resolution: {integrity: sha512-6MHOy8QzlQ6ZMo0BahyakjNAgJUFRZfs+7Vy/DvkYb7ka7al2q21BQQfXb0p1Nv6EYtGpDJLoVccngqmVOF3cQ==}
+  '@sentry/bundler-plugins@11.26.0':
+    resolution: {integrity: sha512-9Be8xzHOvQJ/BdoGKZHoQPGg3g5sftg7XAZNEhLo9bP+HdsCdpoct1PAK7ajXIDyM/LOgprVASRNnJz5Qp+xKw==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
     peerDependencies:
       rollup: '>=3.2.0'
@@ -1251,14 +1251,17 @@ packages:
       webpack:
         optional: true
 
-  '@sentry/cloudflare@11.24.0':
-    resolution: {integrity: sha512-/II0M48rHWS6g+CXAUOvSobgowA1vjrMlKHv59n057GbTtRnm+ir7Sv8YnesEdPl5OX3GTGRJqokhvXTgRFnRQ==}
+  '@sentry/cloudflare@11.26.0':
+    resolution: {integrity: sha512-KHmK0ofQxMmL+auhllON2QnTEFqI9b1Go92E4+GXhfXNDNShFUHT3FZDwzBp7crGMlg8htnSy6/CbF093uOYkQ==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
     peerDependencies:
+      '@cloudflare/config': ^1.0.0
       '@cloudflare/workers-types': ^4.x || ^5.x
       vite: ^6.1.0 || ^7.0.0 || ^8.0.0
       wrangler: ^4.x
     peerDependenciesMeta:
+      '@cloudflare/config':
+        optional: true
       '@cloudflare/workers-types':
         optional: true
       vite:
@@ -1266,24 +1269,24 @@ packages:
       wrangler:
         optional: true
 
-  '@sentry/conventions@0.37.0':
-    resolution: {integrity: sha512-5bJK79u1g3ATUn9pbv7v5DrBSBjc30Ae9NkjSj6YhR6PlZO80gHyppXnl7O6hsujwuRHhb9hVWIUA1dlkD1YFQ==}
+  '@sentry/conventions@0.38.0':
+    resolution: {integrity: sha512-JMjECG8vRRZUffebxoqx9BVorVd0J0u4t9xJGY3E2VAGce47v/C6JutV+5muoEXHgDrx68OnMFaQA8qNeD/0tw==}
     engines: {node: '>=14'}
 
-  '@sentry/core@11.24.0':
-    resolution: {integrity: sha512-iDz/1vLF9CmJlZhhiK8I8lr6T2F0o+1A6SiniP65rnYc/3HmYJkwIeQtEGoDLN7KnHwAHH3UQKCMqz44/gzgAA==}
+  '@sentry/core@11.26.0':
+    resolution: {integrity: sha512-YB9NFkO4hbw4CR7Jprwu15xykTN8y4xVK8qKPfax6EVx5uq4r8A92NHomGr+beUuw8/UoJ04X6G/VzdHjkBErA==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/feedback@11.24.0':
-    resolution: {integrity: sha512-gkDb4phOcMyTLakBAAa3MVPKe3CJkS/8xGrV4uOiJ4izzHYPJBbc05YMpQTtdcka5VONBxjtJqaeTqvzf7jaqw==}
+  '@sentry/feedback@11.26.0':
+    resolution: {integrity: sha512-Nrgxv7Zqc2CKcJasJCdo1//Ke2DibsbzqJtgezXRj91WTVno1zuSbdJlQid3aETNjziWQq9GJ8rzIVCCtcMMBA==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/nextjs@11.24.0':
-    resolution: {integrity: sha512-yVV85DawU0970PAv9ht00WuPUA/IaDLmZfO+eg9ltb4Rak02VchL6HeMhAN1ZePo29Cu2BsWS1hV4gTSUkNr4A==}
+  '@sentry/nextjs@11.26.0':
+    resolution: {integrity: sha512-G4jaxltU9qAbnO6BFUo+j18m2eigrV4FJsK4JaAtyoLio1aeIJoSBV/Xo6q6umiYfOOmFBHeaO+JH+cNSolyzQ==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
     peerDependencies:
-      '@sentry/bun': 11.24.0
-      '@sentry/deno': 11.24.0
+      '@sentry/bun': 11.26.0
+      '@sentry/deno': 11.26.0
       next: ^14.0 || ^15.0.0-rc.0 || ^16.0.0-0
     peerDependenciesMeta:
       '@sentry/bun':
@@ -1291,18 +1294,18 @@ packages:
       '@sentry/deno':
         optional: true
 
-  '@sentry/node@11.24.0':
-    resolution: {integrity: sha512-oujK6DLO/aEg0dX+NIyY74DRtEhtUmPn87pZQnfH5p+85RTKUYEvmKo4QyNSIFOumORVhERjEJ4mQ688eck6aw==}
+  '@sentry/node@11.26.0':
+    resolution: {integrity: sha512-XhO2JElXGeuKs8Iy1jYzcQei/RwvCK6oLS8gUSQOD45LbA37jYvv6xdt+ij/4Jnr/1j0KSOoJ04sBoKcAJ/pNA==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/opentelemetry@11.24.0':
-    resolution: {integrity: sha512-Sen/mSCZ6cAzEeisRLBa7LeH0EAIZ6z6yYsDEXxDnmDWi2CPr6pOcofhDIb6QsiQXKg544flTBhNv5F7bvmJrg==}
+  '@sentry/opentelemetry@11.26.0':
+    resolution: {integrity: sha512-eDMTou6yD1SQLp21g8dDzjh3BbFNLXPCuJ5J/vr15x4KEJrU4eowgxE2hhsJle4EViNRfgl+PnH4dTg0UtCiVw==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
     peerDependencies:
       '@opentelemetry/api': ^1.9.0
 
-  '@sentry/react@11.24.0':
-    resolution: {integrity: sha512-2jWKKiJeQw+nVQ2JJI6w8gTdmHc104HIV5rtZxcZfNHf+bTGO8BFKGEcUlyeIUxS9ryI2nLZBs3PqZyzuinnLQ==}
+  '@sentry/react@11.26.0':
+    resolution: {integrity: sha512-xdlNBzwhycte5YI2WrOfpUR2Pm1BWajHWnpM6h1uzMwDzY5gM8yOiUC8XJ5MwNnRzLQtDjKiuQg+84PLxzQs5Q==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
     peerDependencies:
       react: 17.x || 18.x || 19.x
@@ -1311,24 +1314,24 @@ packages:
       react-router:
         optional: true
 
-  '@sentry/replay-canvas@11.24.0':
-    resolution: {integrity: sha512-NhpJWVErV9LXgNJ7U+4ufrYeyjjChPB+NhYmdqLmyY4zv3/ckLHYseRhkLZx3uayyK41+Fn/gbHBwkV/Fte0WQ==}
+  '@sentry/replay-canvas@11.26.0':
+    resolution: {integrity: sha512-MWG/2dSV6sUfrOWFUXkvGbM5bBjw95VWsNF1huQyqYXcK0fCBO/jJRjB3paL+gbWCbnzkZ+R5Gv6e9MePppQ8Q==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/replay@11.24.0':
-    resolution: {integrity: sha512-ASqeb0sWFgq6J+qyKiUSMwR/Y4Qz8adE+mYWGapSLPQtJ+DlbHui3mYMjeHz0RD//C4e81r/aaKXQegfrrAiZg==}
+  '@sentry/replay@11.26.0':
+    resolution: {integrity: sha512-0Yq7dHr8vKdR+wWN1/fEVD6bu9idL/aU1b+Rm6sRDe6DgFPMRc9fEq90SlHf5PXMxCC0QonLqllUBlYFdFusKA==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/server-runtime-injection@11.24.0':
-    resolution: {integrity: sha512-5yxQA35oTaYi2GnHWyobGT1hOBPCBBz0MJ6wV7elCZ9mW+Cf0Q8I+jJVjL6X5J52AeDMQKDQbNFL1JFWjxzx3g==}
+  '@sentry/server-runtime-injection@11.26.0':
+    resolution: {integrity: sha512-MxgRBECDJ3zeB2aSYLlL0ZaX9JT627HY4UqWMiQX2t5Vf2Ck2yiM8n5IyJ45AQEBpYS36RRJan8Mq9NtYXc9eQ==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/server-utils@11.24.0':
-    resolution: {integrity: sha512-ZdG409H/Bi/FES6IpkYB+3UcDH9RyzwGBGpCqVrtKdrKE9dP6QWrrpDkNzSpKELCABE1qwX5XfJJEvWryMilwA==}
+  '@sentry/server-utils@11.26.0':
+    resolution: {integrity: sha512-1j7ZLjPkk0xSb13OoRGl0aQ8QfJngY2kRJjCUsOTiy/sZhf1/8vyZe7HSgS/4PU/DQC6O5borhFROODbIHmPww==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/vercel-edge@11.24.0':
-    resolution: {integrity: sha512-rTJ0M/cSVKbjJoo01QDEIZ1oEfaR+RPWgJlPKTr/eX9tpeDIJdQupHuYSqTa9NwkGBUl47EctJKtfIqSPRV+QQ==}
+  '@sentry/vercel-edge@11.26.0':
+    resolution: {integrity: sha512-4xjiDGUJc8k/Y9yuOaqOF9N6/k5pLAH/BHbpoWIgtMyMZJaYZDht3uv3HXZ/PaiVKSl1M+xLg6nXD8Z0McO4uw==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
   '@stablelib/base64@1.0.1':
@@ -3003,10 +3006,6 @@ packages:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
     hasBin: true
 
-  lru-cache@11.5.3:
-    resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
-    engines: {node: 20 || >=22}
-
   lru-cache@11.6.0:
     resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
     engines: {node: 20 || >=22}
@@ -3330,8 +3329,8 @@ packages:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
     engines: {node: '>=0.10.0'}
 
-  resend@6.42.0:
-    resolution: {integrity: sha512-MYvFgBHSIIyRcPzHGGenvSsGlwmhU24bYwgipz/SKeOBLIiTWeTojxtFWxev83rKE6x5Zj+TDbk/cZLJDmRrzQ==}
+  resend@6.43.2:
+    resolution: {integrity: sha512-6p5d378EKr3oe2dmtwszFv0kWp3+dOlN61ztcxkdPyTF60h/AQ29k3HE4goSdzhgZjtsf9915UvpWaPHPOrNLQ==}
     engines: {node: '>=20'}
     peerDependencies:
       '@react-email/render': '*'
@@ -4783,24 +4782,24 @@ snapshots:
 
   '@rtsao/scc@1.1.0': {}
 
-  '@sentry/browser-utils@11.24.0':
+  '@sentry/browser-utils@11.26.0':
     dependencies:
-      '@sentry/conventions': 0.37.0
-      '@sentry/core': 11.24.0
+      '@sentry/conventions': 0.38.0
+      '@sentry/core': 11.26.0
       web-vitals: 6.2.3
 
-  '@sentry/browser@11.24.0':
+  '@sentry/browser@11.26.0':
     dependencies:
-      '@sentry/browser-utils': 11.24.0
-      '@sentry/conventions': 0.37.0
-      '@sentry/core': 11.24.0
-      '@sentry/feedback': 11.24.0
-      '@sentry/replay': 11.24.0
-      '@sentry/replay-canvas': 11.24.0
+      '@sentry/browser-utils': 11.26.0
+      '@sentry/conventions': 0.38.0
+      '@sentry/core': 11.26.0
+      '@sentry/feedback': 11.26.0
+      '@sentry/replay': 11.26.0
+      '@sentry/replay-canvas': 11.26.0
 
-  '@sentry/bundler-plugins@11.24.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))':
+  '@sentry/bundler-plugins@11.26.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))':
     dependencies:
-      '@sentry/core': 11.24.0
+      '@sentry/core': 11.26.0
       glob: 14.0.8
       magic-string: 1.4.5
       oxc-parser: 0.152.0
@@ -4809,14 +4808,14 @@ snapshots:
       rollup: 4.65.1
       webpack: 5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32)
 
-  '@sentry/cloudflare@11.24.0(rollup@4.65.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4))(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))':
+  '@sentry/cloudflare@11.26.0(rollup@4.65.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4))(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))':
     dependencies:
       '@opentelemetry/api': 1.9.1
-      '@sentry/bundler-plugins': 11.24.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
-      '@sentry/conventions': 0.37.0
-      '@sentry/core': 11.24.0
-      '@sentry/opentelemetry': 11.24.0(@opentelemetry/api@1.9.1)
-      '@sentry/server-utils': 11.24.0
+      '@sentry/bundler-plugins': 11.26.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
+      '@sentry/conventions': 0.38.0
+      '@sentry/core': 11.26.0
+      '@sentry/opentelemetry': 11.26.0(@opentelemetry/api@1.9.1)
+      '@sentry/server-utils': 11.26.0
       magic-string: 0.30.21
     optionalDependencies:
       vite: 8.4.2(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4)
@@ -4824,34 +4823,35 @@ snapshots:
       - rollup
       - webpack
 
-  '@sentry/conventions@0.37.0': {}
+  '@sentry/conventions@0.38.0': {}
 
-  '@sentry/core@11.24.0':
+  '@sentry/core@11.26.0':
     dependencies:
-      '@sentry/conventions': 0.37.0
+      '@sentry/conventions': 0.38.0
 
-  '@sentry/feedback@11.24.0':
+  '@sentry/feedback@11.26.0':
     dependencies:
-      '@sentry/core': 11.24.0
+      '@sentry/core': 11.26.0
 
-  '@sentry/nextjs@11.24.0(next@16.5.1(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4))(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))':
+  '@sentry/nextjs@11.26.0(next@16.5.1(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4))(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))':
     dependencies:
       '@opentelemetry/api': 1.9.1
       '@rollup/plugin-commonjs': 28.0.1(rollup@4.65.1)
-      '@sentry/browser-utils': 11.24.0
-      '@sentry/bundler-plugins': 11.24.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
-      '@sentry/cloudflare': 11.24.0(rollup@4.65.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4))(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
-      '@sentry/conventions': 0.37.0
-      '@sentry/core': 11.24.0
-      '@sentry/node': 11.24.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
-      '@sentry/opentelemetry': 11.24.0(@opentelemetry/api@1.9.1)
-      '@sentry/react': 11.24.0(react@19.3.1)
-      '@sentry/server-runtime-injection': 11.24.0
-      '@sentry/server-utils': 11.24.0
-      '@sentry/vercel-edge': 11.24.0
+      '@sentry/browser-utils': 11.26.0
+      '@sentry/bundler-plugins': 11.26.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
+      '@sentry/cloudflare': 11.26.0(rollup@4.65.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4))(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
+      '@sentry/conventions': 0.38.0
+      '@sentry/core': 11.26.0
+      '@sentry/node': 11.26.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
+      '@sentry/opentelemetry': 11.26.0(@opentelemetry/api@1.9.1)
+      '@sentry/react': 11.26.0(react@19.3.1)
+      '@sentry/server-runtime-injection': 11.26.0
+      '@sentry/server-utils': 11.26.0
+      '@sentry/vercel-edge': 11.26.0
       next: 16.5.1(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       rollup: 4.65.1
     transitivePeerDependencies:
+      - '@cloudflare/config'
       - '@cloudflare/workers-types'
       - react
       - react-router
@@ -4859,59 +4859,59 @@ snapshots:
       - webpack
       - wrangler
 
-  '@sentry/node@11.24.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))':
+  '@sentry/node@11.26.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))':
     dependencies:
       '@opentelemetry/api': 1.9.1
-      '@sentry/bundler-plugins': 11.24.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
-      '@sentry/conventions': 0.37.0
-      '@sentry/core': 11.24.0
-      '@sentry/opentelemetry': 11.24.0(@opentelemetry/api@1.9.1)
-      '@sentry/server-runtime-injection': 11.24.0
-      '@sentry/server-utils': 11.24.0
+      '@sentry/bundler-plugins': 11.26.0(rollup@4.65.1)(webpack@5.106.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32))
+      '@sentry/conventions': 0.38.0
+      '@sentry/core': 11.26.0
+      '@sentry/opentelemetry': 11.26.0(@opentelemetry/api@1.9.1)
+      '@sentry/server-runtime-injection': 11.26.0
+      '@sentry/server-utils': 11.26.0
     transitivePeerDependencies:
       - rollup
       - webpack
 
-  '@sentry/opentelemetry@11.24.0(@opentelemetry/api@1.9.1)':
+  '@sentry/opentelemetry@11.26.0(@opentelemetry/api@1.9.1)':
     dependencies:
       '@opentelemetry/api': 1.9.1
-      '@sentry/conventions': 0.37.0
-      '@sentry/core': 11.24.0
+      '@sentry/conventions': 0.38.0
+      '@sentry/core': 11.26.0
 
-  '@sentry/react@11.24.0(react@19.3.1)':
+  '@sentry/react@11.26.0(react@19.3.1)':
     dependencies:
-      '@sentry/browser': 11.24.0
-      '@sentry/conventions': 0.37.0
-      '@sentry/core': 11.24.0
+      '@sentry/browser': 11.26.0
+      '@sentry/conventions': 0.38.0
+      '@sentry/core': 11.26.0
       react: 19.3.1
 
-  '@sentry/replay-canvas@11.24.0':
+  '@sentry/replay-canvas@11.26.0':
     dependencies:
-      '@sentry/browser-utils': 11.24.0
-      '@sentry/core': 11.24.0
-      '@sentry/replay': 11.24.0
+      '@sentry/browser-utils': 11.26.0
+      '@sentry/core': 11.26.0
+      '@sentry/replay': 11.26.0
 
-  '@sentry/replay@11.24.0':
+  '@sentry/replay@11.26.0':
     dependencies:
-      '@sentry/browser-utils': 11.24.0
-      '@sentry/core': 11.24.0
+      '@sentry/browser-utils': 11.26.0
+      '@sentry/core': 11.26.0
 
-  '@sentry/server-runtime-injection@11.24.0':
+  '@sentry/server-runtime-injection@11.26.0':
     dependencies:
-      '@sentry/core': 11.24.0
-      '@sentry/server-utils': 11.24.0
+      '@sentry/core': 11.26.0
+      '@sentry/server-utils': 11.26.0
 
-  '@sentry/server-utils@11.24.0':
+  '@sentry/server-utils@11.26.0':
     dependencies:
       '@opentelemetry/api': 1.9.1
-      '@sentry/conventions': 0.37.0
-      '@sentry/core': 11.24.0
+      '@sentry/conventions': 0.38.0
+      '@sentry/core': 11.26.0
 
-  '@sentry/vercel-edge@11.24.0':
+  '@sentry/vercel-edge@11.26.0':
     dependencies:
       '@opentelemetry/api': 1.9.1
-      '@sentry/core': 11.24.0
-      '@sentry/server-utils': 11.24.0
+      '@sentry/core': 11.26.0
+      '@sentry/server-utils': 11.26.0
 
   '@stablelib/base64@1.0.1': {}
 
@@ -6690,8 +6690,6 @@ snapshots:
     dependencies:
       js-tokens: 4.0.0
 
-  lru-cache@11.5.3: {}
-
   lru-cache@11.6.0: {}
 
   lru-cache@5.1.1:
@@ -6931,7 +6929,7 @@ snapshots:
 
   path-scurry@3.0.0:
     dependencies:
-      lru-cache: 11.5.3
+      lru-cache: 11.6.0
       minipass: 7.1.3
 
   picocolors@1.1.1: {}
@@ -7025,7 +7023,7 @@ snapshots:
 
   require-from-string@2.0.2: {}
 
-  resend@6.42.0:
+  resend@6.43.2:
     dependencies:
       postal-mime: 2.7.6
       standardwebhooks: 1.1.1
