@@ -3,8 +3,8 @@
  * Tests for app/writing/page.tsx, app/writing/[slug]/page.tsx and the share images
  * app/writing/opengraph-image.tsx and app/writing/[slug]/opengraph-image.tsx.
  */
-// Value: protects=the index lists every post, a post renders its approved body, the worksheet link and one booking CTA
-//   tagged with its source, the share card carries the post's own title and summary, and unknown slugs 404 (pages and
+// Value: protects=the index lists every post, a post renders its approved body and links, and the worksheet link and one
+//   booking CTA tagged with its source when the post asks for them, the share card carries the post's own title and summary, and unknown slugs 404 (pages and
 //   images); fails_when=a post drops off the index, the CTA or worksheet link goes missing or untagged, openGraph falls
 //   back to the layout's title, or a share image builds for a slug with no post; why_new=/writing is new (#131);
 //   seam=next/link and next/navigation mocked; no_claim=the image renders (e2e covers serving)
@@ -26,7 +26,7 @@ vi.mock("next/navigation", () => ({
 
 const { default: React } = await import("react");
 const { render } = await import("@testing-library/react");
-const { postSlugs, posts } = await import("@/lib/posts");
+const { paragraphText, postSlugs, posts } = await import("@/lib/posts");
 const { WORKSHEET } = await import("@/lib/talk");
 const indexPage = await import("@/app/writing/page");
 const postPage = await import("@/app/writing/[slug]/page");
@@ -65,17 +65,30 @@ describe("/writing/[slug]", () => {
     expect(await postImage.generateStaticParams()).toEqual(expected);
   });
 
-  it.each(postSlugs)("%s renders its body, the worksheet and one tagged booking CTA", async (slug) => {
+  it.each(postSlugs)("%s renders its body, and the worksheet and tagged booking CTA when it asks for them", async (slug) => {
+    const post = posts[slug];
     const { container } = render(await postPage.default(params(slug)));
-    expect(container.querySelector("h1")?.textContent).toBe(posts[slug].title);
-    for (const paragraph of posts[slug].body) expect(container.textContent).toContain(paragraph);
+    expect(container.querySelector("h1")?.textContent).toBe(post.title);
+    const paragraphs = [...container.querySelectorAll("article p")].map((p) => p.textContent);
+    for (const paragraph of post.body) expect(paragraphs).toContain(paragraphText(paragraph));
+
+    // Every link in the body renders with its own href.
+    for (const paragraph of post.body) {
+      if (typeof paragraph === "string") continue;
+      for (const span of paragraph) {
+        if (typeof span === "string" || !("href" in span)) continue;
+        const link = [...container.querySelectorAll(`article a[href='${span.href}']`)].find((a) => a.textContent === span.text);
+        expect(link, `${slug}: ${span.text}`).toBeDefined();
+      }
+    }
 
     const worksheet = container.querySelector(`a[href='${WORKSHEET.href}']`);
-    expect(worksheet?.hasAttribute("download")).toBe(true);
+    expect(worksheet !== null, `${slug}: worksheet`).toBe(post.worksheet);
+    if (worksheet) expect(worksheet.hasAttribute("download")).toBe(true);
 
     // Booking on or off, the one CTA carries the post's source.
     const cta = [...container.querySelectorAll("a")].filter((a) => a.href.includes(`source=writing-${slug}`));
-    expect(cta).toHaveLength(1);
+    expect(cta).toHaveLength(post.booking ? 1 : 0);
   });
 
   it.each(postSlugs)("%s shares as an article with its own title and summary", async (slug) => {
