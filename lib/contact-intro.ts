@@ -58,6 +58,15 @@ export function contactIntro(source: string | undefined): ContactIntro {
           termsType: SPRINT_PROJECT_TYPE,
         },
       };
+    case "app-rescue":
+      return {
+        text: "Tell me what the app does for the business and what happened to the person who built it.",
+        context: "You came from the app rescue page.",
+        terms: {
+          text: `Most rescues start with a written review: a flat ${formatReviewPrice()} for a single app, with the report within ${REVIEW_TURNAROUND}.`,
+          termsType: "Rescue",
+        },
+      };
     case "automation-sprint":
       return {
         text: GENERIC_OPENING,

@@ -48,7 +48,7 @@ export function getContactHref(source?: string): string {
  * Offer and talk pages, not only priced offers. The sitemap, metadata,
  * first-screen and canvas-dimming checks all iterate this list.
  */
-export const OFFER_ROUTES = ["/automation-sprint", "/ai-app-review", "/care-plan", "/print-shops", "/quickbooks-integration", "/talks"] as const;
+export const OFFER_ROUTES = ["/automation-sprint", "/ai-app-review", "/care-plan", "/print-shops", "/quickbooks-integration", "/app-rescue", "/talks"] as const;
 
 export type OfferRoute = (typeof OFFER_ROUTES)[number];
 
@@ -59,5 +59,6 @@ export const OFFER_ROUTE_UPDATED: Record<OfferRoute, string> = {
   "/care-plan": "2026-11-15",
   "/print-shops": "2026-11-14",
   "/quickbooks-integration": "2026-12-14",
+  "/app-rescue": "2026-12-14",
   "/talks": "2026-11-30",
 };

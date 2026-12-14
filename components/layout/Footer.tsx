@@ -11,6 +11,7 @@ const internalLinks = [
   { href: "/care-plan", label: "Care plan" },
   { href: "/print-shops", label: "Print shops" },
   { href: "/quickbooks-integration", label: "QuickBooks integration" },
+  { href: "/app-rescue", label: "App rescue" },
   { href: "/talks", label: "Talks" },
   { href: "/writing", label: "Writing" },
   { href: "/locations", label: "Locations" },
