@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { DimCanvas } from "@/components/ui/DimCanvas";
 import { inlineLink } from "@/components/ui/styles";
-import { formatPostDate, getPost, postSlugs } from "@/lib/posts";
+import { formatPostDate, getPost, paragraphText, postSlugs, type Paragraph } from "@/lib/posts";
 import { WORKSHEET } from "@/lib/talk";
 
 type PageParams = { slug: string };
@@ -65,21 +65,46 @@ export default async function PostPage({
 
         <div className="mt-12 space-y-6 text-lg leading-relaxed text-[var(--text-secondary)]">
           {post.body.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraphText(paragraph)}>
+              <ParagraphSpans paragraph={paragraph} />
+            </p>
           ))}
         </div>
 
-        <p className="mt-8 text-lg leading-relaxed">
-          <a href={WORKSHEET.href} download className={inlineLink}>
-            {WORKSHEET.label} (PDF)
-          </a>
-        </p>
+        {post.worksheet && (
+          <p className="mt-8 text-lg leading-relaxed">
+            <a href={WORKSHEET.href} download className={inlineLink}>
+              {WORKSHEET.label} (PDF)
+            </a>
+          </p>
+        )}
 
-        {/* The post's one CTA. The last paragraph already asks for the call, so no heading. */}
-        <div className="mt-12 border-t border-[var(--border)] pt-12">
-          <BookingLink source={`writing-${slug}`} />
-        </div>
+        {/* The post's one CTA. Its last paragraph already asks for the call, so no heading. */}
+        {post.booking && (
+          <div className="mt-12 border-t border-[var(--border)] pt-12">
+            <BookingLink source={`writing-${slug}`} />
+          </div>
+        )}
       </article>
     </div>
   );
+}
+
+function ParagraphSpans({ paragraph }: { paragraph: Paragraph }) {
+  if (typeof paragraph === "string") return paragraph;
+  return paragraph.map((span, i) => {
+    if (typeof span === "string") return span;
+    if ("href" in span) {
+      return (
+        <a key={i} href={span.href} className={inlineLink}>
+          {span.text}
+        </a>
+      );
+    }
+    return (
+      <strong key={i} className="font-semibold text-[var(--text-primary)]">
+        {span.text}
+      </strong>
+    );
+  });
 }

@@ -3,7 +3,16 @@
 // test/claims.test.ts. Revisit MDX at three or more posts.
 //
 // Every string here is published under Jason's name: use approved copy only,
-// including the summary. The page adds the booking button after the body.
+// including the summary. Each post says whether the page adds the talk
+// worksheet and the booking button after the body.
+
+import { KYWO_STUDY_PRICE, formatUsd } from "./offers";
+
+/** A run of text inside a paragraph: plain, a link, or bold. */
+export type Span = string | { text: string; href: string } | { text: string; strong: true };
+
+/** A paragraph: plain text, or spans when it carries a link or bold text. */
+export type Paragraph = string | Span[];
 
 export interface Post {
   slug: string;
@@ -12,9 +21,22 @@ export interface Post {
   date: string;
   /** One line for the /writing index, meta description and share card. */
   summary: string;
-  /** Body paragraphs, plain text, in order. */
-  body: string[];
+  /** Body paragraphs, in order. */
+  body: Paragraph[];
+  /** Show the talk worksheet download after the body. */
+  worksheet: boolean;
+  /** Show the booking CTA after the body. Off when the post makes its own ask. */
+  booking: boolean;
 }
+
+/** A paragraph's text with links and bold flattened, for tests and search. */
+export function paragraphText(paragraph: Paragraph): string {
+  return typeof paragraph === "string" ? paragraph : paragraph.map((span) => (typeof span === "string" ? span : span.text)).join("");
+}
+
+const KYWO = "https://www.knowyourwayout.com";
+const PARADISE = `${KYWO}/compare/paradise`;
+const CAMP_FIRE = "https://www.fire.ca.gov/our-impact/remembering-the-camp-fire";
 
 export const posts: Record<string, Post> = {
   "automate-the-boring-job-first": {
@@ -36,6 +58,49 @@ export const posts: Record<string, Post> = {
       "It also helps to start where a mistake is cheap. A weekly report that goes out wrong gets a correction. Payroll that goes out wrong is a much worse week. Do the report first.",
       "That's how the Automation sprint works: one process, a fixed price, two to three weeks. If you have a job in mind and want a second opinion on whether it's a good first candidate, book a 20-minute call and bring the spreadsheet.",
     ],
+    worksheet: true,
+    booking: true,
+  },
+  "cars-cant-drive-straight-lines": {
+    slug: "cars-cant-drive-straight-lines",
+    title: "Cars can't drive straight lines",
+    date: "2026-12-14",
+    summary: "I routed Paradise, California, out of town on real roads. When the fire comes from the north, 86% of the people ordered out leave on two of them.",
+    body: [
+      "Most quick evacuation maps start the same way. Take a town, find the towns around it, and draw a line to each one. Now you have corridors: north to here, east to there, southwest to somewhere with a Costco. It's fast, it works for any town in the country, and it looks reassuring, because every town ends up with a way out in every direction.",
+      "Cars can't drive straight lines. Neither can fire engines, which matters more.",
+      [
+        "Paradise, California, is the clearest case I know. Paradise and Magalia sit on a ridge between the Butte Creek canyon and the Feather River canyon, and only a few roads come down off it. On November 8, 2018, the Camp Fire came through. ",
+        { text: "CAL FIRE", href: CAMP_FIRE },
+        " counts at least 85 people killed and more than 18,000 structures destroyed. A lot of what survivors describe from that morning is traffic.",
+      ],
+      "I built this because I wanted to help people find the best way out of a disaster area, and to be ready for a fire, an earthquake or a flood before one shows up.",
+      "So I modeled it. I took everyone living in the high wildfire hazard area north of the town center, 8,937 people by the 2020 Census, put them in cars two at a time, and sent each car on its fastest route over real roads to any of 16 points on a ring 20 km out. Those are the same 16 directions a straight-line map would hand you. The router was free to use any of them.",
+      "It used two.",
+      "7,649 people, 86%, go south down Clark Road and Pentz Road toward Oroville. The other 1,288 go southwest down the Skyway to Chico. The remaining fourteen directions exist on the straight-line map and nowhere else. Before they split, most of them share the Skyway through Magalia: one stretch carries 3,786 of the 4,469 cars, on a single lane heading out.",
+      "The planning estimate for everyone to drive out is about five and a half hours with normal traffic signals, or about three and a half with officers directing traffic. That assumes every road stays open and nobody detours, which describes no fire day anyone has ever had.",
+      [
+        "You can see both maps side by side, the lines and the roads, at ",
+        { text: "knowyourwayout.com/compare/paradise", href: PARADISE },
+        ".",
+      ],
+      "I want to be careful with this, because these are real people's homes and a real fire. It's a model, and here is what it leaves out. The fire area is a zone I picked for a planning test; the county draws the real ones. Routes don't react to queues, so in real life drivers would spread out some. It doesn't model flames or smoke closing roads, people leaving early or late, or the order officials call zones out. And it says nothing about what happened in 2018. It's today's mapped roads with 2020 Census population.",
+      "What it does show is the shape of the problem: which roads everyone ends up sharing. A straight line can't show you that, because a straight line has never seen a road.",
+      [{ text: "What's on the site", strong: true }],
+      ["That study became ", { text: "Know Your Way Out", href: KYWO }, ", and there are three things on it."],
+      "A free hazard card for any US address. Type it in and you get the hazards rated for your area, each with its official source: FEMA's National Risk Index for your census tract (that data is as of March 2023), the flood map, the Forest Service's wildfire hazard map, any active weather alerts, and the first few things worth doing about them. The site doesn't store your address or put it in a link.",
+      "Your way out, for the four towns I've studied so far: Paradise and Magalia, Manteca and Lathrop, Bend, and Grand Forks. Street by street, which roads you'd share on the way out and where they back up.",
+      `A ${formatUsd(KYWO_STUDY_PRICE)} study for any other town. You pay, I run it, and you get results within 30 days. I take two at a time. If I can't model your town well, say the road data is thin or it's a metro this method doesn't handle, I'll tell you and refund you.`,
+      "Every time on the site is labeled a planning estimate, because that's what it is. The hazard ratings belong to the agencies that publish them, and each one links back.",
+      [{ text: "The ask", strong: true }],
+      [
+        { text: "Look up your address", href: KYWO },
+        `. It takes under a minute, and the useful outcome is learning one thing about where you live that you didn't know yesterday. If you're in one of the four towns, look at your way out and notice which road you'd be sharing with everyone else. If you're not, request your town. If you want it done this winter instead of someday, that's what the ${formatUsd(KYWO_STUDY_PRICE)} study is for.`,
+      ],
+      "And if you work in emergency management and something here is wrong, I'd honestly like to hear it. That's the one email I'll answer first.",
+    ],
+    worksheet: false,
+    booking: false,
   },
 };
 
