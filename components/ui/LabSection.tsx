@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Tag } from "@/components/ui/Tag";
 import { sideProjects } from "@/lib/side-projects";
 
@@ -55,6 +56,15 @@ export function LabSection() {
                   <Tag key={tag}>{tag}</Tag>
                 ))}
               </div>
+              {project.postSlug && (
+                // relative z-10 lifts this above the card-wide link from the title.
+                <Link
+                  href={`/writing/${project.postSlug}`}
+                  className="relative z-10 mt-5 inline-block font-mono text-sm text-[var(--accent)] hover:underline"
+                >
+                  Read the write-up →
+                </Link>
+              )}
             </article>
           ))}
         </div>

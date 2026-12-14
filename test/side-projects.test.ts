@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { sideProjects } from "../lib/side-projects";
+import { getPost } from "../lib/posts";
 
 describe("side-projects", () => {
   it("has at least one project", () => {
@@ -17,6 +18,7 @@ describe("side-projects", () => {
       expect(p.description.length).toBeGreaterThan(40);
       expect(p.tags.length).toBeGreaterThan(0);
       if (p.url) expect(p.url).toMatch(/^https:\/\//);
+      if (p.postSlug) expect(getPost(p.postSlug), `${p.slug} links a missing post`).toBeDefined();
     }
   });
 });
