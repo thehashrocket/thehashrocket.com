@@ -1,8 +1,8 @@
 // Copy for /quickbooks-integration. Three real QuickBooks integrations, all anonymized:
 // never name the clients (project rule). The wholesaler is the Pharma WMS case study and the
 // print shop is the Print Portal case study; the manufacturer has none yet. Facts confirmed by
-// Jason 2026-12-14: wholesaler on QuickBooks Online; print shop on Desktop for years before
-// moving to Online, with one person re-keying website invoices into QuickBooks; manufacturer
+// Jason 2026-12-14: wholesaler on QuickBooks Online; print shop integration built on Desktop,
+// then migrated to Online when the shop switched, with one person re-keying website invoices into QuickBooks; manufacturer
 // synced orders, invoices and inventory from a system Jason supervised and helped build.
 // He has no hours or error counts for these: don't add any he hasn't supplied.
 import type { FAQ } from "@/lib/locations";
@@ -56,7 +56,7 @@ export const quickbooksIntegrations: QuickbooksIntegration[] = [
   },
   {
     business: "A commercial printer",
-    body: "One person's job was retyping website invoices into QuickBooks. Now customers, invoices and payments sync in both directions, and nobody re-keys invoices.",
+    body: "One person's job was retyping website invoices into QuickBooks. Now customers, invoices and payments sync in both directions, and nobody re-keys invoices. Built on QuickBooks Desktop, then carried over when the shop moved to QuickBooks Online.",
     caseStudy: "print-portal",
   },
 ];
@@ -99,7 +99,7 @@ export const quickbooksFaqs: FAQ[] = [
   {
     question: "Do you work with QuickBooks Online or Desktop?",
     answer:
-      "Both are common, and I've worked with businesses on each. The wholesaler runs QuickBooks Online. The print shop ran Desktop for years before moving to Online. Which one you have changes how the connection is built, so it's one of the first things I'll ask.",
+      "Both. I built the print shop's integration on QuickBooks Desktop, then moved it to QuickBooks Online when the shop switched, and the wholesaler's runs on Online. If you're planning that move yourself, the integration can come with you.",
   },
   {
     question: "Could it mess up my books?",
