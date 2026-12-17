@@ -58,12 +58,4 @@ export const sideProjects: SideProject[] = [
     tags: ["SaaS", "Marketplace", "Nonprofit", "Local SEO"],
     url: "https://volunteerready.org/",
   },
-  {
-    slug: "home-lab",
-    name: "Automation Lab",
-    status: "Running",
-    description:
-      "A self-hosted n8n instance on EC2 with Postgres, Ollama for local models, and Qdrant for vector search, all under Docker Compose. It runs my own automations, like piping GitHub activity into Slack.",
-    tags: ["n8n", "Docker Compose", "Ollama", "Qdrant"],
-  },
 ];
