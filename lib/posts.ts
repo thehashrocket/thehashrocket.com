@@ -44,6 +44,51 @@ const CAMP_FIRE = "https://www.fire.ca.gov/our-impact/remembering-the-camp-fire"
 const AGENCY_SERVER_MONTHLY = formatUsd(40);
 
 export const posts: Record<string, Post> = {
+  "build-it-for-the-side-with-the-headache": {
+    slug: "build-it-for-the-side-with-the-headache",
+    title: "Build it for the side with the headache",
+    date: "2026-12-17",
+    summary: "I built VolunteerReady to help volunteers find nonprofits and ran straight into the chicken-and-egg problem. Then I rebuilt it for the nonprofits.",
+    body: [
+      "My wife and I love dogs, so we volunteer at a lot of dog rescues. From the volunteer side you get a clear view of how hard it is for the people running them. First they have to find volunteers at all. Then they have to keep track of who's been approved, who's coming Saturday, and who actually showed up. At most small nonprofits that runs on a web form, a spreadsheet and a clipboard at the door.",
+      "I'm an engineer, so I set out to fix it. That became VolunteerReady. I built it alone: about three months to a first working version, then another three months of refining.",
+      "This isn't a feature tour. It's about the call I got wrong, because that's the part that's useful if you're thinking about building a product of your own.",
+      [{ text: "Version one: help volunteers find a place", strong: true }],
+      "I started on the volunteer side. Someone who wants to help should be able to find an organization near them that needs it. That makes it a two-sided marketplace, and marketplaces have a well-known problem: they start empty on both sides. Volunteers won't come to a site with no opportunities on it, and nonprofits won't post where there are no volunteers. A nicer search page doesn't fix that, because there's nothing to search.",
+      [{ text: "Version two: build it for the people with the headache", strong: true }],
+      "The way out was to look again at where the pain actually was. For volunteers, finding a place to help was a mild inconvenience. The rescues had a real headache, and they had it every week whether a marketplace existed or not. Screening answers sat in one inbox, hours in another, and background checks got ordered by hand.",
+      "So I rebuilt the focus of the whole app around the nonprofit. It's a tool for managing volunteers first and a marketplace second. A nonprofit gets something out of it on day one with the volunteers it already has, before a single stranger finds it through search. Build it for them, and the volunteers come with them.",
+      "That isn't a new coat of paint. Changing who a product is for changes what the first screen is, who signs up, and which features matter.",
+      [{ text: "What it does now", strong: true }],
+      "A nonprofit posts opportunities and screens applicants with its own questions. Approved volunteers sign up for shifts and check in by scanning a QR code. Staff can order a Checkr or Sterling background check without leaving the app. And the hours a volunteer logs become a record they can take to the next organization, so nobody starts over from nothing when they help somewhere new.",
+      [{ text: "The calls that never show on a screen", strong: true }],
+      "Some decisions in a product like this never appear in a demo, and they're the ones that matter when something goes wrong.",
+      "Every organization's data is walled off from every other's. Each query is scoped to one organization, so one nonprofit can never see another's volunteers, even by accident. Plan limits are enforced on the server, never in the browser, because anything the browser enforces can be switched off by anyone who opens the developer tools. Keys for outside services like the background-check providers are encrypted where they're stored.",
+      [
+        "None of that is visible, and all of it is what separates a product from a prototype. It's also the first thing I check when someone asks me to ",
+        { text: "review an app an AI tool built", href: "/ai-app-review" },
+        ".",
+      ],
+      "The background work is the same story. Scheduled jobs send shift reminders, close out finished shifts, expire credentials when they lapse, and send a weekly email of new opportunities with a one-click unsubscribe. Nobody notices any of it until it doesn't happen.",
+      [{ text: "Where it stands", strong: true }],
+      [
+        "VolunteerReady is launched and live at ",
+        { text: "volunteerready.org", href: "https://volunteerready.org/" },
+        ". The software isn't the hard part anymore. The hard part is convincing the first nonprofits to take a chance on something new, and that's the work now, starting close to home in the Central Valley.",
+      ],
+      [{ text: "What I'd do differently", strong: true }],
+      "I'd start with the nonprofits. They had the problem, they had it every week, and a tool that solves it for one organization is useful the day that organization signs up. The marketplace can grow out of that. I started with the side that was easier to picture and harder to win.",
+      [{ text: "If you're building something of your own", strong: true }],
+      "The question that cost me a rebuild is worth asking before anyone writes code: who has the headache, and will they get something out of this on day one, with nobody else on it yet? If the honest answer is people on the far side of a marketplace that doesn't exist yet, start somewhere else.",
+      [
+        "The full build is written up as a ",
+        { text: "case study", href: "/work/volunteerready" },
+        ". If you have a product idea or a half-built platform, book a call and tell me where it stands.",
+      ],
+    ],
+    worksheet: false,
+    booking: true,
+  },
   "automate-the-boring-job-first": {
     slug: "automate-the-boring-job-first",
     title: "Automate the boring job first",

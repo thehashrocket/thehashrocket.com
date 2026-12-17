@@ -52,10 +52,11 @@ export const sideProjects: SideProject[] = [
   {
     slug: "volunteerready",
     name: "VolunteerReady",
-    status: "Pre-launch",
+    status: "Live",
     description:
-      "A two-sided marketplace matching volunteers with the nonprofits that need them. The platform and localized landing pages for California cities and counties are built. The cold-start plan is to sign up nonprofits first.",
+      "Volunteer management for nonprofits: screening, shifts, QR check-in and background checks, with a marketplace matching volunteers to organizations built on top. It's launched, with localized landing pages for California cities and counties, and I'm signing up the first nonprofits now.",
     tags: ["SaaS", "Marketplace", "Nonprofit", "Local SEO"],
     url: "https://volunteerready.org/",
+    postSlug: "build-it-for-the-side-with-the-headache",
   },
 ];
