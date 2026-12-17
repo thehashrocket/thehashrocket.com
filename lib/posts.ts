@@ -38,6 +38,11 @@ const KYWO = "https://www.knowyourwayout.com";
 const PARADISE = `${KYWO}/compare/paradise`;
 const CAMP_FIRE = "https://www.fire.ca.gov/our-impact/remembering-the-camp-fire";
 
+// What the agency's self-hosted automation server cost to run each month. A
+// hosting cost from a client story, not something Jason sells, so it lives
+// here and not in lib/offers.ts.
+const AGENCY_SERVER_MONTHLY = formatUsd(40);
+
 export const posts: Record<string, Post> = {
   "automate-the-boring-job-first": {
     slug: "automate-the-boring-job-first",
@@ -57,6 +62,39 @@ export const posts: Record<string, Post> = {
       "That experience is why every automation I build for a client follows the same rules. For the first two weeks it runs next to the old way, and the person who owns the job compares the results before the manual version goes away. That person can switch it off without calling me. It keeps a log of every run. And when it can't get the data it needs, it says so plainly instead of guessing.",
       "It also helps to start where a mistake is cheap. A weekly report that goes out wrong gets a correction. Payroll that goes out wrong is a much worse week. Do the report first.",
       "That's how the Automation sprint works: one process, a fixed price, two to three weeks. If you have a job in mind and want a second opinion on whether it's a good first candidate, book a 20-minute call and bring the spreadsheet.",
+    ],
+    worksheet: true,
+    booking: true,
+  },
+  "four-dashboards-one-question": {
+    slug: "four-dashboards-one-question",
+    title: "Four dashboards, one question",
+    date: "2026-12-17",
+    summary: `A marketing agency's ad spend, social, web analytics and direct mail lived in four places that couldn't see each other. Putting them in one place cost about ${AGENCY_SERVER_MONTHLY} a month.`,
+    body: [
+      "A marketing agency I worked with ran campaigns across four channels: paid ads on Facebook, social through Sprout Social, the client's website in Google Analytics, and direct mail through USPS. Each channel had its own dashboard, its own date ranges and its own idea of what counted as a result.",
+      "So when a client asked the obvious question, did the mailer move anything, nobody could answer it quickly. Someone pulled a report from each place, lined them up in a spreadsheet and compared them by hand. That takes an afternoon, and it only answers the one question. The next question starts the afternoon over.",
+      "The afternoon wasn't the real cost. Four sources that can't see each other can't show cause and effect. You could see that web traffic jumped on a Tuesday and that a mail drop landed that week, but connecting the two took somebody's memory and a lot of squinting.",
+      [{ text: "What we built", strong: true }],
+      "Every source now gets pulled on a schedule into one warehouse, Google BigQuery. On top of it sits a language model that runs on the agency's own server, so people can ask a question in plain English and get a report that draws on all four channels at once: what the ad spend did, what happened on social, what the site saw, and when the mail landed.",
+      "No single report was the win. The win was one place to ask, instead of four dashboards and a spreadsheet.",
+      [{ text: `Why it runs on a ${AGENCY_SERVER_MONTHLY} server`, strong: true }],
+      `You can build this on a hosted automation service, and for plenty of businesses that's the right call. Those services mostly charge by the run, though, and a setup that pulls four sources on a schedule runs a lot. Self-hosting the same workflows costs about ${AGENCY_SERVER_MONTHLY} a month, which was cheaper by a long shot. It also means the questions people ask, and the client data the model reads to answer them, stay on a server the agency controls.`,
+      "The catch is that cheap and self-hosted means somebody has to look after it.",
+      [{ text: "What broke", strong: true }],
+      "The disk filled up, and what filled it was the automation's own paperwork. Every time a workflow runs, the automation tool keeps a record of the run: what came in, what went out, what happened at each step. Add the logs, and a setup that pulls four sources on a schedule writes a lot of history. None of that matters on day one, when the server is empty and everything works. It matters months later, on a day nobody's looking.",
+      "Everything ran in Docker containers, which is what makes a setup like this easy to start and move. It also made the fix a pain to get right. The first instinct with a full disk is to delete the history, but that history is how you find out what a workflow did last Tuesday. So the fix went the other way: give the container more room, so it keeps more history than before, and cap the logs, so they can't grow until they fill it again.",
+      "That's the lesson I took into every automation since. How much history to keep, and where the logs go, are part of the build. They aren't something to sort out after the first time the disk fills.",
+      [{ text: "What's on the box", strong: true }],
+      "For the technically curious: one EC2 server running n8n for the workflows, Postgres for n8n's own state, and Ollama to run the language model locally, all under Docker Compose. The warehouse is BigQuery.",
+      [{ text: "If this sounds like your week", strong: true }],
+      [
+        "If your team answers questions by opening four tabs and a spreadsheet, the data is already digital, which is most of the battle. I wrote about choosing the first job worth automating in ",
+        { text: "Automate the boring job first", href: "/writing/automate-the-boring-job-first" },
+        ", and the worksheet below walks you through it. When you have a candidate, the ",
+        { text: "Automation sprint", href: "/automation-sprint" },
+        " is one process, fixed price, two to three weeks.",
+      ],
     ],
     worksheet: true,
     booking: true,
