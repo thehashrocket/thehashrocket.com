@@ -104,7 +104,7 @@ export const spreadsheetFaqs: FAQ[] = [
   {
     question: "Will my team have to learn something new?",
     answer:
-      "Some, but the goal is fewer steps than the spreadsheet, not more. Each person sees the screens their job needs. At the print shop, staff across nine roles each see only their own part of the work.",
+      "Some, but the goal is fewer steps than the spreadsheet, not more. A replacement only sticks if it's where the work actually happens. If people still do the job in the spreadsheet and their inbox, then copy it into the new system before they go home, keeping it current becomes a second job, and second jobs get dropped. So each person sees the screens their job needs and does that job there. At the print shop, staff across nine roles each see only their own part of the work.",
   },
   {
     question: "Can it still connect to QuickBooks?",

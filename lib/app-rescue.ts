@@ -36,7 +36,7 @@ export const fragileAppCosts = [
   },
   {
     title: "The business has outgrown it",
-    body: "The feature you need, the integration you want, the second location: all of it waits, because nobody is willing to open the code.",
+    body: "The feature you need, the integration you want, the second location: all of it waits, because nobody is willing to open the code. So the real work moves into side spreadsheets and inboxes, and updating the app becomes a chore somebody does after hours. The app stays in place while the business quietly runs somewhere else.",
   },
 ];
 
