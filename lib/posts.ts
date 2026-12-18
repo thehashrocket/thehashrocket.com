@@ -44,6 +44,51 @@ const CAMP_FIRE = "https://www.fire.ca.gov/our-impact/remembering-the-camp-fire"
 const AGENCY_SERVER_MONTHLY = formatUsd(40);
 
 export const posts: Record<string, Post> = {
+  "the-six-month-customer-test": {
+    slug: "the-six-month-customer-test",
+    title: "The six-month customer test",
+    date: "2026-12-18",
+    summary: "Pick one customer and try to reconstruct the last six months without asking the person who handles them. If it takes a phone call, the business doesn't have that customer. One employee does.",
+    body: [
+      "Here's a test I'd run on any small business, and you can run it on yours in about ten minutes. Pick a customer and see whether anyone but the account manager can reconstruct the last six months: what was promised, what was quoted, why they went quiet in August.",
+      "If it takes a phone call to find out, the business doesn't have that customer. One employee does.",
+      "I don't mean that as a knock on the employee. Often that person is the reason the customer is still around. The trouble is where everything they know is kept: in their inbox, their texts and their head. That works right up until they're on vacation, out sick, or gone.",
+      [{ text: "How to run it", strong: true }],
+      "Pick one customer you've worked with for at least six months, one that somebody else usually handles. Then, without asking that person, try to answer three questions from whatever the business keeps on record: the CRM, the shared inbox, the quoting tool, the job folder, the accounting system.",
+      [
+        { text: "What did we promise them?", strong: true },
+        " Delivery dates, a discount, the \"we'll take care of that next time\" that got said on a call.",
+      ],
+      [
+        { text: "What did we quote them?", strong: true },
+        " And which version did they actually say yes to?",
+      ],
+      [
+        { text: "Why did they go quiet?", strong: true },
+        " Most customers have a stretch where the orders dropped off. Was it their slow season, a price complaint, a job that went badly, or nothing at all?",
+      ],
+      "Give it ten minutes. You aren't grading the answers, only whether you could find them. Note where you had to stop.",
+      [{ text: "Reading what you found", strong: true }],
+      "If you answered all three from the record, you're ahead of most businesses. Run it again next month on a different customer.",
+      "If you found the quote but not the promise, that's the usual result. Quotes end up in software because they have to turn into invoices. Promises get made out loud and stay there.",
+      "If any answer was \"I'd have to ask,\" you've found the risk. Everything that person knows about the account walks out the door with them, and you won't know what was in it until a customer calls about something nobody remembers agreeing to.",
+      [{ text: "Why a new CRM usually doesn't fix it", strong: true }],
+      "The usual reaction is to buy a CRM. Sometimes that's right. More often the business already has one and it's half empty, because filling it in is a second job. The real work happens in email, on the phone and in a quote built in a spreadsheet. Then at 6pm, when the customer is handled and everyone wants to go home, somebody is supposed to go back and type up a summary of it all.",
+      "Nobody keeps that up for long. They already did the work once, and the CRM is asking them to describe it again, at the end of the day, mostly for somebody else's benefit.",
+      "So the fix is usually less about a new CRM and more about making the system the only place the work happens, so recording it isn't a second job at 6pm. If the quote gets built in the system, the quote is on record. If the follow-up goes out from the system, the follow-up is on record. Nobody has to remember to write anything down, because doing the work already did.",
+      [{ text: "What that looked like in a print shop", strong: true }],
+      [
+        "A print shop I built a portal for had the same problem with jobs instead of customers. Every job lived on a paper ticket, and finding out where one stood meant walking the floor and asking. The answer wasn't a place to log status updates. Every job now moves through one system in a fixed order, quote to work order to order to invoice, and each step is created from the one before it. Each department works from its own live queue, so the record keeps itself as the work moves. A status question gets answered from a desk instead of a walk. The ",
+        { text: "case study", href: "/work/print-portal" },
+        " has the rest.",
+      ],
+      [{ text: "If your test came back with phone calls", strong: true }],
+      "Start with the one question you couldn't answer. If it was the promise, look at where promises get made and whether the system is there when they are. If it was the quote, find out why quotes are being built somewhere other than the thing that sends the invoice. One gap at a time is a small project. All of them at once is how you end up with another half-empty CRM.",
+      "I've spent 20+ years building the systems small businesses run on, and most of those projects started with an owner who couldn't answer a question like these. If you ran the test and want a second opinion on what you found, book a call and bring the customer you picked.",
+    ],
+    worksheet: false,
+    booking: true,
+  },
   "build-it-for-the-side-with-the-headache": {
     slug: "build-it-for-the-side-with-the-headache",
     title: "Build it for the side with the headache",

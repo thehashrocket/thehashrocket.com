@@ -64,6 +64,7 @@ describe("internal links", () => {
     expect(routeExists("/writing/automate-the-boring-job-first")).toBe(true);
     expect(routeExists("/writing/cars-cant-drive-straight-lines")).toBe(true);
     expect(routeExists("/writing/four-dashboards-one-question")).toBe(true);
+    expect(routeExists("/writing/the-six-month-customer-test")).toBe(true);
     expect(routeExists("/images/jason-shultz.jpg")).toBe(true);
     expect(routeExists("/maintenance-plan")).toBe(false);
     expect(routeExists("/images")).toBe(false);
