@@ -71,6 +71,12 @@ export default function AppRescuePage() {
               </div>
             ))}
           </div>
+          <Link
+            href="/writing/the-six-month-customer-test"
+            className={`mt-8 inline-flex min-h-11 items-center ${accentLink}`}
+          >
+            Why recording the work can&apos;t be a second job →
+          </Link>
         </div>
       </section>
 

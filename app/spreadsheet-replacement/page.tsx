@@ -102,12 +102,14 @@ export default function SpreadsheetReplacementPage() {
         <div className="mx-auto max-w-[1280px]">
           <h2 className={sectionHeading}>How moving off it works</h2>
           <NumberedSteps steps={spreadsheetSteps} />
-          <Link
-            href="/writing/automate-the-boring-job-first"
-            className={`mt-8 inline-flex min-h-11 items-center ${accentLink}`}
-          >
-            Why I run the old way and the new way side by side →
-          </Link>
+          <div className="mt-8 flex flex-col gap-2">
+            <Link href="/writing/automate-the-boring-job-first" className={`inline-flex min-h-11 items-center ${accentLink}`}>
+              Why I run the old way and the new way side by side →
+            </Link>
+            <Link href="/writing/the-six-month-customer-test" className={`inline-flex min-h-11 items-center ${accentLink}`}>
+              Why the new system has to be where the work happens →
+            </Link>
+          </div>
         </div>
       </section>
 
