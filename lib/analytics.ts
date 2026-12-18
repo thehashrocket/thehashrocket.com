@@ -18,6 +18,9 @@ export const EVENTS = {
   offer_click: { ga: ["route", "placement"], vercel: ["route", "placement"] },
   // A visitor saw their scorecard result (no email needed). The band only, never an answer.
   scorecard_result: { ga: ["band"], vercel: ["band"] },
+  // A visit that arrived on a tagged link (the Google Business Profile, a directory listing).
+  // Vercel only reports UTM dimensions with Web Analytics Plus, so this is how the source is seen.
+  campaign_landing: { ga: ["source", "campaign"], vercel: ["source", "campaign"] },
 } as const satisfies Record<string, { ga: readonly string[]; vercel: readonly string[] }>;
 
 export type EventName = keyof typeof EVENTS;
@@ -57,4 +60,27 @@ export function trackEvent<N extends EventName>(name: N, props: EventProps<N>): 
   sendGAEvent("event", name, pick(props, event.ga));
   ensureVercelQueue();
   track(name, pick(props, event.vercel));
+}
+
+const CAMPAIGN_VALUE_MAX = 40;
+
+/** Lowercases a UTM value and keeps it to a short slug, so a stray long or odd value can't pollute reports. */
+function cleanCampaignValue(value: string | null): string {
+  return (value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, CAMPAIGN_VALUE_MAX);
+}
+
+/**
+ * Reads utm_source and utm_campaign from a query string. Returns null when there is no usable
+ * utm_source, since a campaign without a source says nothing about where the visitor came from.
+ */
+export function campaignFromSearch(search: string): EventProps<"campaign_landing"> | null {
+  const params = new URLSearchParams(search);
+  const source = cleanCampaignValue(params.get("utm_source"));
+  if (!source) return null;
+  return { source, campaign: cleanCampaignValue(params.get("utm_campaign")) || "none" };
 }
