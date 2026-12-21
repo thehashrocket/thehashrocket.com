@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 // Value: protects=/start-with-ai ends at the sprint and the care plan with prices from lib/offers, /next gives talk
-//   attendees one button tagged talk-attendee and no price, a finished scorecard says which page sent the visitor and
+//   attendees and worksheet readers one button and no price, tagged apart, a finished scorecard says which page sent the visitor and
 //   leads to the review, and VolunteerReady links to the live product;
 //   fails_when=a page grows a second hero button, a price is retyped or shown to talk visitors, the source tag drops
 //   out, or an unlisted ?source= reaches analytics; why_new=pages and tags added after the first buyer review
@@ -59,18 +59,31 @@ describe("/start-with-ai", () => {
 });
 
 describe("/next", () => {
-  it("has one tagged button with booking on and off, and shows no price", () => {
+  const visits: [string | string[] | undefined, string][] = [
+    [undefined, "talk-attendee"], // the address typed from a slide or a printed worksheet
+    ["talk", "talk-attendee"], // a slide or follow-up email link
+    ["worksheet", "worksheet"], // the link inside the PDF
+    ["evil&x=1", "talk-attendee"],
+    [["worksheet", "talk"], "talk-attendee"],
+  ];
+
+  it.each(visits)("counts a visit with utm_source %j as %s, with one button and no price", async (utm, source) => {
     for (const url of ["https://cal.com/example", ""]) {
       vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", url);
-      const { container, unmount } = render(<AfterTheTalkPage />);
+      const { container, unmount } = render(
+        await AfterTheTalkPage({ searchParams: Promise.resolve({ utm_source: utm }) }),
+      );
       const cta = screen.getByTestId("booking-cta");
-      expect(cta.getAttribute("href"), url).toContain("source=talk-attendee");
+      expect(new URL(cta.getAttribute("href")!, "https://x.test").searchParams.get("source"), url).toBe(source);
       expect(container.querySelectorAll('a[class*="bg-[var(--accent)]"]'), url).toHaveLength(1);
       expect(container.textContent).not.toMatch(/\$\d/);
-      expect(hrefs(container)).toContain("/scorecard?source=talk-attendee");
+      expect(hrefs(container)).toContain(`/scorecard?source=${source}`);
+      // The worksheet is offered online too, so the page can't assume a talk.
+      expect(container.textContent).not.toMatch(/thanks for coming|after the talk/i);
       unmount();
     }
-    expect(normalizeSource("talk-attendee")).toBe("talk-attendee");
+    expect(normalizeSource(source)).toBe(source);
+    expect(scorecardOrigin(`?source=${source}`)).toBe(source);
   });
 
   it("is linked from /talks, for an attendee who types that address instead", () => {

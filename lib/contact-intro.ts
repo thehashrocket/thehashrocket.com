@@ -106,6 +106,8 @@ export function contactIntro(source: string | undefined): ContactIntro {
       };
     case "talk-attendee":
       return { text: "Heard me speak? Tell me which job you'd hand off first." };
+    case "worksheet":
+      return { text: "Filled in the worksheet? Tell me which job you'd hand off first." };
     default:
       return { text: `${GENERIC_OPENING} ${offerLadderText()}` };
   }

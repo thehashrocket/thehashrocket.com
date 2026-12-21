@@ -18,6 +18,7 @@ const KNOWN_SOURCES = new Set<string>([
   "care-plan",
   "talks",
   "talk-attendee",
+  "worksheet",
   // Tags for links shared off-site, such as /contact?source=linkedin.
   "linkedin",
   "referral",

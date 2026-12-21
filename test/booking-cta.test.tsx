@@ -101,6 +101,7 @@ describe("ContactPage", () => {
       ["start-with-ai", "Automation sprint", /You came from the “Where do I start with AI\?” page\./, true],
       ["talks", "A talk for my group", /Tell me about your group/, false],
       ["talk-attendee", "", /Heard me speak\?/, true],
+      ["worksheet", "", /Filled in the worksheet\?/, true],
       ["print-shops", "New build", /Start with a/, true],
       ["quickbooks-integration", "Automation sprint", /You came from the QuickBooks integration page\./, true],
       ["app-rescue", "Rescue", /You came from the app rescue page\./, true],
@@ -133,7 +134,7 @@ describe("ContactPage", () => {
       else if (source === "app-rescue") expect(terms, label).toMatch(/Most rescues start with a written review/);
       else if (source === "care-plan") expect(terms, label).toMatch(/a month, with \d+–\d+ hours included\./);
       else expect(terms, label).toBeNull();
-      if (source === "talks" || source === "talk-attendee") {
+      if (source === "talks" || source === "talk-attendee" || source === "worksheet") {
         expect(container.textContent, label).not.toMatch(/\$\d/);
       }
       unmount();
