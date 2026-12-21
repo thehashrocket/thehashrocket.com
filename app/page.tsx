@@ -216,7 +216,7 @@ export default function Home() {
                   <h4 className="mt-8 border-t border-[var(--border)] pt-6 text-[var(--text-primary)]">
                     Good places to start
                   </h4>
-                  <ul className="mt-2 flex flex-col">
+                  <ul className="mt-2 flex flex-col gap-2 md:gap-0">
                     {sprintStartingPoints.map((point) => (
                       <li key={point.href}>
                         <TrackedLink href={point.href} placement="home-services" className={accentLink}>
@@ -261,7 +261,7 @@ export default function Home() {
                   </h3>
                   <div>
                     <p className="max-w-[720px] text-lg leading-relaxed text-[var(--text-secondary)]">{door.body}</p>
-                    <div className="mt-4 flex flex-col">
+                    <div className="mt-4 flex flex-col gap-2 md:gap-0">
                       {door.links.map((link) => (
                         <TrackedLink key={link.href} href={link.href} placement="home-services" className={accentLink}>
                           {link.label}

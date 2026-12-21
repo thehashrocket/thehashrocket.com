@@ -80,7 +80,8 @@ export default async function CaseStudyPage({
         {/* Solid background: the scene is at full brightness up here */}
         <div className="-mx-3 w-fit rounded-[var(--radius-sm)] bg-[var(--bg)] px-3 py-2">
           <h1
-            className="font-display text-5xl font-bold tracking-[-0.02em] text-[var(--text-primary)] md:text-6xl"
+            // One long word ("VolunteerReady") has to fit a 320px phone without scrolling sideways.
+            className="font-display text-[clamp(32px,11vw,48px)] font-bold tracking-[-0.02em] text-[var(--text-primary)] md:text-6xl"
             style={{ color: study.accent }}
           >
             {study.title}

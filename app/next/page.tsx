@@ -63,7 +63,7 @@ export default function AfterTheTalkPage() {
           <h2 className="font-display text-2xl font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
             Not ready to talk yet?
           </h2>
-          <div className="mt-4 flex flex-col">
+          <div className="mt-4 flex flex-col gap-2 md:gap-0">
             <a href={WORKSHEET.href} download className={accentLink}>
               Haven&apos;t picked a job? Print the worksheet (PDF) →
             </a>
