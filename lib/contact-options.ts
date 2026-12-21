@@ -30,6 +30,7 @@ export const PROJECT_TYPE_BY_SOURCE = {
   scorecard: REVIEW_PROJECT_TYPE,
   "automation-sprint": SPRINT_PROJECT_TYPE,
   "care-plan": CARE_PROJECT_TYPE,
+  "start-with-ai": SPRINT_PROJECT_TYPE,
   "print-shops": "New build",
   "quickbooks-integration": SPRINT_PROJECT_TYPE,
   "app-rescue": "Rescue",

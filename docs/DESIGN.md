@@ -113,7 +113,7 @@
   - No 3-column feature grids
   - No centered-everything layouts
   - Left-aligned text default, asymmetric compositions
-  - Selected work: four featured studies staggered left and right
+  - Selected work: five featured studies staggered left and right (VolunteerReady, Jason's own product, is last)
   - Lab: masonry or staggered grid with varying card dimensions
   - Work page: full-width case study previews, alternating image/text sides
 
@@ -198,4 +198,5 @@
 | 2026-11-14 | Fixed-price entry offers below $10k | Small, tightly scoped doors (review, sprint) into larger builds; open-ended work still starts at $10k. |
 | 2026-11-04 | Homepage hero uses the 64px page-title size, not 96px | The longer headline and the photo column do not fit at hero display size. |
 | 2026-11-04 | Selected work replaces the Atlas sections | The homepage plan features four outcome-first studies. |
+| 2026-12-21 | Homepage Services is one path, two cards | Eight equal offer cards read as a menu. The sprint (7 columns) leads to the care plan (5 columns); narrower pages sit inside the sprint card, and two side doors sit below. |
 | 2026-11-15 | Buyer facts in body text, not mono fine print | A fact a buyer decides on (price conditions, location, format) read as fine print in 12–14px gray mono. Mono stays for labels, eyebrows and numbers. |

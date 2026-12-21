@@ -247,6 +247,15 @@ export function reviewLine(): string {
   return `If you'd like someone to go through the app itself, the AI-built app review is ${formatReviewPrice()} flat, with a written report in ${REVIEW_TURNAROUND}.`;
 }
 
+/** Pages that tag their scorecard link with ?source=, so finished scorecards can be counted by where they came from. */
+export const SCORECARD_ORIGINS = ["talk-attendee", "start-with-ai"] as const;
+
+/** The scorecard's ?source= when it's one the site emits, else "direct". Visitor-controlled, so allow-listed. */
+export function scorecardOrigin(search: string): string {
+  const source = new URLSearchParams(search).get("source");
+  return SCORECARD_ORIGINS.find((origin) => origin === source) ?? "direct";
+}
+
 export const SCORECARD_PATH = "/scorecard";
 export const SCORECARD_URL = `https://www.jasonshultz.com${SCORECARD_PATH}`;
 export const REVIEW_URL = "https://www.jasonshultz.com/ai-app-review";

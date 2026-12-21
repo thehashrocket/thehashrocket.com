@@ -25,3 +25,15 @@ export const TALK_TAKEAWAYS = [
   "How to set it up with a person checking the work before anything reaches a customer.",
   "How to tell when an automation is quietly failing, before your customers notice.",
 ];
+
+/**
+ * /next, the page for people who were in the room. Its call bookings, contact messages and
+ * scorecards all carry this source, so they can be counted apart from other visitors.
+ */
+export const AFTER_TALK_SOURCE = "talk-attendee";
+
+export const AFTER_TALK_BRING = [
+  "The job, and how often it happens.",
+  "Who does it today.",
+  "The tools, spreadsheets or paper it touches.",
+];

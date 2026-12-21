@@ -74,7 +74,7 @@ E2E runs two dev servers: port 3178 with booking off, and port 3179 with a fake 
 
 ```
 app/                    Routes (App Router)
-  ├── page.tsx          Homepage (hero, proof strip, services, selected work, why me, how it works, CTA). Services (`serviceChoices`) is one priced card per `OFFER_ROUTES` page, prices from `lib/offers.ts`, paid offers first, laid out 6 / 3 / 3 then 6 / 6 on the 12-column lg grid; each card's accessible name is its name, price and call to action
+  ├── page.tsx          Homepage (hero, proof strip, services, selected work, why me, how it works, CTA). Services is one path (`data-testid="offer-path"`): the sprint card, then the care plan card, 7 / 5 on the 12-column lg grid, prices from `lib/offers.ts`. The QuickBooks, spreadsheet and print-shop pages are links inside the sprint card (`sprintStartingPoints` in `lib/offer-content.ts`), and `sideDoors` below cover "where do I start with AI" and app review/rescue. Every `OFFER_ROUTES` page except `/talks` is linked here
   ├── opengraph-image.tsx  Homepage OG image (1200×630 via next/og)
   ├── about/            About page + opengraph-image.tsx
   ├── automation-sprint/ Fixed-price automation sprint offer + opengraph-image.tsx (Service AggregateOffer + FAQ JSON-LD)

@@ -14,6 +14,7 @@ const KNOWN_SOURCES = new Set<string>([
   "app-rescue",
   "spreadsheet-replacement",
   "automation-sprint",
+  "start-with-ai",
   "care-plan",
   "talks",
   "talk-attendee",

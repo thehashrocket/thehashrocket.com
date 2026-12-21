@@ -1,11 +1,11 @@
 /**
  * @vitest-environment jsdom
  */
-// Value: protects=the homepage Services section (the nav's Services target) has one priced card per offer page,
-//   prices rendered from lib/offers.ts, priced offers first, and the footer links every offer page (#107);
-//   fails_when=an OFFER_ROUTES page loses its card or footer link, a card retypes a price, a card's accessible name
-//   drops its visible heading or call to action, or the order puts the
-//   free offers ahead of the paid ones; why_new=Services became cards and the footer gained offer links; seam=none
+// Value: protects=the homepage Services section (the nav's Services target) reads as one path, sprint then care plan,
+//   with prices rendered from lib/offers.ts, the QuickBooks, spreadsheet and print-shop pages inside the sprint step,
+//   and a link to every offer page a buyer could want; and the footer links every offer page (#107);
+//   fails_when=a third step or a peer offer card creeps back into the path, a folded page loses its link, or a price is
+//   retyped; why_new=eight equal cards read as a menu (buyer review, 2026-12-21); seam=none
 //   (next/link and next/navigation mocked as in tracked-link.test.tsx); no_claim=how the grid lays out (e2e)
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, within } from "@testing-library/react";
@@ -28,30 +28,42 @@ const offers = await import("@/lib/offers");
 
 afterEach(cleanup);
 
-describe("homepage Services cards", () => {
-  it("has one card per offer page, priced from lib/offers, priced offers first", () => {
+const hrefsIn = (el: HTMLElement) =>
+  within(el)
+    .getAllByRole("link")
+    .map((a) => a.getAttribute("href"));
+
+describe("homepage Services path", () => {
+  it("has two steps, the sprint then the care plan, priced from lib/offers", () => {
     const { getByTestId } = render(<Home />);
-    const list = getByTestId("service-choices");
-    const hrefs = within(list)
-      .getAllByRole("link")
-      .map((a) => a.getAttribute("href"));
-    expect([...hrefs].sort()).toEqual([...OFFER_ROUTES].sort());
-    expect(hrefs.slice(0, 3)).toEqual(["/automation-sprint", "/ai-app-review", "/care-plan"]);
+    const steps = [...getByTestId("offer-path").children] as HTMLElement[];
+    expect(steps).toHaveLength(2);
+    expect(steps.map((step) => step.querySelector("h3")?.textContent)).toEqual(["Automation sprint", "Care plan"]);
+    expect(steps[0].textContent).toContain(offers.formatSprintPrice());
+    expect(steps[1].textContent).toContain(`${offers.formatCarePrice()} a month`);
+    expect(hrefsIn(steps[0])).toEqual([
+      "/automation-sprint",
+      "/quickbooks-integration",
+      "/spreadsheet-replacement",
+      "/print-shops",
+    ]);
+    expect(hrefsIn(steps[1])).toEqual(["/care-plan"]);
+  });
 
-    const text = list.textContent ?? "";
-    expect(text).toContain(offers.formatSprintPrice());
-    expect(text).toContain(offers.formatReviewPrice());
-    expect(text).toContain(`${offers.formatCarePrice()} a month`);
-    expect(text).toContain(`${offers.TALK_MINUTES_MIN}–${offers.TALK_MINUTES_MAX} minute`);
-
-    // Each card's short accessible name keeps its visible heading, price and call to action (WCAG 2.5.3).
-    for (const link of within(list).getAllByRole("link")) {
-      const name = link.getAttribute("aria-label") ?? "";
-      const heading = link.querySelector("h3")?.textContent ?? "";
-      const cta = (link.querySelector("span")?.textContent ?? "").replace(/\s*→\s*$/, "");
-      expect(name.startsWith(`${heading},`), name).toBe(true);
-      expect(name, name).toContain(cta);
+  it("links every offer page except /talks, which is for organizers", () => {
+    const { getByTestId } = render(<Home />);
+    const hrefs = hrefsIn(getByTestId("service-choices"));
+    for (const route of OFFER_ROUTES) {
+      if (route === "/talks") expect(hrefs, route).not.toContain(route);
+      else expect(hrefs, route).toContain(route);
     }
+    expect(hrefs).toContain("/scorecard");
+    expect(getByTestId("service-choices").textContent).toContain(offers.formatReviewPrice());
+  });
+
+  it("features VolunteerReady in Selected work", () => {
+    const { container } = render(<Home />);
+    expect(container.querySelector('a[href="/work/volunteerready"]')?.textContent).toContain("My own product");
   });
 });
 

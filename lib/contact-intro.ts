@@ -81,6 +81,15 @@ export function contactIntro(source: string | undefined): ContactIntro {
           termsType: SPRINT_PROJECT_TYPE,
         },
       };
+    case "start-with-ai":
+      return {
+        text: "Tell me which job you'd hand off first, or what you're being asked to do with AI.",
+        context: "You came from the “Where do I start with AI?” page.",
+        terms: {
+          text: `If the job fits an automation sprint, it's ${formatSprintPrice()}, fixed before work starts.`,
+          termsType: SPRINT_PROJECT_TYPE,
+        },
+      };
     case "care-plan":
       return {
         text: "Tell me what you run and how it's looked after today.",

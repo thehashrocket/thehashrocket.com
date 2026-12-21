@@ -26,6 +26,8 @@ export interface CaseStudy extends CaseStudySummary {
   results: string[];
   cta: { heading: string; body: string };
   beats: CaseStudyBeat[];
+  /** The running product, when anyone can open it. Client systems stay private, so only Jason's own work has one. */
+  liveSite?: { href: string; label: string };
   /** An offer page for businesses like this client, linked under the CTA. */
   relatedLanding?: { href: string; label: string };
 }
@@ -302,14 +304,15 @@ export const caseStudies: Record<string, CaseStudy> = {
     title: "VolunteerReady",
     subtitle: "Volunteer recruiting, screening, and scheduling platform for nonprofits",
     outcome:
-      "One platform that takes a volunteer from application to background check to logged hours.",
+      "My own product: one platform that takes a volunteer from application to background check to logged hours.",
     accent: "#2dd4bf",
     tags: ["Next.js", "TypeScript", "tRPC", "PostgreSQL", "Stripe"],
     group: "other",
     status: "Shipped",
     diagram: ["Opportunity", "Screening", "Background check", "QR check-in", "Credentials"],
     industry: "Nonprofit (my own product)",
-    results: ["Live at volunteerready.org", "Checkr + Sterling checks built in", "6 Central Valley launch markets"],
+    results: ["Live at volunteerready.org", "Checkr + Sterling checks built in", "Built by one engineer"],
+    liveSite: { href: "https://volunteerready.org/", label: "volunteerready.org" },
     cta: {
       heading: "Building a product of your own?",
       body: "I took this one from an empty repo to a live marketplace myself. If you have a SaaS idea or a half-built platform, tell me where it stands.",

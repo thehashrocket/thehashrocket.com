@@ -1,0 +1,126 @@
+/**
+ * @vitest-environment jsdom
+ */
+// Value: protects=/start-with-ai ends at the sprint and the care plan with prices from lib/offers, /next gives talk
+//   attendees one button tagged talk-attendee and no price, a finished scorecard says which page sent the visitor and
+//   leads to the review, and VolunteerReady links to the live product;
+//   fails_when=a page grows a second hero button, a price is retyped or shown to talk visitors, the source tag drops
+//   out, or an unlisted ?source= reaches analytics; why_new=pages and tags added after the first buyer review
+//   (2026-12-21); seam=next/link mocked, analytics mocked; no_claim=how the pages look (e2e/visual)
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import type { AnchorHTMLAttributes } from "react";
+
+const { trackEvent } = vi.hoisted(() => ({ trackEvent: vi.fn() }));
+vi.mock("@/lib/analytics", () => ({ trackEvent }));
+vi.mock("@/lib/actions", () => ({ submitScorecard: vi.fn() }));
+vi.mock("next/link", () => ({
+  default: ({ href, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}));
+
+const StartWithAiPage = (await import("@/app/start-with-ai/page")).default;
+const AfterTheTalkPage = (await import("@/app/next/page")).default;
+const TalksPage = (await import("@/app/talks/page")).default;
+const { Scorecard } = await import("@/components/ui/Scorecard");
+const { caseStudies, caseStudySlugs } = await import("@/lib/case-studies");
+const offers = await import("@/lib/offers");
+const { SCORECARD_QUESTIONS, scorecardOrigin } = await import("@/lib/scorecard");
+const { normalizeSource } = await import("@/lib/sources");
+const { startWithAiFaqs } = await import("@/lib/start-with-ai");
+
+const hrefs = (el: Element) => [...el.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+  trackEvent.mockClear();
+  window.history.replaceState(null, "", "/");
+});
+
+describe("/start-with-ai", () => {
+  it("leads to the sprint, then the care plan, priced from lib/offers", () => {
+    const { container } = render(<StartWithAiPage />);
+    const text = container.textContent ?? "";
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
+    expect(text).toContain(offers.formatSprintPrice());
+    expect(text).toContain(`${offers.formatCarePrice()} a month`);
+    const links = hrefs(container);
+    expect(links).toContain("/automation-sprint");
+    expect(links).toContain("/care-plan");
+    expect(links).toContain("/scorecard?source=start-with-ai");
+    expect(text).not.toMatch(/undefined|NaN/);
+    const faq = [...container.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent!));
+    expect(faq.find((b) => b["@type"] === "FAQPage").mainEntity).toHaveLength(startWithAiFaqs.length);
+  });
+});
+
+describe("/next", () => {
+  it("has one tagged button with booking on and off, and shows no price", () => {
+    for (const url of ["https://cal.com/example", ""]) {
+      vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", url);
+      const { container, unmount } = render(<AfterTheTalkPage />);
+      const cta = screen.getByTestId("booking-cta");
+      expect(cta.getAttribute("href"), url).toContain("source=talk-attendee");
+      expect(container.querySelectorAll('a[class*="bg-[var(--accent)]"]'), url).toHaveLength(1);
+      expect(container.textContent).not.toMatch(/\$\d/);
+      expect(hrefs(container)).toContain("/scorecard?source=talk-attendee");
+      unmount();
+    }
+    expect(normalizeSource("talk-attendee")).toBe("talk-attendee");
+  });
+
+  it("is linked from /talks, for an attendee who types that address instead", () => {
+    expect(hrefs(render(<TalksPage />).container)).toContain("/next");
+  });
+});
+
+describe("scorecard result", () => {
+  function finish(search: string, risky: boolean) {
+    window.history.replaceState(null, "", `/scorecard${search}`);
+    const { container } = render(<Scorecard />);
+    for (const q of SCORECARD_QUESTIONS) {
+      const value = risky ? q.riskyAnswer : q.riskyAnswer === "yes" ? "no" : "yes";
+      fireEvent.click(container.querySelector(`input[name="${q.id}"][value="${value}"]`)!);
+    }
+    fireEvent.click(screen.getByRole("button", { name: "See my result" }));
+  }
+
+  it("counts the result by the page that sent the visitor", () => {
+    finish("?source=talk-attendee", true);
+    expect(trackEvent).toHaveBeenCalledWith("scorecard_result", { band: "high", source: "talk-attendee" });
+  });
+
+  it("only accepts sources the site emits", () => {
+    expect(scorecardOrigin("?source=start-with-ai")).toBe("start-with-ai");
+    for (const search of ["", "?source=", "?source=evil", "?source=constructor"]) {
+      expect(scorecardOrigin(search), search).toBe("direct");
+    }
+  });
+
+  it("makes the review the main button for a flagged app, before the email form, and counts the click", () => {
+    finish("", true);
+    const review = screen.getByRole("link", { name: "See the AI-built app review" });
+    expect(review.getAttribute("href")).toBe("/ai-app-review");
+    expect(review.className).toContain("bg-[var(--accent)]");
+    const email = screen.getByLabelText("Email");
+    expect(review.compareDocumentPosition(email) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.click(review);
+    expect(trackEvent).toHaveBeenLastCalledWith("offer_click", { route: "/ai-app-review", placement: "scorecard-high" });
+  });
+
+  it("keeps the review a quiet link when nothing was flagged", () => {
+    finish("", false);
+    expect(screen.getByRole("link", { name: "See what the review covers →" }).className).not.toContain("bg-[var(--accent)]");
+  });
+});
+
+describe("VolunteerReady", () => {
+  it("is the only study with a live link, and it points at the product", () => {
+    expect(caseStudies.volunteerready.liveSite?.href).toBe("https://volunteerready.org/");
+    expect(caseStudySlugs.filter((slug) => caseStudies[slug].liveSite)).toEqual(["volunteerready"]);
+  });
+});

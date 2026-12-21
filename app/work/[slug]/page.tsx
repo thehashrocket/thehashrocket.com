@@ -5,6 +5,7 @@ import { ArchitectureDiagram } from "@/components/ui/ArchitectureDiagram";
 import { CaseStudyScroll } from "@/components/ui/CaseStudyScroll";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { SceneSync } from "@/components/ui/SceneSync";
+import { inlineLink } from "@/components/ui/styles";
 import { caseStudies, caseStudySlugs } from "@/lib/case-studies";
 import { getAllLocations } from "@/lib/locations";
 
@@ -109,6 +110,21 @@ export default async function CaseStudyPage({
             <dt className="font-mono text-xs text-[var(--text-muted)]">Status</dt>
             <dd className="mt-1 text-sm text-[var(--text-primary)]">{study.status}</dd>
           </div>
+          {study.liveSite && (
+            <div>
+              <dt className="font-mono text-xs text-[var(--text-muted)]">See it live</dt>
+              <dd className="text-sm">
+                <a
+                  href={study.liveSite.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex min-h-11 items-center ${inlineLink}`}
+                >
+                  {study.liveSite.label}
+                </a>
+              </dd>
+            </div>
+          )}
         </dl>
 
         <ArchitectureDiagram

@@ -113,6 +113,15 @@ export const sprintExamples: SprintExample[] = [
   },
 ];
 
+/** Three pages about one kind of sprint each, linked from the homepage's sprint card and the sprint page. */
+export const sprintStartingPoints: { href: string; label: string }[] = [
+  { href: "/quickbooks-integration", label: "Orders and invoices someone retypes into QuickBooks" },
+  { href: "/spreadsheet-replacement", label: "The spreadsheet only one person understands" },
+  { href: "/print-shops", label: "Paper job tickets in a print shop" },
+];
+
+export const sprintTooBig = "Bigger than one sprint? I'll tell you on the call and quote it separately.";
+
 export const sprintSteps = [
   "A 20-minute call about the process that's costing you the most time.",
   "A one-page scope: the one process, the systems it touches, a fixed price, and one success metric we both sign.",
