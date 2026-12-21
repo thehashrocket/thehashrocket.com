@@ -1,0 +1,54 @@
+// /llms.txt: a plain-text summary of who Jason is, what the site sells, where and for how much,
+// for AI assistants that read it (https://llmstxt.org). Built from the same constants the pages
+// render, so a price or town changed in lib/ changes here too. Facts only: every line is something
+// an assistant may repeat to a customer word for word.
+import { OFFER_ROUTES, SERVICE_AREA_SENTENCE, SITE_DESCRIPTION, SITE_TITLE, CONTACT_EMAIL } from "@/lib/site";
+import {
+  BUILD_PRICE_FLOOR,
+  REVIEW_TURNAROUND,
+  SPRINT_WEEKS,
+  TALK_MINUTES_MAX,
+  TALK_MINUTES_MIN,
+  formatCarePrice,
+  formatReviewPrice,
+  formatSprintPrice,
+  formatUsd,
+} from "@/lib/offers";
+
+const SITE_URL = "https://www.jasonshultz.com";
+
+/** One line per OFFER_ROUTES page. A new offer route is a compile error until it has a line here. */
+const OFFER_LINES: Record<(typeof OFFER_ROUTES)[number], string> = {
+  "/automation-sprint": `Automation sprint: one business process automated in ${SPRINT_WEEKS} weeks, at a fixed price set before work starts, ${formatSprintPrice()}.`,
+  "/ai-app-review": `AI-built app review: a written report on what's risky in an app built with AI or inherited from someone else, and what to fix first. ${formatReviewPrice()}, within ${REVIEW_TURNAROUND}.`,
+  "/app-rescue": `App rescue: legacy or AI-built apps mapped, secured and fixed. Starts with the ${formatReviewPrice()} review; fixes are priced before work starts.`,
+  "/quickbooks-integration": `QuickBooks integration: orders and invoices sent to QuickBooks automatically. Usually one automation sprint, ${formatSprintPrice()}.`,
+  "/spreadsheet-replacement": `Spreadsheet replacement: a plain answer on whether to keep a business-critical spreadsheet, automate around it, buy software or build a system.`,
+  "/print-shops": `Software for print shops: a production portal from quote to QuickBooks, scoped to the shop.`,
+  "/care-plan": `Care plan: monitoring, backups, updates and a same-business-day reply when something breaks, ${formatCarePrice()} a month.`,
+  "/talks": `Free talk: ${TALK_MINUTES_MIN}–${TALK_MINUTES_MAX} minutes for chambers of commerce, SBDCs and business groups.`,
+};
+
+export function buildLlmsTxt(): string {
+  const services = OFFER_ROUTES.map((route) => `- ${OFFER_LINES[route]} ${SITE_URL}${route}`);
+  return [
+    `# ${SITE_TITLE}`,
+    "",
+    `> ${SITE_DESCRIPTION} ${SERVICE_AREA_SENTENCE}`,
+    "",
+    "## Services",
+    ...services,
+    `- Larger builds start at ${formatUsd(BUILD_PRICE_FLOOR)}, after a paid discovery phase.`,
+    "",
+    "## Contact",
+    `- Book a 20-minute call or send a message: ${SITE_URL}/contact`,
+    `- Email: ${CONTACT_EMAIL}`,
+    "",
+    "## More",
+    `- About: ${SITE_URL}/about`,
+    `- Case studies: ${SITE_URL}/work`,
+    `- Writing: ${SITE_URL}/writing`,
+    `- Locations: ${SITE_URL}/locations`,
+    "",
+  ].join("\n");
+}

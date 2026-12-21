@@ -46,7 +46,7 @@ const PRICE = formatSprintPrice();
 const DESCRIPTION = `One painful process in your business, automated in ${SPRINT_WEEKS} weeks for a fixed price set before work starts: ${PRICE}.`;
 
 export const metadata: Metadata = {
-  title: "Automation sprint",
+  title: "Automate one business process, fixed price",
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {

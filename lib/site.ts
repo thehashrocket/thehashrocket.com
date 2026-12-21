@@ -9,6 +9,18 @@ export const GITHUB_URL = "https://github.com/thehashrocket";
 export const JOB_TITLE = "Software & Automation Consultant";
 export const SITE_TITLE = `Jason Shultz — ${JOB_TITLE}`;
 
+/** Where Jason is based. Homepage text, Person JSON-LD and /llms.txt all read this. */
+export const HOME_BASE = { city: "Manteca", region: "CA", regionName: "California" } as const;
+
+/**
+ * The towns the site names as its service area: the four location pages' cities, home base first.
+ * ServiceJsonLd's areaServed and /llms.txt read this, so the schema and the plain-text facts agree.
+ */
+export const SERVICE_TOWNS = ["Manteca", "Stockton", "Modesto", "Tracy", "Lathrop", "Sacramento"] as const;
+
+/** One plain sentence with where Jason works, for the homepage and /llms.txt. */
+export const SERVICE_AREA_SENTENCE = `Based in ${HOME_BASE.city}, ${HOME_BASE.regionName}. I work with businesses in Stockton, Modesto, Tracy, Lathrop and Sacramento, and remotely.`;
+
 /** The default meta description, share-card text and Person JSON-LD description. Outcome first, for owners. */
 export const SITE_DESCRIPTION =
   "Custom software, automation, and rescues of legacy or AI-built apps for owner-operated businesses, from a consultant with 20+ years of experience.";

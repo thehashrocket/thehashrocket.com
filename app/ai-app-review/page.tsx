@@ -43,7 +43,7 @@ const PAGE_URL = "https://www.jasonshultz.com/ai-app-review";
 const DESCRIPTION = `A fixed-fee review of one app built with AI or inherited from someone else: what's risky, what to fix first, and whether to fix, rebuild or replace it. ${formatReviewPrice()}, ${REVIEW_TURNAROUND}.`;
 
 export const metadata: Metadata = {
-  title: "AI-built app review",
+  title: "AI-built app review: a written risk report",
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {

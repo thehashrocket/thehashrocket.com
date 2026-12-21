@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FAQJsonLd } from "@/components/layout/LocationJsonLd";
+import { ServiceJsonLd } from "@/components/layout/JsonLd";
 import { BookingLink, secondaryButton } from "@/components/ui/BookingLink";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { DimCanvasBelow } from "@/components/ui/DimCanvasBelow";
@@ -21,11 +22,12 @@ import {
 
 const SOURCE = SPREADSHEET_SOURCE;
 const PAGE_URL = "https://www.jasonshultz.com/spreadsheet-replacement";
+const DESCRIPTION =
+  "When orders, jobs or inventory live in a spreadsheet only one person understands. Find out whether to keep it, automate around it, buy software or build a real system, from a consultant with 20+ years of production software.";
 
 export const metadata: Metadata = {
   title: "Replace the spreadsheet that runs your business",
-  description:
-    "When orders, jobs or inventory live in a spreadsheet only one person understands. Find out whether to keep it, automate around it, buy software or build a real system, from a consultant with 20+ years of production software.",
+  description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
     url: PAGE_URL,
@@ -35,6 +37,8 @@ export const metadata: Metadata = {
 export default function SpreadsheetReplacementPage() {
   return (
     <div className="relative">
+      {/* Priced after the review or a call, so the markup carries no offer. */}
+      <ServiceJsonLd name="Spreadsheet replacement" description={DESCRIPTION} url={PAGE_URL} />
       <FAQJsonLd faqs={spreadsheetFaqs} />
 
       {/* Hero */}

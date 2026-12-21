@@ -1,4 +1,4 @@
-import { GITHUB_URL, JOB_TITLE, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { CONTACT_EMAIL, GITHUB_URL, HOME_BASE, JOB_TITLE, LINKEDIN_URL, SERVICE_TOWNS, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
 export const SITE_URL = "https://www.jasonshultz.com";
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -17,6 +17,19 @@ export const KNOWS_ABOUT = [
   "QuickBooks integration",
 ];
 
+/**
+ * Where the services are offered: each town the location pages cover, then the US for remote work.
+ * Replaces a bare "US", which told search engines nothing about the Central Valley focus.
+ */
+export const SERVICE_AREA = [
+  ...SERVICE_TOWNS.map((name) => ({
+    "@type": "City",
+    name,
+    containedInPlace: { "@type": "State", name: "California" },
+  })),
+  { "@type": "Country", name: "United States" },
+];
+
 export function PersonJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -31,10 +44,13 @@ export function PersonJsonLd() {
     // search engines tell him from the other Jason Shultzes, one of them a Modesto software firm partner.
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Manteca",
-      addressRegion: "CA",
+      addressLocality: HOME_BASE.city,
+      addressRegion: HOME_BASE.region,
       addressCountry: "US",
     },
+    // Already public on /contact and the scorecard; gives assistants one contact fact to quote.
+    email: `mailto:${CONTACT_EMAIL}`,
+    areaServed: SERVICE_AREA,
     knowsAbout: KNOWS_ABOUT,
     sameAs: [
       LINKEDIN_URL,
@@ -80,7 +96,8 @@ interface ServiceJsonLdProps {
   name: string;
   description: string;
   url: string;
-  offer: ServiceOffer;
+  /** Leave out for work that is quoted after a call, so the markup never claims a price the page doesn't show. */
+  offer?: ServiceOffer;
 }
 
 function offerJsonLd(offer: ServiceOffer) {
@@ -112,8 +129,8 @@ export function ServiceJsonLd({ name, description, url, offer }: ServiceJsonLdPr
     description,
     url,
     provider: { "@id": PERSON_ID },
-    areaServed: "US",
-    offers: offerJsonLd(offer),
+    areaServed: SERVICE_AREA,
+    ...(offer ? { offers: offerJsonLd(offer) } : {}),
   };
 
   return (
