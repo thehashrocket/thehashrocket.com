@@ -19,8 +19,11 @@ import {
   formatSprintPrice,
   offerLadderParts,
 } from "@/lib/offers";
+import { SITE_TITLE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  // Absolute so the layout's "%s | Jason Shultz" template doesn't repeat the name. Says where, for local search.
+  title: { absolute: `${SITE_TITLE}, Manteca CA` },
   alternates: { canonical: "https://www.jasonshultz.com" },
   openGraph: {
     url: "https://www.jasonshultz.com",

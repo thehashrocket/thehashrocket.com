@@ -42,7 +42,7 @@ const HOURS = formatCareHours();
 const DESCRIPTION = `Monitoring, backups, updates, ${HOURS} hours of work each month and a same-business-day reply when something breaks. ${PRICE} a month, month to month.`;
 
 export const metadata: Metadata = {
-  title: "Care plan",
+  title: "Care plan: monitoring, backups and updates",
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {

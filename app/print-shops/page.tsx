@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FAQJsonLd } from "@/components/layout/LocationJsonLd";
+import { ServiceJsonLd } from "@/components/layout/JsonLd";
 import { ArchitectureDiagram } from "@/components/ui/ArchitectureDiagram";
 import { BookingLink, secondaryButton } from "@/components/ui/BookingLink";
 import { ClosingCta } from "@/components/ui/ClosingCta";
@@ -20,11 +21,12 @@ import { eyebrow, section, sectionHeading } from "@/components/ui/styles";
 
 const SOURCE = PRINT_SHOP_SOURCE;
 const study = caseStudies["print-portal"];
+const PAGE_URL = "https://www.jasonshultz.com/print-shops";
+const DESCRIPTION = `Get your print shop off paper job tickets: live department queues, online proofs, and QuickBooks that syncs itself. Built for a print shop that now handles ${study.results[0]} through it.`;
 
 export const metadata: Metadata = {
   title: "Software for print shops",
-  description:
-    `Get your print shop off paper job tickets: live department queues, online proofs, and QuickBooks that syncs itself. Built for a print shop that now handles ${study.results[0]} through it.`,
+  description: DESCRIPTION,
   alternates: { canonical: "https://www.jasonshultz.com/print-shops" },
   openGraph: {
     url: "https://www.jasonshultz.com/print-shops",
@@ -35,6 +37,8 @@ export const metadata: Metadata = {
 export default function PrintShopsPage() {
   return (
     <div className="relative">
+      {/* Scoped to the shop, so the markup carries no offer. */}
+      <ServiceJsonLd name="Software for print shops" description={DESCRIPTION} url={PAGE_URL} />
       <FAQJsonLd faqs={printShopFaqs} />
 
       {/* Hero */}

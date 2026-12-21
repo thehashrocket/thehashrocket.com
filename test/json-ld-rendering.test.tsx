@@ -9,6 +9,7 @@ import React from "react";
 import { BlogPostingJsonLd, PERSON_ID, PersonJsonLd, ServiceJsonLd, WEBSITE_ID, WebSiteJsonLd, type ServiceOffer } from "../components/layout/JsonLd";
 import { LocationJsonLd, FAQJsonLd } from "../components/layout/LocationJsonLd";
 import { getLocation } from "../lib/locations";
+import { CONTACT_EMAIL, SERVICE_TOWNS } from "../lib/site";
 
 function parseJsonLdScript(container: HTMLElement) {
   const script = container.querySelector('script[type="application/ld+json"]');
@@ -169,6 +170,25 @@ describe("entity graph", () => {
     expect(person.image).toBe("https://www.jasonshultz.com/images/jason-shultz.jpg");
     expect(person.address.addressLocality).toBe("Manteca");
     expect(person.knowsAbout.length).toBeGreaterThan(0);
+  });
+
+  // Value: protects=the Person and every Service name the same towns the location pages cover, plus the public contact email;
+  //   fails_when=areaServed falls back to a bare "US", a town drops out of SERVICE_TOWNS, or the email leaves the Person;
+  //   why_new=Service said areaServed "US" and the Person had no email or service area (Dec 2026 search audit);
+  //   seam=none; no_claim=how search engines weigh areaServed
+  it("Person and Service name the service towns, and the Person carries the public email", () => {
+    const person = parseJsonLdScript(render(<PersonJsonLd />).container);
+    const service = parseJsonLdScript(
+      render(<ServiceJsonLd name="x" description="y" url="https://www.jasonshultz.com/x" />).container,
+    );
+    expect(person.email).toBe(`mailto:${CONTACT_EMAIL}`);
+    for (const node of [person, service]) {
+      const towns = node.areaServed.filter((a: { "@type": string }) => a["@type"] === "City").map((a: { name: string }) => a.name);
+      expect(towns).toEqual([...SERVICE_TOWNS]);
+      expect(node.areaServed.at(-1)).toEqual({ "@type": "Country", name: "United States" });
+    }
+    // A Service priced after a call carries no offer rather than a made-up one.
+    expect(service.offers).toBeUndefined();
   });
 
   it("WebSite is published by the Person", () => {

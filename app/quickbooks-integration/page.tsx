@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FAQJsonLd } from "@/components/layout/LocationJsonLd";
+import { ServiceJsonLd } from "@/components/layout/JsonLd";
 import { BookingLink, secondaryButton } from "@/components/ui/BookingLink";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { DimCanvasBelow } from "@/components/ui/DimCanvasBelow";
@@ -17,15 +18,17 @@ import {
   quickbooksSafeguards,
   quickbooksSyncs,
 } from "@/lib/quickbooks";
+import { SPRINT_PRICE_MAX, SPRINT_PRICE_MIN } from "@/lib/offers";
 import { getContactHref } from "@/lib/site";
 
 const SOURCE = QUICKBOOKS_SOURCE;
 const PAGE_URL = "https://www.jasonshultz.com/quickbooks-integration";
+const DESCRIPTION =
+  "Stop paying someone to re-key orders and invoices into QuickBooks. QuickBooks integrations built for a pharmaceutical wholesaler, a manufacturer and a commercial printer, at a fixed price.";
 
 export const metadata: Metadata = {
   title: "QuickBooks integration for small businesses",
-  description:
-    "Stop paying someone to re-key orders and invoices into QuickBooks. QuickBooks integrations built for a pharmaceutical wholesaler, a manufacturer and a commercial printer, at a fixed price.",
+  description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
     url: PAGE_URL,
@@ -35,6 +38,13 @@ export const metadata: Metadata = {
 export default function QuickbooksPage() {
   return (
     <div className="relative">
+      {/* Most integrations fit one automation sprint (quickbooksFaqs), so the offer is the sprint's range. */}
+      <ServiceJsonLd
+        name="QuickBooks integration"
+        description={DESCRIPTION}
+        url={PAGE_URL}
+        offer={{ kind: "range", low: SPRINT_PRICE_MIN, high: SPRINT_PRICE_MAX }}
+      />
       <FAQJsonLd faqs={quickbooksFaqs} />
 
       {/* Hero */}

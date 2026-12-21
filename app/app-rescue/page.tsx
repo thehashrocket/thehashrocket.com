@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FAQJsonLd } from "@/components/layout/LocationJsonLd";
+import { ServiceJsonLd } from "@/components/layout/JsonLd";
 import { BookingLink, secondaryButton } from "@/components/ui/BookingLink";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { DimCanvasBelow } from "@/components/ui/DimCanvasBelow";
@@ -23,11 +24,12 @@ import { getContactHref } from "@/lib/site";
 const SOURCE = APP_RESCUE_SOURCE;
 const PAGE_URL = "https://www.jasonshultz.com/app-rescue";
 const fixedCount = sampleFindings.filter((finding) => finding.fixed).length;
+const DESCRIPTION =
+  "Your developer moved on, or the app was built with AI, and now the business depends on it. Find out what it really does and whether to fix, rebuild or replace it, from a consultant with 20+ years of production software.";
 
 export const metadata: Metadata = {
   title: "Legacy and AI-built app rescue for small businesses",
-  description:
-    "Your developer moved on, or the app was built with AI, and now the business depends on it. Find out what it really does and whether to fix, rebuild or replace it, from a consultant with 20+ years of production software.",
+  description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
     url: PAGE_URL,
@@ -37,6 +39,8 @@ export const metadata: Metadata = {
 export default function AppRescuePage() {
   return (
     <div className="relative">
+      {/* Priced after the review or a call, so the markup carries no offer. */}
+      <ServiceJsonLd name="App rescue" description={DESCRIPTION} url={PAGE_URL} />
       <FAQJsonLd faqs={appRescueFaqs} />
 
       {/* Hero */}
