@@ -27,10 +27,19 @@ export const TALK_TAKEAWAYS = [
 ];
 
 /**
- * /next, the page for people who were in the room. Its call bookings, contact messages and
- * scorecards all carry this source, so they can be counted apart from other visitors.
+ * /next, the page for people who were in the room or have the worksheet. Its call bookings,
+ * contact messages and scorecards carry one of these sources, so the two can be counted apart.
  */
 export const AFTER_TALK_SOURCE = "talk-attendee";
+export const WORKSHEET_SOURCE = "worksheet";
+
+/**
+ * Which source a visit to /next counts under. The link inside the worksheet PDF carries
+ * ?utm_source=worksheet; anyone else, a typed address included, counts as a talk attendee.
+ */
+export function nextPageSource(utmSource: string | string[] | undefined): string {
+  return utmSource === WORKSHEET_SOURCE ? WORKSHEET_SOURCE : AFTER_TALK_SOURCE;
+}
 
 export const AFTER_TALK_BRING = [
   "The job, and how often it happens.",

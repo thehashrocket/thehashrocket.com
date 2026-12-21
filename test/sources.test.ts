@@ -24,6 +24,7 @@ describe("normalizeSource", () => {
       "start-with-ai",
       "talks",
       "talk-attendee",
+      "worksheet",
       "linkedin",
       "referral",
       ...locationSlugs,

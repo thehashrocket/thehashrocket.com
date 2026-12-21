@@ -9,7 +9,7 @@ export default async function Image() {
   const fonts = await loadOgFonts();
   return new ImageResponse(
     <OgImageTemplate
-      label="After the talk"
+      label="Your next step"
       title="Bring me the job you picked"
       subtitle="A 20-minute call about whether it's worth automating."
     />,

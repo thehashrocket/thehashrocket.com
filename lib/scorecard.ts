@@ -248,7 +248,7 @@ export function reviewLine(): string {
 }
 
 /** Pages that tag their scorecard link with ?source=, so finished scorecards can be counted by where they came from. */
-export const SCORECARD_ORIGINS = ["talk-attendee", "start-with-ai"] as const;
+export const SCORECARD_ORIGINS = ["talk-attendee", "worksheet", "start-with-ai"] as const;
 
 /** The scorecard's ?source= when it's one the site emits, else "direct". Visitor-controlled, so allow-listed. */
 export function scorecardOrigin(search: string): string {
