@@ -119,7 +119,7 @@ export default function AutomationSprintPage() {
           <h3 className="mt-16 font-display text-2xl font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
             Good places to start
           </h3>
-          <ul className="mt-4 flex flex-col">
+          <ul className="mt-4 flex flex-col gap-2 md:gap-0">
             {sprintStartingPoints.map((point) => (
               <li key={point.href}>
                 <Link href={point.href} className={accentLink}>

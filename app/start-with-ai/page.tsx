@@ -125,7 +125,7 @@ export default function StartWithAiPage() {
                 </h3>
                 <div>
                   <p className="max-w-[720px] text-lg leading-relaxed text-[var(--text-secondary)]">{point.body}</p>
-                  <div className="mt-4 flex flex-col">
+                  <div className="mt-4 flex flex-col gap-2 md:gap-0">
                     {point.links.map((link) =>
                       link.href.endsWith(".pdf") ? (
                         <a key={link.href} href={link.href} download className={accentLink}>
