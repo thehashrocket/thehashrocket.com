@@ -60,6 +60,14 @@ const pages: PageRow[] = [
     firstScreen: 560,
   },
   {
+    path: "/start-with-ai",
+    source: "start-with-ai",
+    h1: "Where do I start with AI?",
+    fact: /pick the tool last/,
+    ctaText: /Book a 20-minute call|Send a message/,
+    firstScreen: false,
+  },
+  {
     path: "/print-shops",
     source: "print-shops",
     h1: /without the paper/i,
@@ -211,7 +219,7 @@ for (const path of OFFER_ROUTES) {
 //   (font load, a post field it reads, its generateStaticParams) and link previews fall back to nothing;
 //   why_new=writing-pages.test.tsx disclaims rendering and the loop above covers OFFER_ROUTES only; seam=none;
 //   no_claim=how the card looks or whether a long summary fits the 1200×630 frame
-for (const path of ["/writing", ...postSlugs.map((slug) => `/writing/${slug}`)]) {
+for (const path of ["/next", "/writing", ...postSlugs.map((slug) => `/writing/${slug}`)]) {
   test(`${path} serves its Open Graph image`, async ({ request }) => {
     const response = await request.get(`${path}/opengraph-image`);
     expect(response.status(), path).toBe(200);

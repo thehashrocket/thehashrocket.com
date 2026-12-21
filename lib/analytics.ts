@@ -16,8 +16,8 @@ export const EVENTS = {
   book_call_click: { ga: ["source"], vercel: ["source"] },
   generate_lead: { ga: ["method", "source", "offer"], vercel: ["source", "offer"] },
   offer_click: { ga: ["route", "placement"], vercel: ["route", "placement"] },
-  // A visitor saw their scorecard result (no email needed). The band only, never an answer.
-  scorecard_result: { ga: ["band"], vercel: ["band"] },
+  // A visitor saw their scorecard result (no email needed). The band and the page that sent them, never an answer.
+  scorecard_result: { ga: ["band", "source"], vercel: ["band", "source"] },
   // A visit that arrived on a tagged link (the Google Business Profile, a directory listing).
   // Vercel only reports UTM dimensions with Web Analytics Plus, so this is how the source is seen.
   campaign_landing: { ga: ["source", "campaign"], vercel: ["source", "campaign"] },

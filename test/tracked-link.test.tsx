@@ -89,10 +89,16 @@ describe("homepage offer links", () => {
     vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", "https://cal.com/example");
     render(<Home />);
 
-    fireEvent.click(screen.getByRole("link", { name: /^AI-built app review, \$/ }));
+    fireEvent.click(screen.getByRole("link", { name: "Get an AI-built app reviewed →" }));
     expect(sendGAEvent).toHaveBeenLastCalledWith("event", "offer_click", {
       route: "/ai-app-review",
       placement: "home-services",
+    });
+
+    fireEvent.click(screen.getByRole("link", { name: "Being told to do something with AI? Start here →" }));
+    expect(sendGAEvent).toHaveBeenLastCalledWith("event", "offer_click", {
+      route: "/start-with-ai",
+      placement: "home-hero",
     });
 
     fireEvent.click(screen.getByRole("link", { name: /^Automation sprint ·/ }));

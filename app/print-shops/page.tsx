@@ -17,7 +17,7 @@ import {
   printShopPathsNote,
 } from "@/lib/print-shops";
 import { getContactHref } from "@/lib/site";
-import { eyebrow, section, sectionHeading } from "@/components/ui/styles";
+import { accentLink, eyebrow, section, sectionHeading } from "@/components/ui/styles";
 
 const SOURCE = PRINT_SHOP_SOURCE;
 const study = caseStudies["print-portal"];
@@ -135,6 +135,9 @@ export default function PrintShopsPage() {
               </div>
             ))}
           </div>
+          <Link href="/automation-sprint" className={`mt-8 ${accentLink}`}>
+            Connecting two tools you already run can fit an automation sprint →
+          </Link>
         </div>
       </section>
 

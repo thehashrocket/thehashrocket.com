@@ -13,13 +13,16 @@ import {
   isScorecardAnswer,
   reviewLine,
   scoreScorecard,
+  scorecardOrigin,
   type RiskBand,
   type ScorecardAnswers,
   unsureNote,
 } from "@/lib/scorecard";
 import { CONTACT_EMAIL, getContactHref } from "@/lib/site";
+import { primaryButton } from "./BookingLink";
 import { Button } from "./Button";
-import { accentLink, heroFact, inlineLink } from "./styles";
+import { TrackedLink } from "./TrackedLink";
+import { accentLink, heroFact } from "./styles";
 
 const SOURCE = "scorecard";
 const initialState: ScorecardFormState = { success: false, error: null, code: null };
@@ -81,7 +84,7 @@ export function Scorecard() {
       return;
     }
     setRevealed(true);
-    trackEvent("scorecard_result", { band: result.band });
+    trackEvent("scorecard_result", { band: result.band, source: scorecardOrigin(window.location.search) });
   }
 
   // Focus the result heading once it appears, so keyboard and screen-reader users land on it.
@@ -207,6 +210,20 @@ export function Scorecard() {
 
           <h3 className="mt-10 font-mono text-sm text-[var(--accent)]">What to do next</h3>
           <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">{BAND_COPY[result.band].next}</p>
+          {/* The review leads when something was flagged; a low score gets the quieter link. */}
+          <p className="mt-6 text-lg leading-relaxed text-[var(--text-secondary)]">{reviewLine()}</p>
+          <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
+            <TrackedLink
+              href="/ai-app-review"
+              placement={`scorecard-${result.band}`}
+              className={result.band === "low" ? accentLink : primaryButton}
+            >
+              {result.band === "low" ? "See what the review covers →" : "See the AI-built app review"}
+            </TrackedLink>
+            <Link href="/ai-app-review/sample-report" className={accentLink}>
+              Read a sample report →
+            </Link>
+          </div>
 
           {/* The write-up */}
           <div className="mt-12 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-6 md:p-8">
@@ -233,7 +250,7 @@ export function Scorecard() {
                   className={inputClass}
                 />
               </div>
-              <Button type="submit" disabled={isPending}>
+              <Button type="submit" variant={result.band === "low" ? "primary" : "secondary"} disabled={isPending}>
                 {isPending ? "Sending…" : "Email me the write-up"}
               </Button>
             </div>
@@ -266,20 +283,11 @@ export function Scorecard() {
             )}
           </div>
 
-          <p className="mt-12 text-lg leading-relaxed text-[var(--text-secondary)]">{reviewLine()}</p>
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:gap-8">
-            <Link href="/ai-app-review" className={accentLink}>
-              See what the review covers →
-            </Link>
-            <Link href={getContactHref(SOURCE)} className={accentLink}>
-              Ask me a question about your answers →
-            </Link>
-          </div>
-          <p className="mt-8 text-base text-[var(--text-muted)]">
-            Changed an answer? The result above updates as you go.{" "}
-            <Link href="/ai-app-review/sample-report" className={inlineLink}>
-              Or read a sample review report.
-            </Link>
+          <Link href={getContactHref(SOURCE)} className={`mt-8 ${accentLink}`}>
+            Ask me a question about your answers →
+          </Link>
+          <p className="mt-4 text-base text-[var(--text-muted)]">
+            Changed an answer? The result above updates as you go.
           </p>
         </section>
       )}

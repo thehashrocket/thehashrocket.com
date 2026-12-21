@@ -126,6 +126,11 @@ export default function TalksPage() {
               Rather have it done for you? See the automation sprint →
             </Link>
           </div>
+          <div>
+            <Link href="/next" className={accentLink}>
+              Were you in the audience? Your next step is here →
+            </Link>
+          </div>
         </div>
       </section>
     </div>

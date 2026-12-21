@@ -25,8 +25,10 @@ import {
   sprintFaqs,
   sprintLocalLine,
   sprintPrerequisites,
+  sprintStartingPoints,
   sprintSteps,
   sprintTerms,
+  sprintTooBig,
 } from "@/lib/offer-content";
 import {
   SPRINT_MAX_SYSTEMS,
@@ -114,6 +116,19 @@ export default function AutomationSprintPage() {
               );
             })}
           </ul>
+          <h3 className="mt-16 font-display text-2xl font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+            Good places to start
+          </h3>
+          <ul className="mt-4 flex flex-col">
+            {sprintStartingPoints.map((point) => (
+              <li key={point.href}>
+                <Link href={point.href} className={accentLink}>
+                  {point.label} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className={`mt-4 ${heroFact}`}>{sprintTooBig}</p>
         </div>
       </section>
 
@@ -159,6 +174,7 @@ export default function AutomationSprintPage() {
           <h2 className={sectionHeading}>After handoff</h2>
           <p className="mt-6 text-lg leading-relaxed text-[var(--text-secondary)]">
             The care plan keeps it running: {formatCarePrice()} a month, {formatCareHours()} hours included.
+            Because I built it, there&apos;s no onboarding check, and coverage can start the day it&apos;s handed off.
           </p>
           <Link href="/care-plan" className={`mt-4 ${accentLink}`}>
             See the care plan →

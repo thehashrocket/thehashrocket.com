@@ -3,17 +3,16 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AtlasCard } from "@/components/ui/AtlasCard";
-import { BookingLink, secondaryButton } from "@/components/ui/BookingLink";
+import { BookingLink, primaryButton, secondaryButton } from "@/components/ui/BookingLink";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { FocusOnHash } from "@/components/ui/FocusOnHash";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { accentLink, eyebrow, inlineLink, sectionHeading } from "@/components/ui/styles";
 import { getCaseStudySummaries } from "@/lib/case-studies";
+import { sprintStartingPoints, sprintTooBig } from "@/lib/offer-content";
 import {
   REVIEW_TURNAROUND,
   SPRINT_WEEKS,
-  TALK_MINUTES_MAX,
-  TALK_MINUTES_MIN,
   formatCarePrice,
   formatReviewPrice,
   formatSprintPrice,
@@ -35,6 +34,7 @@ const FEATURED_SLUGS = [
   "pharma-wms",
   "storefront-consolidation",
   "fleet-security-audit",
+  "volunteerready",
 ];
 
 const summaries = new Map(getCaseStudySummaries().map((study) => [study.slug, study]));
@@ -47,102 +47,32 @@ const proofPoints = [
   { value: "20+", label: "years shipping production software" },
 ];
 
-
 /**
- * One card per offer page (#100, #107). The nav's Services link lands here, and every
- * OFFER_ROUTES page must have a card (test/e2e/site-structure.spec.ts). Priced offers
- * lead; prices come from lib/offers.ts. `span` lays the cards out asymmetrically on
- * large screens (docs/DESIGN.md: no uniform card grids): the sprint leads the first row.
+ * The Services section is one path: the sprint, then the care plan. The QuickBooks,
+ * spreadsheet and print-shop pages sit inside the sprint card as places to start, and
+ * visitors who aren't at the sprint yet get one of two side doors below. Every
+ * OFFER_ROUTES page except /talks has a link here (test/home-services.test.tsx);
+ * /talks is for organizers and stays in the footer and on /about.
  */
-const serviceChoices: { href: string; name: string; price: string; body: string; cta: string; span: string }[] = [
-  {
-    href: "/automation-sprint",
-    name: "Automation sprint",
-    price: formatSprintPrice(),
-    body: `The one process that eats the most hours, automated in ${SPRINT_WEEKS} weeks for a price fixed before work starts.`,
-    cta: "See the sprint",
-    span: "md:col-span-2 lg:col-span-6",
-  },
-  {
-    href: "/ai-app-review",
-    name: "AI-built app review",
-    price: formatReviewPrice(),
-    body: `What's risky in an app someone built with AI, in a written report within ${REVIEW_TURNAROUND}.`,
-    cta: "See the review",
-    span: "lg:col-span-3",
-  },
-  {
-    href: "/care-plan",
-    name: "Care plan",
-    price: `${formatCarePrice()} a month`,
-    body: "Monitoring, backups, updates and a same-business-day reply for what you already run.",
-    cta: "See the care plan",
-    span: "lg:col-span-3",
-  },
-  {
-    href: "/quickbooks-integration",
-    name: "QuickBooks integration",
-    price: formatSprintPrice(),
-    body: "Orders and invoices that reach QuickBooks on their own, so nobody types them in twice.",
-    cta: "See the QuickBooks page",
-    span: "lg:col-span-6",
-  },
-  {
-    href: "/print-shops",
-    name: "Print shops",
-    price: "Scoped to your shop",
-    body: "The production portal that runs a print shop's every job, from quote to QuickBooks.",
-    cta: "See the print-shop page",
-    span: "lg:col-span-6",
-  },
-  {
-    href: "/app-rescue",
-    name: "App rescue",
-    price: `Starts with a ${formatReviewPrice()} review`,
-    body: "The legacy or AI-built app nobody wants to touch, mapped, made safe and fixed in priority order.",
-    cta: "See the rescue page",
-    span: "lg:col-span-6",
-  },
-  {
-    href: "/spreadsheet-replacement",
-    name: "Spreadsheet replacement",
-    price: "Scoped to your spreadsheet",
-    body: "The spreadsheet only one person understands, replaced with a system everyone works from, or left alone if it's fine.",
-    cta: "See the spreadsheet page",
-    span: "lg:col-span-6",
-  },
-  {
-    href: "/talks",
-    name: "Free talk",
-    price: "Free",
-    body: `A ${TALK_MINUTES_MIN}–${TALK_MINUTES_MAX} minute talk for your chamber, SBDC or business group.`,
-    cta: "Ask about a date",
-    span: "md:col-span-2 lg:col-span-12",
-  },
-];
+const pathCard =
+  "flex h-full flex-col rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-6 md:p-8";
+const pathCardTitle = "font-display text-2xl font-semibold tracking-[-0.01em] text-[var(--text-primary)]";
+const pathPrice = "mt-2 font-mono text-lg text-[var(--accent)] tabular-nums";
 
-const services: {
-  title: string;
-  body: string;
-  link?: { href: string; label: string };
-  /** A lighter second step for a visitor who isn't ready to buy. */
-  secondary?: { href: string; label: string };
-}[] = [
+const sideDoors: { title: string; body: string; links: { href: string; label: string }[] }[] = [
   {
-    title: "Build it.",
-    body: "Custom software that replaces the paper, the spreadsheets, and the six disconnected tools. Quotes, job tracking, inventory, production queues, invoicing, integrations with QuickBooks and whatever else you already pay for.",
-    link: { href: "/automation-sprint", label: "See the automation sprint →" },
+    title: "Not sure where AI fits?",
+    body: "You're hearing that you should be doing something with AI, and nobody can say what. Start by picking one job. I'll show you how, and what to leave alone.",
+    links: [{ href: "/start-with-ai", label: "Where to start with AI →" }],
   },
   {
-    title: "Rescue it.",
-    body: "You inherited a system and the person who built it is long gone. Maybe it's a legacy app, a pile of WordPress sites, or an automation that worked great until it didn't. Or someone on your team built it with AI, it's running the business now, and nobody knows what's risky in it. I figure out what it actually does, tell you plainly what it'll take, and fix it.",
-    link: { href: "/ai-app-review", label: "Get an AI-built app reviewed →" },
-    secondary: { href: "/scorecard", label: "Or check it yourself with the free two-minute scorecard →" },
-  },
-  {
-    title: "Keep it running.",
-    body: "Servers, security, updates, backups, and a same-business-day reply when something breaks. Ongoing support on a monthly plan, so you have an engineer before you need one.",
-    link: { href: "/care-plan", label: "See the care plan →" },
+    title: "Already depend on an app nobody understands?",
+    body: `Maybe someone built it with AI, or the person who wrote it is long gone. A fixed-fee review tells you what's risky and what to fix first: ${formatReviewPrice()}, in a written report within ${REVIEW_TURNAROUND}.`,
+    links: [
+      { href: "/ai-app-review", label: "Get an AI-built app reviewed →" },
+      { href: "/app-rescue", label: "See how an app rescue works →" },
+      { href: "/scorecard", label: "Or check it yourself with the free two-minute scorecard →" },
+    ],
   },
 ];
 
@@ -221,6 +151,9 @@ export default function Home() {
                 Automation sprint &middot; {formatSprintPrice()}
               </TrackedLink>
             </div>
+            <TrackedLink href="/start-with-ai" placement="home-hero" className={`mt-4 ${accentLink}`}>
+              Being told to do something with AI? Start here →
+            </TrackedLink>
           </div>
           <div className="relative mx-auto hidden aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] md:block">
             <Image
@@ -262,53 +195,83 @@ export default function Home() {
           >
             Services
           </h2>
-          <ul data-testid="service-choices" className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-12">
-            {serviceChoices.map((choice) => (
-              <li key={choice.href} className={choice.span}>
-                <TrackedLink
-                  href={choice.href}
-                  placement="home-services"
-                  ariaLabel={`${choice.name}, ${choice.price}. ${choice.cta}`}
-                  className="group flex h-full flex-col rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--accent)] focus-visible:border-[var(--accent)]"
-                >
-                  <h3 className="font-display text-2xl font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
-                    {choice.name}
-                  </h3>
-                  <p className="mt-2 font-mono text-lg text-[var(--accent)] tabular-nums">{choice.price}</p>
-                  <p className="mt-3 leading-relaxed text-[var(--text-secondary)]">{choice.body}</p>
-                  <span className="mt-auto pt-4 font-mono text-sm text-[var(--accent)] group-hover:text-[var(--accent-hover)]">
-                    {choice.cta} →
-                  </span>
-                </TrackedLink>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 flex flex-col">
-            {services.map((service) => (
-              <div
-                key={service.title}
-                className="grid gap-4 border-t border-[var(--border)] py-10 md:grid-cols-[2fr_3fr]"
-              >
-                <h3 className={sectionHeading}>{service.title}</h3>
-                <div>
-                  <p className="max-w-[720px] text-lg leading-relaxed text-[var(--text-secondary)]">
-                    {service.body}
+          <p className={`max-w-3xl ${sectionHeading}`}>Fix the job that eats the week. Then keep it running.</p>
+
+          <div data-testid="service-choices">
+            <ol data-testid="offer-path" className="mt-12 grid gap-4 lg:grid-cols-12">
+              <li className="lg:col-span-7">
+                <div className={pathCard}>
+                  <p className={eyebrow}>Step 1</p>
+                  <h3 className={pathCardTitle}>Automation sprint</h3>
+                  <p className={pathPrice}>{formatSprintPrice()}</p>
+                  <p className="mt-3 max-w-[640px] leading-relaxed text-[var(--text-secondary)]">
+                    The one process that eats the most hours, automated in {SPRINT_WEEKS} weeks for a price fixed
+                    before work starts.
                   </p>
-                  {service.link && (
-                    <Link href={service.link.href} className={`mt-4 ${accentLink}`}>
-                      {service.link.label}
-                    </Link>
-                  )}
-                  {service.secondary && (
-                    <div>
-                      <Link href={service.secondary.href} className={accentLink}>
-                        {service.secondary.label}
-                      </Link>
-                    </div>
-                  )}
+                  <div className="mt-6">
+                    <TrackedLink href="/automation-sprint" placement="home-services" className={primaryButton}>
+                      See the sprint
+                    </TrackedLink>
+                  </div>
+                  <h4 className="mt-8 border-t border-[var(--border)] pt-6 text-[var(--text-primary)]">
+                    Good places to start
+                  </h4>
+                  <ul className="mt-2 flex flex-col">
+                    {sprintStartingPoints.map((point) => (
+                      <li key={point.href}>
+                        <TrackedLink href={point.href} placement="home-services" className={accentLink}>
+                          {point.label} →
+                        </TrackedLink>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-[var(--text-secondary)]">{sprintTooBig}</p>
                 </div>
-              </div>
-            ))}
+              </li>
+              <li className="lg:col-span-5">
+                <div className={pathCard}>
+                  <p className={eyebrow}>Step 2</p>
+                  <h3 className={pathCardTitle}>Care plan</h3>
+                  <p className={pathPrice}>{formatCarePrice()} a month</p>
+                  <p className="mt-3 leading-relaxed text-[var(--text-secondary)]">
+                    Monitoring, backups, updates and a same-business-day reply, so what we built keeps working after
+                    I hand it over.
+                  </p>
+                  <p className="mt-3 leading-relaxed text-[var(--text-secondary)]">
+                    Coverage can start the day your sprint is handed off. It&apos;s month to month, so you can stop
+                    with 30 days&apos; notice.
+                  </p>
+                  <div className="mt-6">
+                    <TrackedLink href="/care-plan" placement="home-services" className={secondaryButton}>
+                      See the care plan
+                    </TrackedLink>
+                  </div>
+                </div>
+              </li>
+            </ol>
+
+            <div className="mt-16 flex flex-col">
+              {sideDoors.map((door) => (
+                <div
+                  key={door.title}
+                  className="grid gap-4 border-t border-[var(--border)] py-10 md:grid-cols-[2fr_3fr] md:gap-8"
+                >
+                  <h3 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)] md:text-[32px]">
+                    {door.title}
+                  </h3>
+                  <div>
+                    <p className="max-w-[720px] text-lg leading-relaxed text-[var(--text-secondary)]">{door.body}</p>
+                    <div className="mt-4 flex flex-col">
+                      {door.links.map((link) => (
+                        <TrackedLink key={link.href} href={link.href} placement="home-services" className={accentLink}>
+                          {link.label}
+                        </TrackedLink>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -319,7 +282,8 @@ export default function Home() {
           <p className={eyebrow}>Selected work</p>
           <h2 className={`mb-4 ${sectionHeading}`}>Systems businesses run on</h2>
           <p className="mb-16 max-w-xl text-lg text-[var(--text-secondary)]">
-            Client names stay private; the problems and the work are real.
+            Client names stay private; the problems and the work are real. VolunteerReady is my own product, so you
+            can open that one and look around.
           </p>
 
           {/* Staggered layout per docs/DESIGN.md anti-slop rules */}

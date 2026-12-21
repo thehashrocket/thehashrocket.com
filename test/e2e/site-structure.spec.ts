@@ -63,8 +63,9 @@ test("Services in the main nav lands on a section that links every offer page", 
     await expectLandedOnServices(page);
   }
   const section = page.locator("#services");
-  // The choice list itself names every offer page, not just some link elsewhere in the section.
-  for (const route of OFFER_ROUTES) {
+  // The path and its side doors name every offer page, not just some link elsewhere in the section.
+  // /talks is for organizers: it lives in the footer and on /about.
+  for (const route of OFFER_ROUTES.filter((r) => r !== "/talks")) {
     await expect(section.locator(`[data-testid="service-choices"] a[href="${route}"]`)).toBeVisible();
   }
   await page.keyboard.press("Tab");
@@ -143,9 +144,9 @@ test("arriving at Services from another page keeps the keyboard-only underline",
 test("focusing a link above the viewport keeps it below the header", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  // Park the first second-row card just below the header, focus it without scrolling, then Shift+Tab to the last
-  // first-row card, which now sits above the viewport: the browser scrolls it only as far as it thinks is needed.
-  // The services grid puts several cards in one row at this width, so the pair must straddle rows (#107).
+  // Park the third starting point in the sprint card just below the header, focus it without scrolling, then
+  // Shift+Tab to the one above it, which now sits under the header: the browser scrolls it only as far as it
+  // thinks is needed. The starting points are stacked, so any neighboring pair straddles rows.
   const links = page.locator('[data-testid="service-choices"] a');
   const headerBottom = await page.locator("header").first().evaluate((el) => el.getBoundingClientRect().bottom);
   await links.nth(3).evaluate((el) => {

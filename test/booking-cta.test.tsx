@@ -98,6 +98,7 @@ describe("ContactPage", () => {
       ["ai-app-review", "AI-built app review", /You came from the AI-built app review page\./, true],
       ["automation-sprint", "Automation sprint", /You came from the automation sprint page\./, true],
       ["care-plan", "Ongoing support", /You came from the care plan page\./, true],
+      ["start-with-ai", "Automation sprint", /You came from the “Where do I start with AI\?” page\./, true],
       ["talks", "A talk for my group", /Tell me about your group/, false],
       ["talk-attendee", "", /Heard me speak\?/, true],
       ["print-shops", "New build", /Start with a/, true],
@@ -119,7 +120,7 @@ describe("ContactPage", () => {
       const expectedSteps =
         source === "talks"
           ? /We pick a date and a format\./
-          : source === "automation-sprint" || source === "quickbooks-integration"
+          : source === "automation-sprint" || source === "quickbooks-integration" || source === "start-with-ai"
             ? /We do a 20-minute call about the process\./
             : source === "ai-app-review"
               ? /confirm the app fits the review’s scope\./
@@ -127,7 +128,7 @@ describe("ContactPage", () => {
       expect(steps, label).toMatch(expectedSteps);
       // The offer's price line sits with its steps, only for the priced offers.
       const terms = container.querySelector('[data-testid="offer-terms"]')?.textContent ?? null;
-      if (source === "automation-sprint" || source === "quickbooks-integration") expect(terms, label).toMatch(/fixed before work starts/);
+      if (source === "automation-sprint" || source === "quickbooks-integration" || source === "start-with-ai") expect(terms, label).toMatch(/fixed before work starts/);
       else if (source === "ai-app-review") expect(terms, label).toMatch(/It's a flat \$/);
       else if (source === "app-rescue") expect(terms, label).toMatch(/Most rescues start with a written review/);
       else if (source === "care-plan") expect(terms, label).toMatch(/a month, with \d+–\d+ hours included\./);
