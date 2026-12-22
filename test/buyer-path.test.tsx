@@ -24,6 +24,8 @@ vi.mock("next/link", () => ({
 
 const StartWithAiPage = (await import("@/app/start-with-ai/page")).default;
 const AfterTheTalkPage = (await import("@/app/next/page")).default;
+const QuickbooksPage = (await import("@/app/quickbooks-integration/page")).default;
+const SpreadsheetPage = (await import("@/app/spreadsheet-replacement/page")).default;
 const TalksPage = (await import("@/app/talks/page")).default;
 const { Scorecard } = await import("@/components/ui/Scorecard");
 const { caseStudies, caseStudySlugs } = await import("@/lib/case-studies");
@@ -55,6 +57,24 @@ describe("/start-with-ai", () => {
     expect(text).not.toMatch(/undefined|NaN/);
     const faq = [...container.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent!));
     expect(faq.find((b) => b["@type"] === "FAQPage").mainEntity).toHaveLength(startWithAiFaqs.length);
+  });
+});
+
+// Value: protects=the pages that sell one kind of sprint name the care plan right beside the sprint price, as optional;
+//   fails_when=the line leaves that row, lands on another answer, loses its link or retypes the price;
+//   why_new=both pages linked it only in the footer (buyer review, 2026-12-22); seam=next/link mocked; no_claim=layout
+describe.each([
+  ["/quickbooks-integration", QuickbooksPage],
+  ["/spreadsheet-replacement", SpreadsheetPage],
+])("%s", (_path, Page) => {
+  it("says the care plan comes after the sprint, beside the sprint price", () => {
+    const { container } = render(<Page />);
+    const links = [...container.querySelectorAll('a[href="/care-plan"]')];
+    expect(links).toHaveLength(1);
+    const cost = links[0].closest("dd")!.textContent!.trim();
+    expect(cost).toContain(`one automation sprint: ${offers.formatSprintPrice()}`);
+    expect(cost).toMatch(/starts\. Then I keep it running for /);
+    expect(cost.endsWith(`${offers.formatCarePrice()} a month, if you want it.`)).toBe(true);
   });
 });
 

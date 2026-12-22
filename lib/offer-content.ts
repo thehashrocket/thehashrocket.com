@@ -127,6 +127,7 @@ export const sprintSteps = [
   "A one-page scope: the one process, the systems it touches, a fixed price, and one success metric we both sign.",
   "The build.",
   "Handoff: we check the result against the success metric together.",
+  "For the first two weeks after handoff it runs next to the old way, and the person who owns the process compares the two before the old way goes away.",
 ];
 
 export const sprintPrerequisites = [
@@ -134,13 +135,15 @@ export const sprintPrerequisites = [
   "One person on your side who owns the process and can answer questions within a day or two.",
 ];
 
+// The two weeks next to the old way and the 14 days of free fixes are one window, both starting at
+// handoff. /quickbooks-integration, /start-with-ai and the first post promise the same two weeks.
 export const sprintTerms = [
   "The clock starts when the one-page scope is signed and access works.",
   "Third-party subscriptions are yours and billed to you directly.",
   "If the process changes mid-sprint, the change gets its own scope. Nothing expands quietly.",
   "Cleaning up data beyond what the process needs is quoted separately.",
   "If I'm waiting on your side for more than 5 business days, the clock pauses.",
-  "For 14 days after handoff, anything that misses the success metric is fixed at no charge. Anything else is a change.",
+  "For 14 days after handoff, the same two weeks it runs next to the old way, anything that misses the success metric is fixed at no charge. Anything else is a change.",
 ];
 
 export const sprintExclusion =

@@ -25,6 +25,7 @@ const Home = (await import("@/app/page")).default;
 const { Footer } = await import("@/components/layout/Footer");
 const { OFFER_ROUTES } = await import("@/lib/site");
 const offers = await import("@/lib/offers");
+const { WORKSHEET } = await import("@/lib/talk");
 
 afterEach(cleanup);
 
@@ -59,6 +60,16 @@ describe("homepage Services path", () => {
     }
     expect(hrefs).toContain("/scorecard");
     expect(getByTestId("service-choices").textContent).toContain(offers.formatReviewPrice());
+  });
+
+  // Value: protects=a visitor who won't book yet can take the worksheet, not only the AI app scorecard;
+  //   fails_when=either link leaves the closing section, or the worksheet stops downloading; why_new=the homepage
+  //   offered owners without an app nothing to take away (buyer review, 2026-12-22); seam=none; no_claim=download counts
+  it("offers the worksheet and the scorecard to visitors who aren't ready to talk", () => {
+    const { getByTestId } = render(<Home />);
+    const block = getByTestId("not-ready");
+    expect(hrefsIn(block)).toEqual([WORKSHEET.href, "/scorecard"]);
+    expect(block.querySelector(`a[href="${WORKSHEET.href}"]`)?.hasAttribute("download")).toBe(true);
   });
 
   it("features VolunteerReady in Selected work", () => {

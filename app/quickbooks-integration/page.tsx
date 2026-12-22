@@ -5,6 +5,7 @@ import { ServiceJsonLd } from "@/components/layout/JsonLd";
 import { BookingLink, secondaryButton } from "@/components/ui/BookingLink";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { DimCanvasBelow } from "@/components/ui/DimCanvasBelow";
+import { ThenCarePlan } from "@/components/ui/ThenCarePlan";
 import { FAQSection } from "@/components/ui/geo/FAQSection";
 import { accentLink, eyebrow, section, sectionHeading } from "@/components/ui/styles";
 import { caseStudies } from "@/lib/case-studies";
@@ -169,7 +170,9 @@ export default function QuickbooksPage() {
                   </div>
                   <div>
                     <dt className="font-mono text-xs text-[var(--text-muted)]">Cost</dt>
-                    <dd className="mt-1 text-[var(--text-secondary)]">{row.cost}</dd>
+                    <dd className="mt-1 text-[var(--text-secondary)]">
+                      {row.cost} {row.thenCarePlan && <ThenCarePlan />}
+                    </dd>
                   </div>
                 </dl>
               </div>

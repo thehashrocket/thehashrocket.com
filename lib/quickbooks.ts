@@ -87,6 +87,8 @@ export const quickbooksPaths = [
     path: "A custom integration",
     bestFit: "No connector exists, or it skips the records that matter, or it can't handle how your business actually bills.",
     cost: `Usually one automation sprint: ${formatSprintPrice()}, ${SPRINT_WEEKS} weeks, price fixed before work starts.`,
+    /** Adds the care plan line after the sprint price (ThenCarePlan). */
+    thenCarePlan: true,
   },
 ];
 
