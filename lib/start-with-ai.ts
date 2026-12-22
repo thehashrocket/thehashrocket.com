@@ -2,7 +2,9 @@
 // what to do first. It ends at the automation sprint, then the care plan.
 // The four checks are the worksheet's (public/pick-your-first-automation.pdf) and the "Automate
 // the boring job first" post's: change them there too. The timesheet story is Jason's own,
-// already told in that post. Don't add a client result here without a case study behind it.
+// already told in that post. The inbox story is his own product too, checked against his mail on
+// 2026-12-22: it claims how fast a reply reached him, never a customer won or hours saved, and it
+// names nobody. Don't add a client result here without a case study behind it.
 import type { FAQ } from "@/lib/locations";
 import { SPRINT_WEEKS, formatCarePrice, formatSprintPrice } from "@/lib/offers";
 
@@ -72,6 +74,12 @@ export const startingPoints: StartingPoint[] = [
 
 export const startWithAiStory =
   "The first thing I automated for myself was my timesheet. One morning it logged 1.9 hours for an 11.6-hour day. One source had failed, and the automation counted nothing as zero. There was no error and no alert. Now every source has to prove it answered before its numbers count, and the automations I build for clients say so when data is missing instead of guessing.";
+
+/** The job that worked, one paragraph for before and one for after. */
+export const startWithAiInboxStory = [
+  "VolunteerReady is my own product, and replies to its outreach emails were piling up in my email service's dashboard instead of reaching my inbox. When I caught up in November, three were from real people. One wanted a demo, and the oldest had waited more than three weeks.",
+  "For the next few weeks, AI read everything that came in, twice a day. It skipped the junk, sent real replies to my inbox with a note on what each one needed, and stopped the automatic follow-ups to anyone who had written back. The next two reached me the same day, one in about four hours and the other in about seven. It never answered anyone on its own. No reply went out until I approved it.",
+];
 
 export const startWithAiSteps = [
   "A 20-minute call about the job you'd hand off first.",

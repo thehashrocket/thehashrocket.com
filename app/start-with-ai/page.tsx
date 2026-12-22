@@ -23,6 +23,7 @@ import {
   firstJobIntro,
   startWithAiFaqs,
   startWithAiHero,
+  startWithAiInboxStory,
   startWithAiSteps,
   startWithAiStory,
   startingPoints,
@@ -152,6 +153,21 @@ export default function StartWithAiPage() {
           <p className="mt-6 text-lg leading-relaxed text-[var(--text-secondary)]">{startWithAiStory}</p>
           <Link href="/writing/automate-the-boring-job-first" className={`mt-4 ${accentLink}`}>
             Read the whole story →
+          </Link>
+        </div>
+      </section>
+
+      {/* Proof: an AI job that worked, on his own product */}
+      <section className={section}>
+        <div className="mx-auto max-w-[720px]">
+          <h2 className={sectionHeading}>The AI job that worked was sorting email</h2>
+          <div className="mt-6 flex flex-col gap-4 text-lg leading-relaxed text-[var(--text-secondary)]">
+            {startWithAiInboxStory.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <Link href="/work/volunteerready" className={`mt-4 ${accentLink}`}>
+            See VolunteerReady →
           </Link>
         </div>
       </section>
