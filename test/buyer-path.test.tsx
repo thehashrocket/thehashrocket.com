@@ -32,7 +32,7 @@ const { caseStudies, caseStudySlugs } = await import("@/lib/case-studies");
 const offers = await import("@/lib/offers");
 const { SCORECARD_QUESTIONS, scorecardOrigin } = await import("@/lib/scorecard");
 const { normalizeSource } = await import("@/lib/sources");
-const { startWithAiFaqs } = await import("@/lib/start-with-ai");
+const { startWithAiFaqs, startWithAiInboxStory, startWithAiStory } = await import("@/lib/start-with-ai");
 
 const hrefs = (el: Element) => [...el.querySelectorAll("a")].map((a) => a.getAttribute("href"));
 
@@ -57,6 +57,22 @@ describe("/start-with-ai", () => {
     expect(text).not.toMatch(/undefined|NaN/);
     const faq = [...container.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent!));
     expect(faq.find((b) => b["@type"] === "FAQPage").mainEntity).toHaveLength(startWithAiFaqs.length);
+  });
+
+  // Value: protects=the page pairs the automation that failed with an AI job that worked, told as Jason's own product
+  //   with a person approving every reply; fails_when=either story drops out, the order flips, or the ownership or
+  //   approval line goes; why_new=the only story was a failure (buyer review, 2026-12-22); seam=next/link mocked;
+  //   no_claim=the dates behind the story, which live in his mail
+  it("follows the automation that failed with an AI job that worked", () => {
+    const { container } = render(<StartWithAiPage />);
+    const text = container.textContent ?? "";
+    const [before, after] = startWithAiInboxStory;
+    expect(text).toContain(startWithAiStory);
+    expect(text.indexOf(before)).toBeGreaterThan(text.indexOf(startWithAiStory));
+    expect(text.indexOf(after)).toBeGreaterThan(text.indexOf(before));
+    expect(before).toContain("my own product");
+    expect(after).toContain("No reply went out until I approved it.");
+    expect(hrefs(container)).toContain("/work/volunteerready");
   });
 });
 
