@@ -19,6 +19,7 @@ import {
   offerLadderParts,
 } from "@/lib/offers";
 import { SITE_TITLE } from "@/lib/site";
+import { WORKSHEET } from "@/lib/talk";
 
 export const metadata: Metadata = {
   // Absolute so the layout's "%s | Jason Shultz" template doesn't repeat the name. Says where, for local search.
@@ -363,9 +364,17 @@ export default function Home() {
       <section className="border-t border-[var(--border)] px-6 py-24 md:py-32">
         <div className="mx-auto max-w-[1280px]">
           <ClosingCta source="home" />
-          <Link href="/scorecard" className={`mt-10 ${accentLink}`}>
-            Not ready to talk? Check whether your AI-built app is a risk in two minutes →
-          </Link>
+          <div data-testid="not-ready">
+            <p className="mt-10 text-lg text-[var(--text-primary)]">Not ready to talk?</p>
+            <div className="mt-2 flex flex-col items-start gap-2 md:gap-0">
+              <a href={WORKSHEET.href} download className={accentLink}>
+                Pick your first job to automate with the one-page worksheet (PDF) →
+              </a>
+              <Link href="/scorecard" className={accentLink}>
+                Check whether your AI-built app is a risk in two minutes →
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>

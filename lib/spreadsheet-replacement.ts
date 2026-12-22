@@ -72,6 +72,8 @@ export const spreadsheetPaths = [
     path: "Automate around it",
     bestFit: "The spreadsheet is fine, but someone copies data into it or out of it by hand every week.",
     cost: `Usually one automation sprint: ${formatSprintPrice()}, ${SPRINT_WEEKS} weeks, price fixed before work starts.`,
+    /** Adds the care plan line after the sprint price (ThenCarePlan). */
+    thenCarePlan: true,
   },
   {
     path: "Buy off the shelf",

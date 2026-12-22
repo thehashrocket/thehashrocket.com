@@ -185,6 +185,16 @@ describe("/automation-sprint", () => {
     expect(container.innerHTML).not.toMatch(/undefined|NaN/);
   });
 
+  // Value: protects=the sprint page promises the same two weeks next to the old way as the pages that lead to it, and
+  //   says they are the 14 days of free fixes, not a second window; fails_when=the step or the term drops either half;
+  //   why_new=only the QuickBooks and AI pages said it (buyer review, 2026-12-22); seam=none;
+  //   no_claim=how the comparison is run with a client
+  it("runs next to the old way for the same 14 days as the free fixes", () => {
+    const { text } = renderPage(SprintPage);
+    expect(text).toContain("For the first two weeks after handoff it runs next to the old way");
+    expect(text).toContain("For 14 days after handoff, the same two weeks it runs next to the old way");
+  });
+
   // Value: protects=every sprint example links the case study that backs it (claims rule);
   //   fails_when=an example's proofSlug stops matching a case study or the link is dropped;
   //   why_new=new page; seam=none; no_claim=the case study proves sprint-sized delivery
