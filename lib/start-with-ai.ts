@@ -86,7 +86,7 @@ export const startWithAiSteps = [
   `A one-page scope with a fixed price and one success metric. Sprints run ${formatSprintPrice()}.`,
   `The build takes ${SPRINT_WEEKS} weeks.`,
   "For the first two weeks it runs next to the old way, and the person who owns the job compares the two.",
-  `The care plan keeps it running after that: ${formatCarePrice()} a month, month to month.`,
+  `The care plan keeps it running after that and watches for bad or missing data: ${formatCarePrice()} a month, month to month.`,
 ];
 
 export const startWithAiFaqs: FAQ[] = [

@@ -195,6 +195,18 @@ describe("/automation-sprint", () => {
     expect(text).toContain("For 14 days after handoff, the same two weeks it runs next to the old way");
   });
 
+  // Value: protects=the sprint page says when the money is due, in the terms and as a question buyers ask;
+  //   fails_when=either place drops half of the schedule or the free fixes stop surviving the second payment;
+  //   why_new=the page never said when to pay (buyer review, 2026-12-23); seam=none; no_claim=how he invoices
+  it("says half is due to start and half the day it goes live", () => {
+    const { container, text } = renderPage(SprintPage);
+    expect(text).toContain("You pay half the price to start and half on the day it goes live");
+    const faq = jsonLd(container).find((b) => b["@type"] === "FAQPage");
+    const answer = faq.mainEntity.find((q: { name: string }) => /When do I pay/.test(q.name)).acceptedAnswer.text;
+    expect(answer).toMatch(/^Half to start, and half on the day it goes live\./);
+    expect(answer).toContain("14 days of free fixes still apply");
+  });
+
   // Value: protects=every sprint example links the case study that backs it (claims rule);
   //   fails_when=an example's proofSlug stops matching a case study or the link is dropped;
   //   why_new=new page; seam=none; no_claim=the case study proves sprint-sized delivery
@@ -261,6 +273,25 @@ describe("/care-plan", () => {
     expect(text).not.toContain("a month. Ask about the next available start.");
     const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(hrefs).toContain("/automation-sprint");
+  });
+
+  // Value: protects=an owner with an automation can see that wrong results are watched for, what the checks can't do,
+  //   and what a three-system sprint costs, on both pages; fails_when=the row or its limit goes, it promises an answer
+  //   outside office hours, or the pages give different prices; why_new=the plan only covered outages and an automation
+  //   read as one system (buyer review, 2026-12-23); seam=none; no_claim=which checks a client gets
+  it("covers bad or missing data and prices a sprint by the systems it connects", () => {
+    const care = renderPage(CarePage).text;
+    const row = content.careCoverage.find((r) => r.title === "Bad or missing data")!;
+    expect(row.body).toContain("checks we agree on before coverage starts");
+    expect(row.body).toContain("not every possible mistake");
+    expect(row.note).toBe(content.careReplyWindow);
+    const price = `a sprint that connects ${offers.SPRINT_MAX_SYSTEMS} systems is ${offers.formatUsd(offers.CARE_PLAN_MAX)} a month`;
+    expect(offers.SPRINT_MAX_SYSTEMS).toBeLessThanOrEqual(offers.CARE_PLAN_MAX_SYSTEMS);
+    expect(care).toContain(price);
+    expect(content.careFaqs[0].answer).toContain(price);
+    const sprint = renderPage(SprintPage).text;
+    expect(sprint).toContain(price);
+    expect(sprint).toContain("I also watch for bad or missing data");
   });
 
   it("publishes a monthly price range and the FAQ as JSON-LD", () => {
