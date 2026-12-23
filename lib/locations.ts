@@ -54,7 +54,7 @@ export const locations: Record<string, Location> = {
     economicContext:
       "Sacramento is California's capital and a growing tech hub, with large healthcare systems, a deep nonprofit sector, and an emerging AgTech corridor. The businesses around them need software that holds up without an enterprise budget.",
     whyLocal:
-      "I'm based in the Central Valley and I work directly with your team, with no account manager in between. When something breaks before the morning shift, I'm not three timezones away.",
+      "I'm based in the Central Valley and I work directly with your team, with no account manager in between. When something breaks, I'm not three timezones away.",
     faqs: [
       {
         question: "What types of software do you build for Sacramento businesses?",
@@ -145,7 +145,7 @@ export const locations: Record<string, Location> = {
     economicContext:
       "Modesto and Stanislaus County are the heart of California's food processing industry. From wineries to almond and dairy processors, the region's businesses need software that handles compliance, traceability, and operational scale.",
     whyLocal:
-      "I'm based in the Central Valley, a short drive from Modesto, and I've worked here. When something breaks before the morning shift, I'm not three timezones away.",
+      "I'm based in the Central Valley, a short drive from Modesto, and I've worked here. When something breaks, I'm not three timezones away.",
     faqs: [
       {
         question: "Do you build software for food processing companies?",

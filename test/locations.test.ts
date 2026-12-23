@@ -49,6 +49,8 @@ describe("locations", () => {
       expect(loc.industries.length).toBeGreaterThanOrEqual(3);
       expect(loc.economicContext).toBeTruthy();
       expect(loc.whyLocal).toBeTruthy();
+      // Care plan replies are office hours only (OFFICE_HOURS), so no page promises help before 8am.
+      expect(loc.whyLocal).not.toMatch(/before the morning/i);
       expect(loc.faqs.length).toBeGreaterThanOrEqual(3);
       expect(loc.caseStudyConnectors.length).toBeGreaterThanOrEqual(1);
     }
