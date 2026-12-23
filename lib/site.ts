@@ -1,4 +1,11 @@
 export const CONTACT_EMAIL = "jason@jasonshultz.com";
+
+/** When I answer messages and calls. The care plan's reply promise and the phone line both read this. */
+export const OFFICE_HOURS = "Monday to Friday, 8am to 5pm Pacific";
+
+/** Sits beside the number on /contact. Promises a call back, never that a call is picked up. */
+export const PHONE_NOTE = `${OFFICE_HOURS}. If you get voicemail, leave a message and I'll call back within one business day.`;
+
 export const LINKEDIN_URL = "https://www.linkedin.com/in/jasonshultz/";
 export const GITHUB_URL = "https://github.com/thehashrocket";
 

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { PhoneLink } from "@/components/ui/PhoneLink";
+import { getContactPhone } from "@/lib/phone";
 import { GITHUB_URL, JOB_TITLE, LINKEDIN_URL, SERVICE_AREA_SENTENCE } from "@/lib/site";
 
 const internalLinks = [
@@ -29,6 +31,7 @@ const linkClass =
   "inline-flex min-h-11 items-center text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]";
 
 export function Footer() {
+  const phone = getContactPhone();
   return (
     <footer
       role="contentinfo"
@@ -44,6 +47,7 @@ export function Footer() {
           </p>
           {/* Where I work, in plain text on every page, so search engines and assistants can quote it. */}
           <p className="mt-1 max-w-md text-sm text-[var(--text-muted)]">{SERVICE_AREA_SENTENCE}</p>
+          {phone && <PhoneLink phone={phone} placement="footer" className={linkClass} />}
         </div>
 
         <nav aria-label="Footer navigation">

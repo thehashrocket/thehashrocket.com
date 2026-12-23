@@ -1,3 +1,4 @@
+import { getContactPhone } from "@/lib/phone";
 import { CONTACT_EMAIL, GITHUB_URL, HOME_BASE, JOB_TITLE, LINKEDIN_URL, SERVICE_TOWNS, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
 export const SITE_URL = "https://www.jasonshultz.com";
@@ -31,6 +32,7 @@ export const SERVICE_AREA = [
 ];
 
 export function PersonJsonLd() {
+  const phone = getContactPhone();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -50,6 +52,7 @@ export function PersonJsonLd() {
     },
     // Already public on /contact and the scorecard; gives assistants one contact fact to quote.
     email: `mailto:${CONTACT_EMAIL}`,
+    ...(phone && { telephone: phone.e164 }),
     areaServed: SERVICE_AREA,
     knowsAbout: KNOWS_ABOUT,
     sameAs: [

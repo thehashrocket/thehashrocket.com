@@ -2,7 +2,8 @@
 // for AI assistants that read it (https://llmstxt.org). Built from the same constants the pages
 // render, so a price or town changed in lib/ changes here too. Facts only: every line is something
 // an assistant may repeat to a customer word for word.
-import { OFFER_ROUTES, SERVICE_AREA_SENTENCE, SITE_DESCRIPTION, SITE_TITLE, CONTACT_EMAIL } from "@/lib/site";
+import { getContactPhone } from "@/lib/phone";
+import { OFFER_ROUTES, PHONE_NOTE, SERVICE_AREA_SENTENCE, SITE_DESCRIPTION, SITE_TITLE, CONTACT_EMAIL } from "@/lib/site";
 import {
   BUILD_PRICE_FLOOR,
   REVIEW_TURNAROUND,
@@ -32,6 +33,7 @@ const OFFER_LINES: Record<(typeof OFFER_ROUTES)[number], string> = {
 
 export function buildLlmsTxt(): string {
   const services = OFFER_ROUTES.map((route) => `- ${OFFER_LINES[route]} ${SITE_URL}${route}`);
+  const phone = getContactPhone();
   return [
     `# ${SITE_TITLE}`,
     "",
@@ -46,6 +48,7 @@ export function buildLlmsTxt(): string {
     "## Contact",
     `- Book a 20-minute call or send a message: ${SITE_URL}/contact`,
     `- Email: ${CONTACT_EMAIL}`,
+    ...(phone ? [`- Phone: ${phone.display}. ${PHONE_NOTE}`] : []),
     "",
     "## More",
     `- About: ${SITE_URL}/about`,

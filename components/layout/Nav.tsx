@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { PhoneLink } from "@/components/ui/PhoneLink";
+import { getContactPhone } from "@/lib/phone";
 import { MobileNav } from "./MobileNav";
 import { NavAnchor } from "./NavAnchor";
 
@@ -11,6 +13,7 @@ const links = [
 ];
 
 export function Nav() {
+  const phone = getContactPhone();
   return (
     <header role="banner" className="fixed top-0 left-0 right-0 z-50 isolate">
       {/* The page colour at 95%, so text scrolling under the fixed header doesn't show
@@ -43,6 +46,15 @@ export function Nav() {
               </NavAnchor>
             </li>
           ))}
+          {phone && (
+            <li>
+              <PhoneLink
+                phone={phone}
+                placement="menu"
+                className="inline-flex min-h-11 items-center font-body text-sm text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
+              />
+            </li>
+          )}
           <li>
             <Link
               href="/contact"
@@ -54,7 +66,7 @@ export function Nav() {
         </ul>
 
         {/* Mobile nav */}
-        <MobileNav links={links} />
+        <MobileNav links={links} phone={phone} />
       </nav>
     </header>
   );
