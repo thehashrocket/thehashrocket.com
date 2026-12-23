@@ -4,7 +4,6 @@ import { useRef, useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3, type Group, type Mesh, type MeshBasicMaterial } from "three";
 import { usePrefersReducedMotion } from "@/lib/hooks";
-import { MORPH_DURATION_MS } from "@/lib/constants";
 import { isOverText, ndcToViewport, readTextRects, stepOpacity, type Rect } from "@/lib/scene-text-avoid";
 import type { SceneProps } from "./types";
 
@@ -16,7 +15,7 @@ const TEXT_REFRESH_SECONDS = 0.2;
 /** While scrolling or resizing, re-measure sooner, but at most this often (scroll fires about once a frame). */
 const SCROLL_REFRESH_SECONDS = 0.05;
 
-export function HeroScene({ progress, active, onMorphComplete }: SceneProps) {
+export function HeroScene({ progress, active }: SceneProps) {
   const meshRef = useRef<Mesh>(null);
   const particlesRef = useRef<Group>(null);
   const dotRefs = useRef<(Mesh | null)[]>([]);
@@ -25,12 +24,6 @@ export function HeroScene({ progress, active, onMorphComplete }: SceneProps) {
   const scratch = useMemo(() => new Vector3(), []);
   const { camera, size } = useThree();
   const prefersReduced = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (!active || !onMorphComplete) return;
-    const t = setTimeout(onMorphComplete, MORPH_DURATION_MS);
-    return () => clearTimeout(t);
-  }, [active, onMorphComplete]);
 
   const particlePositions = useMemo(
     () =>

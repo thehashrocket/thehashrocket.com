@@ -1,21 +1,14 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import { usePrefersReducedMotion } from "@/lib/hooks";
-import { MORPH_DURATION_MS } from "@/lib/constants";
 import type { SceneProps } from "./types";
 
-export function PharmaScene({ progress, active, accent = "#4ade80", onMorphComplete }: SceneProps) {
+export function PharmaScene({ progress, active, accent = "#4ade80" }: SceneProps) {
   const groupRef = useRef<Group>(null);
   const prefersReduced = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (!active || !onMorphComplete) return;
-    const t = setTimeout(onMorphComplete, MORPH_DURATION_MS);
-    return () => clearTimeout(t);
-  }, [active, onMorphComplete]);
 
   useFrame((_, delta) => {
     if (!active || !groupRef.current || prefersReduced) return;

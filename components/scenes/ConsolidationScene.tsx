@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useEffect, useMemo } from "react";
+import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import { usePrefersReducedMotion, useMediaQuery } from "@/lib/hooks";
-import { MORPH_DURATION_MS } from "@/lib/constants";
 import type { SceneProps } from "./types";
 
 const STORE_COUNT = 9;
@@ -16,16 +15,10 @@ const RING: [number, number, number][] = Array.from({ length: STORE_COUNT }, (_,
 });
 
 // Nine separate storefronts converge into one multi-tenant platform as you scroll.
-export function ConsolidationScene({ progress, active, accent = "#fb923c", onMorphComplete }: SceneProps) {
+export function ConsolidationScene({ progress, active, accent = "#fb923c" }: SceneProps) {
   const groupRef = useRef<Group>(null);
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery("(max-width: 767px)");
-
-  useEffect(() => {
-    if (!active || !onMorphComplete) return;
-    const t = setTimeout(onMorphComplete, MORPH_DURATION_MS);
-    return () => clearTimeout(t);
-  }, [active, onMorphComplete]);
 
   useFrame((_, delta) => {
     if (!active || !groupRef.current || prefersReduced || isMobile) return;

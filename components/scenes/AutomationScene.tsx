@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useEffect, useMemo } from "react";
+import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import { usePrefersReducedMotion, useMediaQuery } from "@/lib/hooks";
-import { MORPH_DURATION_MS } from "@/lib/constants";
 import type { SceneProps } from "./types";
 
 // A small workflow graph: trigger → branch → two paths → merge → output.
@@ -28,16 +27,10 @@ const EDGE_POSITIONS = EDGES.map(([a, b]) => new Float32Array([...NODES[a], ...N
 
 // Execution pulses travel along each edge; scroll progress repairs the
 // graph, turning dim (broken) edges solid one by one.
-export function AutomationScene({ progress, active, accent = "#f472b6", onMorphComplete }: SceneProps) {
+export function AutomationScene({ progress, active, accent = "#f472b6" }: SceneProps) {
   const groupRef = useRef<Group>(null);
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery("(max-width: 767px)");
-
-  useEffect(() => {
-    if (!active || !onMorphComplete) return;
-    const t = setTimeout(onMorphComplete, MORPH_DURATION_MS);
-    return () => clearTimeout(t);
-  }, [active, onMorphComplete]);
 
   useFrame((_, delta) => {
     if (!active || !groupRef.current || prefersReduced || isMobile) return;

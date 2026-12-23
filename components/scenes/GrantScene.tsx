@@ -4,7 +4,6 @@ import { useRef, useEffect, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import { BufferAttribute, BufferGeometry, PointsMaterial } from "three";
 import { usePrefersReducedMotion, useMediaQuery } from "@/lib/hooks";
-import { MORPH_DURATION_MS } from "@/lib/constants";
 import type { SceneProps } from "./types";
 
 const N = 100;
@@ -20,19 +19,13 @@ function easeProgress(p: number): number {
   return Math.pow(p, 0.6);
 }
 
-export function GrantScene({ progress, active, accent = "#f59e0b", onMorphComplete }: SceneProps) {
+export function GrantScene({ progress, active, accent = "#f59e0b" }: SceneProps) {
   const geoRef = useRef<BufferGeometry>(null);
   const matRef = useRef<PointsMaterial>(null);
   const posAttrRef = useRef<BufferAttribute>(null);
   const prevProgress = useRef(-1);
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery("(max-width: 767px)");
-
-  useEffect(() => {
-    if (!active || !onMorphComplete) return;
-    const t = setTimeout(onMorphComplete, MORPH_DURATION_MS);
-    return () => clearTimeout(t);
-  }, [active, onMorphComplete]);
 
   // Start positions: 80% scatter radius so particles are visible at progress=0
   const startPositions = useMemo(() => {

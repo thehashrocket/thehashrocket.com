@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useEffect, useMemo } from "react";
+import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import { usePrefersReducedMotion, useMediaQuery } from "@/lib/hooks";
-import { MORPH_DURATION_MS } from "@/lib/constants";
 import type { SceneProps } from "./types";
 
 const NODE_POSITIONS: [number, number, number][] = [
@@ -28,16 +27,10 @@ const EDGES: [number, number][] = [
   [5, 11], [3, 9], [0, 6],                              // cross-cluster (scroll reveal)
 ];
 
-export function NonprofitScene({ progress, active, accent = "#3b82f6", onMorphComplete }: SceneProps) {
+export function NonprofitScene({ progress, active, accent = "#3b82f6" }: SceneProps) {
   const groupRef = useRef<Group>(null);
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery("(max-width: 767px)");
-
-  useEffect(() => {
-    if (!active || !onMorphComplete) return;
-    const t = setTimeout(onMorphComplete, MORPH_DURATION_MS);
-    return () => clearTimeout(t);
-  }, [active, onMorphComplete]);
 
   const edgePositions = useMemo(
     () =>
