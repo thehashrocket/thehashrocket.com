@@ -142,8 +142,8 @@ export default function Home() {
               {/* The name in the first screen's text, not only the nav wordmark, so a search for "Jason Shultz" lands here. */}
               I&apos;m Jason Shultz. I&apos;ve spent 20+ years replacing paper job tickets, rescuing
               legacy platforms, and keeping production servers alive. You get
-              one senior engineer who designs it, builds it, and still picks up
-              the phone when something goes sideways.
+              one senior engineer who designs it, builds it, and still calls
+              you back when something goes sideways.
             </p>
             <div className="mt-6 flex flex-wrap gap-4 md:mt-10">
               <BookingLink source="home" testId="home-hero-cta" />
@@ -318,9 +318,9 @@ export default function Home() {
             never see what happens after launch. I&apos;ve spent years on both
             sides of that handoff, running infrastructure for a fleet of
             production sites while still writing the code. So I build things
-            the way someone who&apos;ll be paged at 2am builds them: boring
-            where it should be, documented, and easy for the next engineer to
-            read.
+            the way you do when you&apos;re the one who&apos;ll have to fix
+            them: boring where it should be, documented, and easy for the next
+            engineer to read.
           </p>
         </div>
       </section>

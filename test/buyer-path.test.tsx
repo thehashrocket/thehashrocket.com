@@ -172,4 +172,13 @@ describe("VolunteerReady", () => {
     expect(caseStudies.volunteerready.liveSite?.href).toBe("https://volunteerready.org/");
     expect(caseStudySlugs.filter((slug) => caseStudies[slug].liveSite)).toEqual(["volunteerready"]);
   });
+
+  it("tells the AI story /start-with-ai links here for, with the same facts", () => {
+    const story = caseStudies.volunteerready.beats.find((beat) => beat.heading.includes("AI"))?.body ?? "";
+    const original = startWithAiInboxStory.join(" ");
+    for (const fact of ["three were from real people", "more than three weeks", "twice a day", "The next two reached me the same day", "No reply went out until I approved it."]) {
+      expect(original, fact).toContain(fact);
+      expect(story, fact).toContain(fact);
+    }
+  });
 });
