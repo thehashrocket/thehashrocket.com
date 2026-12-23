@@ -334,6 +334,11 @@ export const caseStudies: Record<string, CaseStudy> = {
         heading: "Getting to Market",
         body: "A marketplace starts empty on both sides: volunteers won't come without opportunities, and nonprofits won't post where there are no volunteers. So I'm signing up nonprofits first, starting at home. Landing pages for Stockton, Modesto, Sacramento, Fresno, and San Joaquin and Stanislaus counties speak to organizations in the Central Valley. The platform is live; the first nonprofits are the next milestone.",
       },
+      {
+        // A shorter telling of startWithAiInboxStory (lib/start-with-ai.ts), which links here. Keep the facts the same.
+        heading: "The AI Job That Worked",
+        body: "I reached out to organizations by email, and the replies were piling up in my email service's dashboard instead of reaching my inbox. When I caught up in November, three were from real people, and the oldest had waited more than three weeks. For the next few weeks, AI read everything that came in, twice a day. It skipped the junk, sent real replies to my inbox with a note on what each one needed, and stopped the automatic follow-ups to anyone who had written back. The next two reached me the same day. It never answered anyone on its own. No reply went out until I approved it.",
+      },
     ],
   },
   "grant-discovery": {

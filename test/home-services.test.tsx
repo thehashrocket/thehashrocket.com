@@ -34,6 +34,14 @@ const hrefsIn = (el: HTMLElement) =>
     .getAllByRole("link")
     .map((a) => a.getAttribute("href"));
 
+describe("homepage availability", () => {
+  it("promises nothing outside the hours in OFFICE_HOURS, and a call back rather than a pickup", () => {
+    const text = render(<Home />).container.textContent ?? "";
+    expect(text).toContain("still calls you back when something goes sideways");
+    expect(text).not.toMatch(/\b2 ?a\.?m\b|paged|24\/7|picks? up the phone/i);
+  });
+});
+
 describe("homepage Services path", () => {
   it("has two steps, the sprint then the care plan, priced from lib/offers", () => {
     const { getByTestId } = render(<Home />);
