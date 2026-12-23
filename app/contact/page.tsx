@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { DimCanvas } from "@/components/ui/DimCanvas";
+import { PhoneLink } from "@/components/ui/PhoneLink";
 import { heroFact } from "@/components/ui/styles";
-import { CONTACT_EMAIL, getBookingUrl } from "@/lib/site";
+import { CONTACT_EMAIL, PHONE_NOTE, getBookingUrl } from "@/lib/site";
+import { getContactPhone } from "@/lib/phone";
 import { projectTypeForSource } from "@/lib/contact-options";
 import { offerLadderText } from "@/lib/offers";
 import { contactIntro } from "@/lib/contact-intro";
@@ -26,6 +28,7 @@ export default async function ContactPage({
 }) {
   const source = normalizeSource((await searchParams).source);
   const intro = contactIntro(source);
+  const phone = getContactPhone();
 
   return (
     <div className="px-6 pt-32 pb-24">
@@ -44,8 +47,22 @@ export default async function ContactPage({
 
         {/* Without Cal.com this link would point back at this page */}
         {getBookingUrl(source) && (
-          <div className="mb-12">
+          <div className={phone ? "mb-6" : "mb-12"}>
             <BookingLink source={source} />
+          </div>
+        )}
+
+        {phone && (
+          <div data-testid="contact-phone" className={`mb-12 ${heroFact}`}>
+            <p>
+              Rather call?{" "}
+              <PhoneLink
+                phone={phone}
+                placement="contact"
+                className="inline-flex min-h-11 items-center text-[var(--text-primary)] underline underline-offset-4 transition-colors hover:text-[var(--accent)]"
+              />
+            </p>
+            <p>{PHONE_NOTE}</p>
           </div>
         )}
 

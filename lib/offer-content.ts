@@ -18,6 +18,7 @@ import {
   formatReviewPrice,
   formatUsd,
 } from "@/lib/offers";
+import { OFFICE_HOURS } from "@/lib/site";
 
 // --- AI-built app review ------------------------------------------------------
 
@@ -179,7 +180,7 @@ export interface CareCoverage {
 
 /** Office hours for the reply promise, shared by the coverage row and the FAQ. */
 export const careReplyWindow =
-  "Monday to Friday, 8am to 5pm Pacific. After hours, you hear from me the next business morning.";
+  `${OFFICE_HOURS}. After hours, you hear from me the next business morning.`;
 
 export const careCoverage: CareCoverage[] = [
   {

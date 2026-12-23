@@ -15,6 +15,8 @@ import { track } from "@vercel/analytics";
 export const EVENTS = {
   book_call_click: { ga: ["source"], vercel: ["source"] },
   generate_lead: { ga: ["method", "source", "offer"], vercel: ["source", "offer"] },
+  // A tap on the phone number, by where it sits. Never the number called from.
+  phone_click: { ga: ["placement"], vercel: ["placement"] },
   offer_click: { ga: ["route", "placement"], vercel: ["route", "placement"] },
   // A visitor saw their scorecard result (no email needed). The band and the page that sent them, never an answer.
   scorecard_result: { ga: ["band", "source"], vercel: ["band", "source"] },

@@ -99,7 +99,7 @@ components/
 lib/
   ├── store.ts          Zustand scene state
   ├── actions.ts        Server Actions (contact form with TEST_EMAIL_ENABLED guard)
-  ├── analytics.ts      `trackEvent`: sends each conversion event (`book_call_click`, `generate_lead`, `offer_click`) to GA4 and Vercel Web Analytics with only the keys its `EVENTS` row lists per destination (Vercel gets at most 2), and queues Vercel events until its script loads
+  ├── analytics.ts      `trackEvent`: sends each conversion event (`book_call_click`, `generate_lead`, `offer_click`, `phone_click`) to GA4 and Vercel Web Analytics with only the keys its `EVENTS` row lists per destination (Vercel gets at most 2), and queues Vercel events until its script loads
   ├── contact-options.ts  Contact form project types, timelines, and project type preselected by ?source=
   ├── constants.ts      Shared constants (CONTACT_FORM_TIMEOUT_MS)
   ├── hooks.ts          Reusable hooks (usePrefersReducedMotion, useMediaQuery, useDimCanvasBelow)
@@ -115,7 +115,8 @@ lib/
   ├── print-shops.ts    /print-shops copy (results and workflow come from the print-portal case study)
   ├── locations.ts      City configs (Sacramento, Stockton, Modesto, Manteca/Tracy/Lathrop) with optional localExperience
   ├── side-projects.ts  Side project data (used by /lab)
-  ├── site.ts           Contact email, social URLs, booking and contact link helpers, `OFFER_ROUTES` (offer and talk pages: the sitemap, metadata, first-screen, Open Graph image and dimming checks iterate it) and `OFFER_ROUTE_UPDATED` (their sitemap dates)
+  ├── phone.ts          `getContactPhone()`: the one reader of `NEXT_PUBLIC_CONTACT_PHONE` (set in Vercel, never in the public repo). Null while it is unset or not a US number, and then the contact page, menu, footer, JSON-LD and /llms.txt all leave the number out
+  ├── site.ts           Contact email, office hours, social URLs, booking and contact link helpers, `OFFER_ROUTES` (offer and talk pages: the sitemap, metadata, first-screen, Open Graph image and dimming checks iterate it) and `OFFER_ROUTE_UPDATED` (their sitemap dates)
   ├── sources.ts        ?source= allow-list (fixed sources, city slugs, `work-<slug>` and `writing-<slug>`)
   ├── fonts.ts          next/font configuration (Space Grotesk, Inter, JetBrains Mono)
   ├── og-fonts.ts       Promise-based font loader for OG image generation (cached, retry-on-failure)

@@ -2,13 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { PhoneLink } from "@/components/ui/PhoneLink";
+import type { Phone } from "@/lib/phone";
 import { NavAnchor } from "./NavAnchor";
 
 interface MobileNavProps {
   links: { href: string; label: string }[];
+  phone?: Phone | null;
 }
 
-export function MobileNav({ links }: MobileNavProps) {
+export function MobileNav({ links, phone }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const prevOverflowRef = useRef("");
@@ -95,6 +98,16 @@ export function MobileNav({ links }: MobileNavProps) {
                   Let&apos;s Talk
                 </Link>
               </li>
+              {phone && (
+                <li>
+                  <PhoneLink
+                    phone={phone}
+                    placement="menu"
+                    onClick={closeForNavigation}
+                    className="inline-flex min-h-11 items-center font-display text-xl font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
+                  />
+                </li>
+              )}
             </ul>
           </nav>
         </div>
