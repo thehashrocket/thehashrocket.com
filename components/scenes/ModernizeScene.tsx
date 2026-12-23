@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import { usePrefersReducedMotion, useMediaQuery } from "@/lib/hooks";
-import { MORPH_DURATION_MS } from "@/lib/constants";
 import type { SceneProps } from "./types";
 
 const STACKS = 3;
@@ -12,16 +11,10 @@ const LAYERS = 4;
 
 // Each site is a stack of layers. Scroll rebuilds them bottom-up from
 // wireframe (legacy) to solid (modernized), keeping the same shape.
-export function ModernizeScene({ progress, active, accent = "#a78bfa", onMorphComplete }: SceneProps) {
+export function ModernizeScene({ progress, active, accent = "#a78bfa" }: SceneProps) {
   const groupRef = useRef<Group>(null);
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery("(max-width: 767px)");
-
-  useEffect(() => {
-    if (!active || !onMorphComplete) return;
-    const t = setTimeout(onMorphComplete, MORPH_DURATION_MS);
-    return () => clearTimeout(t);
-  }, [active, onMorphComplete]);
 
   useFrame((_, delta) => {
     if (!active || !groupRef.current || prefersReduced || isMobile) return;

@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useEffect, useMemo } from "react";
+import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import { usePrefersReducedMotion, useMediaQuery } from "@/lib/hooks";
-import { MORPH_DURATION_MS } from "@/lib/constants";
 import type { SceneProps } from "./types";
 
 const STATIONS: [number, number, number][] = [
@@ -19,16 +18,10 @@ const BEAM_POSITIONS = STATIONS.slice(0, -1).map((a, i) => {
   return new Float32Array([a[0], a[1], a[2], b[0], b[1], b[2]]);
 });
 
-export function PrintPortalScene({ progress, active, accent = "#06b6d4", onMorphComplete }: SceneProps) {
+export function PrintPortalScene({ progress, active, accent = "#06b6d4" }: SceneProps) {
   const groupRef = useRef<Group>(null);
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery("(max-width: 767px)");
-
-  useEffect(() => {
-    if (!active || !onMorphComplete) return;
-    const t = setTimeout(onMorphComplete, MORPH_DURATION_MS);
-    return () => clearTimeout(t);
-  }, [active, onMorphComplete]);
 
   useFrame((_, delta) => {
     if (!active || !groupRef.current || prefersReduced || isMobile) return;

@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useEffect, useMemo } from "react";
+import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import { usePrefersReducedMotion, useMediaQuery } from "@/lib/hooks";
-import { MORPH_DURATION_MS } from "@/lib/constants";
 import type { SceneProps } from "./types";
 
 // Three nonprofits in a triangle, volunteers on a ring around them.
@@ -49,16 +48,10 @@ const LINKS: [[number, number, number], [number, number, number]][] = [
   ),
 ];
 
-export function VolunteerScene({ progress, active, accent = "#2dd4bf", onMorphComplete }: SceneProps) {
+export function VolunteerScene({ progress, active, accent = "#2dd4bf" }: SceneProps) {
   const groupRef = useRef<Group>(null);
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery("(max-width: 767px)");
-
-  useEffect(() => {
-    if (!active || !onMorphComplete) return;
-    const t = setTimeout(onMorphComplete, MORPH_DURATION_MS);
-    return () => clearTimeout(t);
-  }, [active, onMorphComplete]);
 
   const linkPositions = useMemo(
     () => LINKS.map(([a, b]) => new Float32Array([...a, ...b])),

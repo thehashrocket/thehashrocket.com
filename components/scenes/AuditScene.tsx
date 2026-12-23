@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import { usePrefersReducedMotion, useMediaQuery } from "@/lib/hooks";
-import { MORPH_DURATION_MS } from "@/lib/constants";
 import type { SceneProps } from "./types";
 
 const SERVERS = 8;
@@ -17,17 +16,11 @@ const SERVER_POSITIONS: [number, number, number][] = Array.from({ length: SERVER
 
 // A ring of servers with a sweeping scan beam. Servers light up as the
 // audit (scroll progress) reaches them.
-export function AuditScene({ progress, active, accent = "#f87171", onMorphComplete }: SceneProps) {
+export function AuditScene({ progress, active, accent = "#f87171" }: SceneProps) {
   const groupRef = useRef<Group>(null);
   const beamRef = useRef<Group>(null);
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery("(max-width: 767px)");
-
-  useEffect(() => {
-    if (!active || !onMorphComplete) return;
-    const t = setTimeout(onMorphComplete, MORPH_DURATION_MS);
-    return () => clearTimeout(t);
-  }, [active, onMorphComplete]);
 
   useFrame((_, delta) => {
     if (!active || prefersReduced) return;
