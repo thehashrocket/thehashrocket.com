@@ -4,6 +4,15 @@
 export const NAME_MAX = 100;
 
 /**
+ * What a visitor reads when their message didn't go out. The server returns it for a failed
+ * email, and the form shows it itself when the server never answered (lib/use-form-send.ts).
+ * Both forms keep what was typed.
+ */
+export const CONTACT_NOT_SENT = "Your message wasn't sent. It's still in the form, so you can try again in a minute.";
+export const SCORECARD_NOT_SENT =
+  "The write-up wasn't sent. Your answers are still here, so you can try again in a minute.";
+
+/**
  * The sender when RESEND_FROM_EMAIL is unset. It must be on mail.jasonshultz.com exactly:
  * jasonshultz.com publishes a strict DMARC record (p=reject, adkim=s, aspf=s) and the
  * production Resend key is restricted to that subdomain, so a root-domain sender is rejected.

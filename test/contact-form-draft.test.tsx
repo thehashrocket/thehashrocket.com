@@ -69,6 +69,33 @@ describe("ContactForm after a send", () => {
     expect(field(container, "message").value).toBe("Our scheduling sheet keeps breaking.");
   });
 
+  // Value: protects=a send that never reaches the server (dropped connection, server error, page older than the last
+  //   deploy) keeps the draft, says so, and can be retried; fails_when=the action's rejection escapes to the error
+  //   boundary, which unmounts the form; why_new=useActionState throws a rejected action into the boundary, and every
+  //   other test here resolves; seam=submitContact mocked; no_claim=what Next rejects with for each kind of failure
+  it("keeps the draft and offers a way through when the send never reaches the server", async () => {
+    submitContact.mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValueOnce({ ...SENT });
+    const { container } = render(<ContactForm source="talks" />);
+    fill(container);
+    await submit(container);
+
+    expect(container.querySelector('[role="alert"]')!.textContent).toContain("Your message wasn't sent.");
+    expect(container.querySelector('[data-testid="contact-alternative"]')).not.toBeNull();
+    expect(field(container, "name").value).toBe("Pat Organizer");
+    expect(field(container, "email").value).toBe("pat@example.com");
+    expect(field(container, "projectType").value).toBe("Rescue");
+    expect(field(container, "timeline").value).toBe("1–3 months");
+    expect(field(container, "message").value).toBe("Our scheduling sheet keeps breaking.");
+    expect(sendGAEvent.mock.calls.filter(([, name]) => name === "generate_lead")).toHaveLength(0);
+
+    // The button works again, and the retry sends the same draft.
+    await submit(container);
+    expect((submitContact.mock.calls[1][1] as FormData).get("message")).toBe("Our scheduling sheet keeps breaking.");
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+    expect(container.textContent).toContain("Message sent");
+    expect(field(container, "message").value).toBe("");
+  });
+
   // Value: protects=every successful send clears the form, the second one included;
   //   fails_when=the reset effect keys on state.success (true → true never re-runs);
   //   why_new=React's own reset used to cover this; seam=submitContact mocked; no_claim=none beyond protects

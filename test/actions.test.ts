@@ -40,7 +40,7 @@ const validFields = {
   name: "Jason Shultz",
   email: "jason@example.com",
   message: "I need help with a project, can we talk?",
-  website: "",
+  leave_empty: "",
 };
 
 describe("submitContact", () => {
@@ -217,7 +217,7 @@ describe("submitContact", () => {
   it("silently succeeds on honeypot filled", async () => {
     const result = await submitContact(
       idle,
-      makeFormData({ ...validFields, website: "spam-bot-value" }),
+      makeFormData({ ...validFields, leave_empty: "spam-bot-value" }),
     );
     expect(result.success).toBe(true);
   });
@@ -230,13 +230,31 @@ describe("submitContact", () => {
   it("answers a honeypot submit like a real send, without sending or counting a lead", async () => {
     mockSend.mockClear();
     const fields = { ...validFields, projectType: "Rescue" };
-    const trapped = await submitContact(idle, makeFormData({ ...fields, website: "spam-bot-value" }));
+    const trapped = await submitContact(idle, makeFormData({ ...fields, leave_empty: "spam-bot-value" }));
     expect(mockSend).not.toHaveBeenCalled();
     const real = await submitContact(idle, makeFormData(fields));
     expect(real.leadSent).toBe(true);
     expect(trapped.leadSent).toBeUndefined();
     expect(trapped).toEqual({ ...real, leadSent: undefined });
     expect(trapped.submittedProjectType).toBe("Rescue");
+  });
+
+  // Value: protects=a caught submission leaves a trace, without who wrote it or what they wrote, and a filled
+  //   "website" box no longer counts as spam; fails_when=the catch goes silent, logs visitor data, or the trap goes
+  //   back to a name browsers autofill; why_new=a real visitor caught by autofill saw "sent" and nobody knew;
+  //   seam=none; no_claim=which fields a given browser or password manager fills
+  it("logs a caught submission without the visitor's details, and ignores an autofilled website", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      await submitContact(idle, makeFormData({ ...validFields, projectType: "Rescue", leave_empty: "x" }));
+      expect(warn.mock.calls).toEqual([
+        ["Spam trap caught a submission", { form: "contact", source: undefined, projectType: "Rescue" }],
+      ]);
+    } finally {
+      warn.mockRestore();
+    }
+    const autofilled = await submitContact(idle, makeFormData({ ...validFields, website: "https://example.com" }));
+    expect(autofilled.leadSent).toBe(true);
   });
 
   it("rejects empty name", async () => {

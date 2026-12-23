@@ -37,7 +37,7 @@ function form(overrides: Record<string, string> = {}): FormData {
   const fd = new FormData();
   for (const q of SCORECARD_QUESTIONS) fd.set(q.id, q.riskyAnswer);
   fd.set("email", "pat@example.com");
-  fd.set("website", "");
+  fd.set("leave_empty", "");
   for (const [key, value] of Object.entries(overrides)) fd.set(key, value);
   return fd;
 }
@@ -96,9 +96,11 @@ describe("submitScorecard", () => {
   });
 
   it("answers a honeypot like a send, without sending or counting a lead", async () => {
-    const result = await submitScorecard(idle, form({ website: "spam" }));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const result = await submitScorecard(idle, form({ leave_empty: "spam" }));
     expect(result.success).toBe(true);
     expect(result.leadSent).toBeUndefined();
+    expect(warn.mock.calls).toEqual([["Spam trap caught a submission", { form: "scorecard" }]]);
     expect(mockSend).not.toHaveBeenCalled();
   });
 
@@ -115,7 +117,7 @@ describe("submitScorecard", () => {
     mockSend.mockResolvedValueOnce({ data: { id: "id" }, error: null }).mockRejectedValueOnce(new Error("down"));
     const result = await submitScorecard(idle, form());
     expect(result).toMatchObject({ success: true, leadSent: true });
-    expect(error).toHaveBeenCalledWith("Scorecard notice error:", expect.any(Error));
+    expect(error).toHaveBeenCalledWith("Email send failed", { form: "scorecard-notice", reason: "Error" });
   });
 
   it("counts under its own scorecard: limiter keys, never the contact form's", async () => {

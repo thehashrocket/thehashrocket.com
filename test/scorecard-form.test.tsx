@@ -3,11 +3,12 @@
 //   or shows on the wrong question, or the all-clear write-up copy points at "each item above"; why_new=the note
 //   sat off-screen by the button while focus jumped to the question; seam=none; no_claim=the email itself
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { SCORECARD_QUESTIONS } from "../lib/scorecard";
 
-vi.mock("@/lib/actions", () => ({ submitScorecard: vi.fn() }));
+const { submitScorecard } = vi.hoisted(() => ({ submitScorecard: vi.fn() }));
+vi.mock("@/lib/actions", () => ({ submitScorecard }));
 vi.mock("@/lib/analytics", () => ({ trackEvent: vi.fn() }));
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -50,5 +51,26 @@ describe("Scorecard form", () => {
     fireEvent.click(screen.getByRole("button", { name: "See my result" }));
     expect(container.textContent).toContain("A copy of this result and the two habits");
     expect(container.textContent).not.toContain("For each item above");
+  });
+
+  // Value: protects=answers and address survive a send that never reaches the server; fails_when=the rejection escapes
+  //   to the error boundary and unmounts the scorecard; why_new=useActionState throws a rejected action there;
+  //   seam=submitScorecard mocked; no_claim=what Next rejects with
+  it("keeps the answers and the address when the send never reaches the server", async () => {
+    submitScorecard.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    const { container } = render(<Scorecard />);
+    for (const q of SCORECARD_QUESTIONS) answer(container, q.id, q.riskyAnswer);
+    fireEvent.click(screen.getByRole("button", { name: "See my result" }));
+    const email = container.querySelector<HTMLInputElement>("#scorecard-email")!;
+    fireEvent.change(email, { target: { value: "pat@example.com" } });
+    await act(async () => {
+      container.querySelector("form")!.requestSubmit();
+    });
+
+    const alert = container.querySelector('[role="alert"]')!;
+    expect(alert.textContent).toContain("The write-up wasn't sent.");
+    expect(alert.querySelector("a")!.getAttribute("href")).toBe("mailto:jason@jasonshultz.com");
+    expect(email.value).toBe("pat@example.com");
+    expect(container.querySelectorAll("input[type=radio]:checked")).toHaveLength(SCORECARD_QUESTIONS.length);
   });
 });

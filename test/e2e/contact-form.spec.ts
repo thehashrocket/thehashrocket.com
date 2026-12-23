@@ -5,7 +5,7 @@ test("honeypot submission does not send real email", async ({ page }) => {
   // think they succeeded but no email is sent). Fill the honeypot only; HTML5
   // validation prevents the form from submitting so no server round-trip occurs.
   await page.goto("/contact");
-  await page.locator('[name="website"]').fill("http://spam.example.com");
+  await page.locator('[name="leave_empty"]').fill("http://spam.example.com");
   await page.getByRole("button", { name: /send/i }).click();
   await expect(page.getByText(/message sent/i)).not.toBeVisible();
 });
