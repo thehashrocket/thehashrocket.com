@@ -20,5 +20,5 @@ export function parsePhone(value: string): Phone | null {
  * line about calling stay off the whole site. A change shows after the next deploy.
  */
 export function getContactPhone(): Phone | null {
-  return parsePhone(process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "");
+  return parsePhone(process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "209-555-0142");
 }
