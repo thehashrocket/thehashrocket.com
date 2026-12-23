@@ -123,7 +123,7 @@
   1. Hero atmosphere (R3F useFrame, continuous)
   2. Case study narrative transitions (Motion scroll-linked)
   3. Subtle scroll reveals (Motion, text/image entrance)
-- **Priority:** Atlas morph > Motion route transition > Motion scroll > R3F in-scene
+- **Priority:** Motion route transition > Motion scroll > R3F in-scene
 - **Canvas behavior:** Dims/freezes when text-heavy sections are in viewport
 - **Page transitions:** Enter-only for Phase 1. No AnimatePresence exit animations (unreliable with App Router).
 - **Mobile canvas:** Always mounted, idle/frozen on non-hero pages. Only the hero scene renders on mobile (see Responsive Tiers: "Hero only"). No conditional mount/unmount.
@@ -135,7 +135,7 @@
   - Micro: 100ms (button hover, toggle)
   - Short: 200ms (fade in, small reveals)
   - Medium: 350ms (section entrance, scroll reveals)
-  - Long: 600ms (route transitions, 3D morphs)
+  - Long: 600ms (route transitions)
 - **`prefers-reduced-motion`:** All animation disabled, static fallbacks
 
 ## Component Patterns

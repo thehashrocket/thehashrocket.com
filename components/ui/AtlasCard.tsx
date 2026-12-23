@@ -1,9 +1,4 @@
-"use client";
-
-import { useRef, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useSceneStore } from "@/lib/store";
 import { Tag } from "./Tag";
 
 interface AtlasCardProps {
@@ -15,37 +10,14 @@ interface AtlasCardProps {
   status?: string;
 }
 
+/**
+ * A homepage case-study card. A plain link on purpose: the click opens the page at once,
+ * with or without WebGL, and SceneSync on the case study sets the scene on arrival.
+ */
 export function AtlasCard({ slug, title, subtitle, accent, tags, status }: AtlasCardProps) {
-  const router = useRouter();
-  const { morphRunning, startMorph } = useSceneStore();
-  const morphTarget = useRef<string | null>(null);
-  const navigatedRef = useRef(false);
-
-  useEffect(() => {
-    // Navigate once morphRunning goes false after a card click
-    if (!morphRunning && morphTarget.current && !navigatedRef.current) {
-      navigatedRef.current = true;
-      router.push(`/work/${morphTarget.current}`);
-      morphTarget.current = null;
-    }
-    // Reset guard when a new morph starts so the next completion can navigate
-    if (morphRunning) {
-      navigatedRef.current = false;
-    }
-  }, [morphRunning, router]);
-
-  function handleClick(e: React.MouseEvent<HTMLAnchorElement>) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (morphRunning) return;
-    e.preventDefault();
-    morphTarget.current = slug;
-    startMorph(slug);
-  }
-
   return (
     <Link
       href={`/work/${slug}`}
-      onClick={handleClick}
       className="group block rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--accent)] md:p-8"
       style={{ borderTopColor: accent, borderTopWidth: 2 }}
     >
