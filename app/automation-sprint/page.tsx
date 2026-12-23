@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/styles";
 import { caseStudies } from "@/lib/case-studies";
 import {
+  careSprintPrice,
   sprintExamples,
   sprintExclusion,
   sprintFaqs,
@@ -174,6 +175,10 @@ export default function AutomationSprintPage() {
           <h2 className={sectionHeading}>After handoff</h2>
           <p className="mt-6 text-lg leading-relaxed text-[var(--text-secondary)]">
             The care plan keeps it running: {formatCarePrice()} a month, {formatCareHours()} hours included.
+            The price depends on how many systems it connects: {careSprintPrice}. I also watch for bad or missing
+            data, using checks we agree on first.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">
             Because I built it, there&apos;s no onboarding check, and coverage can start the day it&apos;s handed off.
           </p>
           <Link href="/care-plan" className={`mt-4 ${accentLink}`}>

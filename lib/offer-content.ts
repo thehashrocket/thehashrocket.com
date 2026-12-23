@@ -140,6 +140,7 @@ export const sprintPrerequisites = [
 // handoff. /quickbooks-integration, /start-with-ai and the first post promise the same two weeks.
 export const sprintTerms = [
   "The clock starts when the one-page scope is signed and access works.",
+  "You pay half the price to start and half on the day it goes live, which is the day I hand it off.",
   "Third-party subscriptions are yours and billed to you directly.",
   "If the process changes mid-sprint, the change gets its own scope. Nothing expands quietly.",
   "Cleaning up data beyond what the process needs is quoted separately.",
@@ -156,6 +157,11 @@ export const sprintFaqs: FAQ[] = [
     answer: `Mostly how many systems the process touches (up to ${SPRINT_MAX_SYSTEMS}), how clean the data is, and how many exceptions the process has. The price is fixed in the one-page scope before work starts: ${formatUsd(SPRINT_PRICE_MIN)} at the simple end, ${formatUsd(SPRINT_PRICE_MAX)} at the top.`,
   },
   {
+    question: "When do I pay for a sprint?",
+    answer:
+      "Half to start, and half on the day it goes live. The price is fixed in the one-page scope, so you know both amounts before work starts. The 14 days of free fixes still apply after you've paid the second half.",
+  },
+  {
     question: "Do I need custom automation at all?",
     answer:
       "Often not. Sometimes a feature in software you already pay for does the job, and I'll tell you so on the first call. Sometimes a small integration between tools you already use is enough. A custom build makes sense when neither of those fits how your business actually works.",
@@ -168,7 +174,8 @@ export const sprintFaqs: FAQ[] = [
 ];
 
 // --- Care plan -----------------------------------------------------------------
-// The five coverage rows are service promises, confirmed by the owner on 2026-11-15 (#89). Changing one is an owner decision.
+// The coverage rows are service promises. The owner confirmed all but "Bad or missing data" on 2026-11-15 (#89); that row
+// came from the 2026-12-23 buyer review. Changing one is an owner decision.
 // Routine and security updates are part of the base price and never use the included hours (#89, 2026-11-15).
 
 export interface CareCoverage {
@@ -178,7 +185,7 @@ export interface CareCoverage {
   note?: string;
 }
 
-/** Office hours for the reply promise, shared by the coverage row and the FAQ. */
+/** Office hours for the reply promise, shared by the two coverage rows that promise to get back to you. */
 export const careReplyWindow =
   `${OFFICE_HOURS}. After hours, you hear from me the next business morning.`;
 
@@ -186,6 +193,11 @@ export const careCoverage: CareCoverage[] = [
   {
     title: "Monitoring",
     body: "I check your sites and services every 5 minutes. When one goes down, the alert comes to me, not you.",
+  },
+  {
+    title: "Bad or missing data",
+    body: "An automation can run on time and still get it wrong. For one I built, monitoring also runs checks we agree on before coverage starts, like whether every order made it across. When a check fails, the alert comes to me and I tell you what it found. The checks catch what we agreed to look for, not every possible mistake.",
+    note: careReplyWindow,
   },
   {
     title: "Backups",
@@ -217,7 +229,10 @@ export const careTiers: { systems: string; price: string; hours: string }[] = [
   { systems: `More than ${CARE_PLAN_MAX_SYSTEMS}`, price: "Quoted", hours: "Scoped to what you run" },
 ];
 
-export const carePriceLine = "A system is one site or app with one production deployment.";
+/** An automation is counted by what it connects, not as one deployment (owner decision, 2026-12-23). */
+export const careSprintPrice = `a sprint that connects ${SPRINT_MAX_SYSTEMS} systems is ${formatUsd(CARE_PLAN_MAX)} a month`;
+
+export const carePriceLine = `A system is one site or app with one production deployment. For an automation, count the systems it connects: ${careSprintPrice}.`;
 
 /** The reply is an acknowledgment and a plan, never a promise the fix lands that day. */
 export const careHoursOut =
@@ -268,7 +283,7 @@ export const careTerms: { term: string; detail: string }[] = [
 export const careFaqs: FAQ[] = [
   {
     question: "What sets my monthly price?",
-    answer: `How many systems you run. One system is ${formatUsd(CARE_PLAN_MIN)} a month with ${CARE_PLAN_HOURS} hours included; two or three are ${formatUsd(CARE_PLAN_MAX)} a month with ${CARE_PLAN_MAX_HOURS} hours. A system is one site or app with one production deployment, and more than ${CARE_PLAN_MAX_SYSTEMS} is quoted. You get the number before you sign.`,
+    answer: `How many systems you run. One system is ${formatUsd(CARE_PLAN_MIN)} a month with ${CARE_PLAN_HOURS} hours included; two or three are ${formatUsd(CARE_PLAN_MAX)} a month with ${CARE_PLAN_MAX_HOURS} hours. ${carePriceLine} More than ${CARE_PLAN_MAX_SYSTEMS} is quoted. You get the number before you sign.`,
   },
   {
     question: "What if I need more than my included hours in a month?",
