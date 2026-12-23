@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
+import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { submitScorecard, type ScorecardFormState } from "@/lib/actions";
 import { trackEvent } from "@/lib/analytics";
+import { SCORECARD_NOT_SENT } from "@/lib/contact-email";
 import { REVIEW_PROJECT_TYPE } from "@/lib/contact-options";
 import {
   BAND_COPY,
@@ -19,13 +20,17 @@ import {
   unsureNote,
 } from "@/lib/scorecard";
 import { CONTACT_EMAIL, getContactHref } from "@/lib/site";
+import { useFormSend } from "@/lib/use-form-send";
 import { primaryButton } from "./BookingLink";
 import { Button } from "./Button";
+import { SpamTrap } from "./SpamTrap";
 import { TrackedLink } from "./TrackedLink";
 import { accentLink, heroFact } from "./styles";
 
 const SOURCE = "scorecard";
 const initialState: ScorecardFormState = { success: false, error: null, code: null };
+/** The send never reached the server, or its answer never came back. Same shape as a failed email. */
+const notSent = (): ScorecardFormState => ({ success: false, error: SCORECARD_NOT_SENT, code: "send_failed" });
 
 const BAND_TONE: Record<RiskBand, string> = {
   low: "text-[var(--success)] border-[var(--success)]",
@@ -45,8 +50,8 @@ const inputClass =
  * result on screen, and a second send carries the new answers. The server scores the
  * answers again itself and never takes the band from the browser.
  *
- * Like ContactForm, submission goes through onSubmit + startTransition so React doesn't
- * reset the form, and a visitor never loses their answers to an error.
+ * Like ContactForm, submission goes through onSubmit + useFormSend so React doesn't reset
+ * the form, and a visitor never loses their answers to an error or a dropped connection.
  */
 export function Scorecard() {
   const [answers, setAnswers] = useState<Partial<ScorecardAnswers>>({});
@@ -54,7 +59,8 @@ export function Scorecard() {
   const [missingNote, setMissingNote] = useState(false);
   // The first question left blank when "See my result" was pressed; its note shows right under it.
   const [missingId, setMissingId] = useState<string | null>(null);
-  const [state, formAction, isPending] = useActionState(submitScorecard, initialState);
+  const [posted, formAction] = useActionState(submitScorecard, initialState);
+  const { state, send, isPending } = useFormSend({ action: submitScorecard, posted, notSent, form: "scorecard" });
   const resultRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -101,17 +107,12 @@ export function Scorecard() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    startTransition(() => formAction(formData));
+    send(new FormData(event.currentTarget));
   }
 
   return (
     <form ref={formRef} action={formAction} onSubmit={handleSubmit} onChange={handleChange} className="flex flex-col">
-      {/* Honeypot */}
-      <div className="sr-only" aria-hidden>
-        <label htmlFor="website">Website</label>
-        <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
+      <SpamTrap />
 
       <ol className="flex flex-col gap-10">
         {SCORECARD_QUESTIONS.map((question, index) => (

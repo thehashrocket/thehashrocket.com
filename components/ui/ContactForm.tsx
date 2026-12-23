@@ -1,16 +1,36 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useActionState, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { submitContact, type ContactFormState } from "@/lib/actions";
 import { trackEvent } from "@/lib/analytics";
 import { CONTACT_FORM_TIMEOUT_MS } from "@/lib/constants";
+import { CONTACT_NOT_SENT } from "@/lib/contact-email";
 import { PROJECT_TYPES, TIMELINES, contactFlowFor, type ProjectType } from "@/lib/contact-options";
 import { CONTACT_EMAIL, getBookingUrl } from "@/lib/site";
+import { useFormSend } from "@/lib/use-form-send";
 import { BookingAnchor } from "./BookingAnchor";
 import { Button } from "./Button";
+import { SpamTrap } from "./SpamTrap";
 import { heroFact } from "./styles";
 
 const initialState: ContactFormState = { success: false, error: null, code: null };
+
+/** The send never reached the server, or its answer never came back. Same shape as a failed email. */
+function notSent(formData: FormData): ContactFormState {
+  const field = (name: string) => String(formData.get(name) ?? "");
+  return {
+    success: false,
+    error: CONTACT_NOT_SENT,
+    code: "send_failed",
+    draft: {
+      name: field("name"),
+      email: field("email"),
+      message: field("message"),
+      projectType: field("projectType"),
+      timeline: field("timeline"),
+    },
+  };
+}
 
 const noSubscribe = () => () => {};
 /** True once the page is interactive; false in the server render and before hydration. */
@@ -51,8 +71,9 @@ const selectClass =
  * onChange and onReset. A controlled select would show "Choose one" after a reset while
  * the steps still followed state.
  *
- * Submission goes through onSubmit + startTransition once hydrated, so React does
- * not auto-reset the form and a visitor keeps their draft on any error. `action`
+ * Submission goes through onSubmit + useFormSend once hydrated, so React does not
+ * auto-reset the form and a visitor keeps their draft on any error, including a send that
+ * never reached the server. `action`
  * stays set so a submit before hydration still posts to the server action instead
  * of a GET that would put the message in the URL. That plain POST re-renders the form,
  * so every error echoes the draft back and the fields take it as their default values.
@@ -68,10 +89,8 @@ export function ContactForm({
   /** The arrival offer's price and terms, shown while that offer's type is selected. */
   terms?: { text: string; termsType: ProjectType };
 }) {
-  const [state, formAction, isPending] = useActionState(
-    submitContact,
-    initialState,
-  );
+  const [posted, formAction] = useActionState(submitContact, initialState);
+  const { state, send, isPending } = useFormSend({ action: submitContact, posted, notSent, form: "contact" });
   const seed = defaultProjectType ?? "";
   const sentType = state.submittedProjectType ?? "";
   // What the select shows on first render and after a reset. A no-JavaScript POST
@@ -110,8 +129,7 @@ export function ContactForm({
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    startTransition(() => formAction(formData));
+    send(new FormData(event.currentTarget));
   }
 
   const bookingSource = source ?? "contact";
@@ -195,11 +213,7 @@ export function ContactForm({
       {/* Source attribution */}
       {source && <input type="hidden" name="source" value={source} />}
 
-      {/* Honeypot */}
-      <div className="sr-only" aria-hidden>
-        <label htmlFor="website">Website</label>
-        <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
+      <SpamTrap />
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="name" className="text-sm text-[var(--text-secondary)]">

@@ -10,7 +10,9 @@ Sentry.init({
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
   tracesSampleRate: 1,
 
-  // v11 replaced `sendDefaultPii` with `dataCollection`. Leaving `dataCollection` unset
-  // keeps the v10 `sendDefaultPii: true` behavior (v11's default collects more).
-  // https://docs.sentry.io/platforms/javascript/guides/nextjs/migration/v10-to-v11/
+  // v11 collects every category unless told otherwise. Two of them hold what a visitor
+  // typed into the contact form or scorecard, so they stay off: request bodies (and server
+  // action results), and the values of local variables in stack traces.
+  // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#dataCollection
+  dataCollection: { httpBodies: [], stackFrameVariables: false },
 });

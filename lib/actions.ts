@@ -4,7 +4,15 @@ import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { Resend } from "resend";
 import { PROJECT_TYPES, TIMELINES } from "@/lib/contact-options";
-import { NAME_MAX, contactFromAddress, contactSubject, isSingleEmailAddress, tooManyMessage } from "@/lib/contact-email";
+import {
+  CONTACT_NOT_SENT,
+  NAME_MAX,
+  SCORECARD_NOT_SENT,
+  contactFromAddress,
+  contactSubject,
+  isSingleEmailAddress,
+  tooManyMessage,
+} from "@/lib/contact-email";
 import {
   readScorecardAnswers,
   scorecardEmailSubject,
@@ -13,8 +21,10 @@ import {
   scoreScorecard,
   type RiskBand,
 } from "@/lib/scorecard";
+import { reportSendFailure } from "@/lib/send-failure";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { normalizeSource } from "@/lib/sources";
+import { SPAM_TRAP_FIELD } from "@/lib/spam-trap";
 
 let resendClient: Resend | null = null;
 function getResend() {
@@ -31,8 +41,6 @@ function pickAllowed(value: FormDataEntryValue | null, allowed: Iterable<string>
 }
 
 const MESSAGE_MAX = 5000;
-/** The visitor's draft stays in the form (ContactForm keeps it on errors). */
-const SEND_FAILED = "Your message wasn't sent. It's still in the form, so you can try again in a minute.";
 /** RFC 5321 maximum; checked before the regex so a long input can't make it backtrack. */
 const EMAIL_MAX = 254;
 
@@ -255,7 +263,7 @@ export async function submitContact(
   // Browsers submit textarea line breaks as CRLF but count them as one character in
   // maxLength; normalize so the server counts what the visitor saw.
   const message = text(formData.get("message")).replace(/\r\n/g, "\n");
-  const honeypot = text(formData.get("website"));
+  const honeypot = text(formData.get(SPAM_TRAP_FIELD));
   const source = normalizeSource(formData.get("source"));
   const projectType = pickAllowed(formData.get("projectType"), PROJECT_TYPES);
   const timeline = pickAllowed(formData.get("timeline"), TIMELINES);
@@ -263,7 +271,9 @@ export async function submitContact(
   // Honeypot check
   // Answers like a real send, so a bot can't tell its honeypot field was caught from the
   // page. The one difference is the missing `leadSent`, which keeps it out of the lead counts.
+  // Logged because a person caught by mistake sees "sent" too; without their name or message.
   if (honeypot) {
+    console.warn("Spam trap caught a submission", { form: "contact", source, projectType });
     return { success: true, error: null, code: null, submittedProjectType: projectType ?? "" };
   }
 
@@ -330,12 +340,12 @@ export async function submitContact(
       }), SEND_TIMEOUT_MS);
 
       if (sendError) {
-        console.error("Resend send failed:", sendError);
-        return fail(SEND_FAILED, "send_failed");
+        await reportSendFailure("contact", sendError);
+        return fail(CONTACT_NOT_SENT, "send_failed");
       }
     } catch (err) {
-      console.error("Contact form error:", err);
-      return fail(SEND_FAILED, "send_failed");
+      await reportSendFailure("contact", err);
+      return fail(CONTACT_NOT_SENT, "send_failed");
     }
     await gate.record();
   }
@@ -357,8 +367,6 @@ export interface ScorecardFormState {
   leadSent?: boolean;
 }
 
-const SCORECARD_SEND_FAILED = "The write-up wasn't sent. Your answers are still here, so you can try again in a minute.";
-
 /**
  * Emails the visitor their scorecard write-up, then tells Jason who took it and how they
  * answered. Same guards as the contact form: honeypot, one plain address, the same
@@ -367,17 +375,18 @@ const SCORECARD_SEND_FAILED = "The write-up wasn't sent. Your answers are still 
  * The visitor's email holds only fixed copy and their own Yes/No/Not sure answers, so a
  * stranger's address entered here gets one plain, harmless note, at most 3 an hour.
  * Their reply goes to Jason's inbox. The note to Jason is best effort: a failure there is
- * logged and the visitor still hears "sent", because their write-up did go out.
+ * logged and reported to Sentry, and the visitor still hears "sent", because their write-up did go out.
  */
 export async function submitScorecard(
   _prevState: ScorecardFormState,
   formData: FormData,
 ): Promise<ScorecardFormState> {
   const email = text(formData.get("email")).trim();
-  const honeypot = text(formData.get("website"));
+  const honeypot = text(formData.get(SPAM_TRAP_FIELD));
   const answers = readScorecardAnswers(formData);
 
   if (honeypot) {
+    console.warn("Spam trap caught a submission", { form: "scorecard" });
     return { success: true, error: null, code: null, sentTo: email };
   }
 
@@ -416,12 +425,12 @@ export async function submitScorecard(
         SEND_TIMEOUT_MS,
       );
       if (sendError) {
-        console.error("Resend scorecard send failed:", sendError);
-        return fail(SCORECARD_SEND_FAILED, "send_failed");
+        await reportSendFailure("scorecard", sendError);
+        return fail(SCORECARD_NOT_SENT, "send_failed");
       }
     } catch (err) {
-      console.error("Scorecard send error:", err);
-      return fail(SCORECARD_SEND_FAILED, "send_failed");
+      await reportSendFailure("scorecard", err);
+      return fail(SCORECARD_NOT_SENT, "send_failed");
     }
     await gate.record();
 
@@ -436,9 +445,9 @@ export async function submitScorecard(
         }),
         SEND_TIMEOUT_MS,
       );
-      if (noticeError) console.error("Scorecard notice failed:", noticeError);
+      if (noticeError) await reportSendFailure("scorecard-notice", noticeError);
     } catch (err) {
-      console.error("Scorecard notice error:", err);
+      await reportSendFailure("scorecard-notice", err);
     }
   }
 
