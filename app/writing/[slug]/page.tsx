@@ -71,7 +71,7 @@ export default async function PostPage({
           {formatPostDate(post.date)}
         </time>
 
-        <div className="mt-12 space-y-6 text-lg leading-relaxed text-[var(--text-secondary)]">
+        <div className="mt-12 space-y-6 wrap-break-word text-lg leading-relaxed text-[var(--text-secondary)]">
           {post.body.map((paragraph) => (
             <p key={paragraphText(paragraph)}>
               <ParagraphSpans paragraph={paragraph} />
