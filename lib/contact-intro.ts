@@ -1,6 +1,6 @@
 // What /contact says above the form, by allow-listed source. Kept out of the
 // page module because app-router pages may only export page fields.
-import { CARE_PROJECT_TYPE, REVIEW_PROJECT_TYPE, SPRINT_PROJECT_TYPE, type ProjectType } from "@/lib/contact-options";
+import { AI_PROJECT_TYPE, CARE_PROJECT_TYPE, REVIEW_PROJECT_TYPE, SPRINT_PROJECT_TYPE, type ProjectType } from "@/lib/contact-options";
 import {
   REVIEW_TURNAROUND,
   formatCareHours,
@@ -87,7 +87,7 @@ export function contactIntro(source: string | undefined): ContactIntro {
         context: "You came from the “Where do I start with AI?” page.",
         terms: {
           text: `If the job fits an automation sprint, it's ${formatSprintPrice()}, fixed before work starts.`,
-          termsType: SPRINT_PROJECT_TYPE,
+          termsType: AI_PROJECT_TYPE,
         },
       };
     case "care-plan":

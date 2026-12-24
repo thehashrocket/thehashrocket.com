@@ -154,6 +154,9 @@ describe("submitContact", () => {
     expect(await subjectFor({ projectType: "Automation sprint", source: "automation-sprint" })).toBe(
       "New contact from Jason Shultz - Automation sprint (via automation-sprint)",
     );
+    expect(await subjectFor({ projectType: "Starting with AI", source: "start-with-ai" })).toBe(
+      "New contact from Jason Shultz - Starting with AI (via start-with-ai)",
+    );
     expect(await subjectFor({ source: "talks" })).toBe("New contact from Jason Shultz (via talks)");
     expect(await subjectFor({ projectType: "A talk for my group", source: "talks" })).toBe(
       "New contact from Jason Shultz - A talk for my group (via talks)",

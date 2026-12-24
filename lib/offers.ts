@@ -94,6 +94,16 @@ export function formatCarePrice(): string {
   return formatUsdRange(CARE_PLAN_MIN, CARE_PLAN_MAX);
 }
 
+/** "$600": the care plan for two or three systems. Use it where the work always connects two or more (owner decision, 2026-12-23). */
+export function formatConnectedCarePrice(): string {
+  return formatUsd(CARE_PLAN_MAX);
+}
+
+/** Both care tiers in a sentence, for pages where a job may touch one system or several. */
+export function careTiersText(): string {
+  return `${formatUsd(CARE_PLAN_MIN)} a month if the job touches one system, ${formatUsd(CARE_PLAN_MAX)} if it connects 2 or ${CARE_PLAN_MAX_SYSTEMS}`;
+}
+
 /** "2–3": included hours across the two tiers. Throws on an inverted range, like formatUsdRange. */
 export function formatCareHours(): string {
   if (!(CARE_PLAN_HOURS < CARE_PLAN_MAX_HOURS)) {

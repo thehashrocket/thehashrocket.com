@@ -3,6 +3,7 @@
 export const PROJECT_TYPES = [
   "New build",
   "Automation sprint",
+  "Starting with AI",
   "Rescue",
   "AI-built app review",
   "Ongoing support",
@@ -20,6 +21,7 @@ export const TIMELINES = [
 export type ProjectType = (typeof PROJECT_TYPES)[number];
 
 export const SPRINT_PROJECT_TYPE = "Automation sprint" satisfies ProjectType;
+export const AI_PROJECT_TYPE = "Starting with AI" satisfies ProjectType;
 export const REVIEW_PROJECT_TYPE = "AI-built app review" satisfies ProjectType;
 export const TALK_PROJECT_TYPE = "A talk for my group" satisfies ProjectType;
 export const CARE_PROJECT_TYPE = "Ongoing support" satisfies ProjectType;
@@ -30,7 +32,7 @@ export const PROJECT_TYPE_BY_SOURCE = {
   scorecard: REVIEW_PROJECT_TYPE,
   "automation-sprint": SPRINT_PROJECT_TYPE,
   "care-plan": CARE_PROJECT_TYPE,
-  "start-with-ai": SPRINT_PROJECT_TYPE,
+  "start-with-ai": AI_PROJECT_TYPE,
   "print-shops": "New build",
   "quickbooks-integration": SPRINT_PROJECT_TYPE,
   "app-rescue": "Rescue",
@@ -43,7 +45,7 @@ export function projectTypeForSource(source: string | undefined): ProjectType | 
   return PROJECT_TYPE_BY_SOURCE[source as keyof typeof PROJECT_TYPE_BY_SOURCE];
 }
 
-export type FlowKind = "generic" | "sprint" | "review" | "talk";
+export type FlowKind = "generic" | "sprint" | "ai" | "review" | "talk";
 
 /**
  * Which "What happens next" each option gets. A Record over every option, so adding
@@ -52,6 +54,7 @@ export type FlowKind = "generic" | "sprint" | "review" | "talk";
 export const FLOW_BY_PROJECT_TYPE = {
   "New build": "generic",
   "Automation sprint": "sprint",
+  "Starting with AI": "ai",
   Rescue: "generic",
   "AI-built app review": "review",
   "Ongoing support": "generic",
@@ -82,6 +85,15 @@ const FLOWS: Record<FlowKind, ContactFlow> = {
       "I reply within one business day.",
       "We do a 20-minute call about the process.",
       "You get a one-page scope with a fixed price and one success metric, or an honest “this isn’t a sprint.”",
+    ],
+    showTimeline: true,
+  },
+  // The first steps on /start-with-ai (startWithAiSteps), and its promise to say when AI isn't needed.
+  ai: {
+    nextSteps: [
+      "I reply within one business day.",
+      "We do a 20-minute call about the job you’d hand off first.",
+      "You get a one-page scope with a fixed price and one success metric, or an honest “you don’t need AI for this.”",
     ],
     showTimeline: true,
   },
