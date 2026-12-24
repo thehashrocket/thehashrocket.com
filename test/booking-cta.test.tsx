@@ -98,7 +98,7 @@ describe("ContactPage", () => {
       ["ai-app-review", "AI-built app review", /You came from the AI-built app review page\./, true],
       ["automation-sprint", "Automation sprint", /You came from the automation sprint page\./, true],
       ["care-plan", "Ongoing support", /You came from the care plan page\./, true],
-      ["start-with-ai", "Automation sprint", /You came from the “Where do I start with AI\?” page\./, true],
+      ["start-with-ai", "Starting with AI", /You came from the “Where do I start with AI\?” page\./, true],
       ["talks", "A talk for my group", /Tell me about your group/, false],
       ["talk-attendee", "", /Heard me speak\?/, true],
       ["worksheet", "", /Filled in the worksheet\?/, true],
@@ -121,11 +121,13 @@ describe("ContactPage", () => {
       const expectedSteps =
         source === "talks"
           ? /We pick a date and a format\./
-          : source === "automation-sprint" || source === "quickbooks-integration" || source === "start-with-ai"
+          : source === "automation-sprint" || source === "quickbooks-integration"
             ? /We do a 20-minute call about the process\./
-            : source === "ai-app-review"
-              ? /confirm the app fits the review’s scope\./
-              : /We do a 20-minute call\./;
+            : source === "start-with-ai"
+              ? /We do a 20-minute call about the job you’d hand off first\./
+              : source === "ai-app-review"
+                ? /confirm the app fits the review’s scope\./
+                : /We do a 20-minute call\./;
       expect(steps, label).toMatch(expectedSteps);
       // The offer's price line sits with its steps, only for the priced offers.
       const terms = container.querySelector('[data-testid="offer-terms"]')?.textContent ?? null;

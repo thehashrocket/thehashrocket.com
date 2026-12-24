@@ -21,7 +21,7 @@ const SITE_URL = "https://www.jasonshultz.com";
 /** One line per OFFER_ROUTES page. A new offer route is a compile error until it has a line here. */
 const OFFER_LINES: Record<(typeof OFFER_ROUTES)[number], string> = {
   "/automation-sprint": `Automation sprint: one business process automated in ${SPRINT_WEEKS} weeks, at a fixed price set before work starts, ${formatSprintPrice()}.`,
-  "/start-with-ai": `Where to start with AI: how an owner picks the first job to hand to AI or automation, what to leave alone, and when AI isn't needed. Leads to the automation sprint.`,
+  "/start-with-ai": `Where to start with AI: how an owner picks the first job to hand to AI or automation, what to leave alone, when AI isn't needed, and what to do about an automation that gives wrong answers. Leads to the automation sprint.`,
   "/ai-app-review": `AI-built app review: a written report on what's risky in an app built with AI or inherited from someone else, and what to fix first. ${formatReviewPrice()}, within ${REVIEW_TURNAROUND}.`,
   "/app-rescue": `App rescue: legacy or AI-built apps mapped, secured and fixed. Starts with the ${formatReviewPrice()} review; fixes are priced before work starts.`,
   "/quickbooks-integration": `QuickBooks integration: orders and invoices sent to QuickBooks automatically. Usually one automation sprint, ${formatSprintPrice()}.`,

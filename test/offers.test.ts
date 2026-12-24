@@ -200,6 +200,7 @@ describe("project type by source", () => {
   it("returns nothing for unknown or inherited keys", () => {
     expect(projectTypeForSource("ai-app-review")).toBe("AI-built app review");
     expect(projectTypeForSource("automation-sprint")).toBe("Automation sprint");
+    expect(projectTypeForSource("start-with-ai")).toBe("Starting with AI");
     expect(projectTypeForSource("care-plan")).toBe("Ongoing support");
     expect(projectTypeForSource("talks")).toBe("A talk for my group");
     expect(projectTypeForSource(undefined)).toBeUndefined();
@@ -220,6 +221,8 @@ describe("contact flows by project type", () => {
     switch (type) {
       case "Automation sprint":
         return "sprint";
+      case "Starting with AI":
+        return "ai";
       case "AI-built app review":
         return "review";
       case "A talk for my group":
@@ -242,12 +245,14 @@ describe("contact flows by project type", () => {
     expect(flowKindFor("constructor")).toBe("generic");
   });
 
-  it("gives the sprint and the review their own steps, with a timeline and no note", () => {
+  it("gives the sprint, the AI start and the review their own steps, with a timeline and no note", () => {
     const sprint = contactFlowFor("Automation sprint");
     expect(sprint.nextSteps.join(" ")).toMatch(/one-page scope with a fixed price and one success metric/);
+    const ai = contactFlowFor("Starting with AI");
+    expect(ai.nextSteps.join(" ")).toMatch(/the job you’d hand off first.*you don’t need AI for this/);
     const review = contactFlowFor("AI-built app review");
     expect(review.nextSteps.join(" ")).toMatch(/30-minute walkthrough/);
-    for (const flow of [sprint, review]) {
+    for (const flow of [sprint, ai, review]) {
       expect(flow.showTimeline).toBe(true);
       expect(flow.note).toBeUndefined();
     }

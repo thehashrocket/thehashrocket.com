@@ -6,7 +6,7 @@
 // 2026-12-22: it claims how fast a reply reached him, never a customer won or hours saved, and it
 // names nobody. Don't add a client result here without a case study behind it.
 import type { FAQ } from "@/lib/locations";
-import { SPRINT_WEEKS, formatCarePrice, formatSprintPrice } from "@/lib/offers";
+import { REVIEW_TURNAROUND, SPRINT_WEEKS, careTiersText, formatReviewPrice, formatSprintPrice } from "@/lib/offers";
 
 export const START_WITH_AI_SOURCE = "start-with-ai";
 
@@ -70,6 +70,16 @@ export const startingPoints: StartingPoint[] = [
       { href: "/ai-app-review", label: "See the AI-built app review" },
     ],
   },
+  {
+    // The first step and its price are /app-rescue's: the flat review for a single app, a quote for anything
+    // else. An automation with no code of its own falls outside the review's scope, so it never gets the flat price.
+    situation: "We automated something, and it gives us wrong answers",
+    body: `Put a person back on checking it, and save a few of the wrong answers. Bring those to a 20-minute call. Before I change anything, I map what it does and what it connects to. For an app with its own code, that's the app review: a flat ${formatReviewPrice()}, with a written report within ${REVIEW_TURNAROUND}. If it runs in a workflow tool with no code of its own, I quote that step after the call. Either way, you get a price for the fix before I start it.`,
+    links: [
+      { href: "/work/automation-rescue", label: "Read how I got a failing automation working again" },
+      { href: "/app-rescue", label: "See how a rescue works" },
+    ],
+  },
 ];
 
 export const startWithAiStory =
@@ -86,7 +96,7 @@ export const startWithAiSteps = [
   `A one-page scope with a fixed price and one success metric. Sprints run ${formatSprintPrice()}.`,
   `The build takes ${SPRINT_WEEKS} weeks.`,
   "For the first two weeks it runs next to the old way, and the person who owns the job compares the two.",
-  `The care plan keeps it running after that and watches for bad or missing data: ${formatCarePrice()} a month, month to month.`,
+  `The care plan keeps it running after that and watches for bad or missing data, month to month: ${careTiersText()}.`,
 ];
 
 export const startWithAiFaqs: FAQ[] = [
@@ -107,6 +117,6 @@ export const startWithAiFaqs: FAQ[] = [
   },
   {
     question: "What does it cost to start?",
-    answer: `It starts with a 20-minute call. If the job fits, an automation sprint is ${formatSprintPrice()}, fixed before work starts. Subscriptions for any tools it uses are yours and billed to you directly. Keeping it running afterward is optional, on the care plan at ${formatCarePrice()} a month.`,
+    answer: `It starts with a 20-minute call. If the job fits, an automation sprint is ${formatSprintPrice()}, fixed before work starts. Subscriptions for any tools it uses are yours and billed to you directly. Keeping it running afterward is optional, on the care plan: ${careTiersText()}.`,
   },
 ];

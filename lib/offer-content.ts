@@ -15,6 +15,7 @@ import {
   SPRINT_MAX_SYSTEMS,
   SPRINT_PRICE_MAX,
   SPRINT_PRICE_MIN,
+  formatConnectedCarePrice,
   formatReviewPrice,
   formatUsd,
 } from "@/lib/offers";
@@ -230,7 +231,7 @@ export const careTiers: { systems: string; price: string; hours: string }[] = [
 ];
 
 /** An automation is counted by what it connects, not as one deployment (owner decision, 2026-12-23). */
-export const careSprintPrice = `a sprint that connects ${SPRINT_MAX_SYSTEMS} systems is ${formatUsd(CARE_PLAN_MAX)} a month`;
+export const careSprintPrice = `a sprint that connects 2 or ${SPRINT_MAX_SYSTEMS} systems is ${formatConnectedCarePrice()} a month`;
 
 export const carePriceLine = `A system is one site or app with one production deployment. For an automation, count the systems it connects: ${careSprintPrice}.`;
 

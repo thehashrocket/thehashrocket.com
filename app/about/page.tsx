@@ -52,8 +52,7 @@ export default function AboutPage() {
             myself. I&apos;ve built warehouse management systems handling
             $200M+ in distribution and multi-tenant platforms on Next.js and
             Postgres. I&apos;ve also run the security audits, legacy
-            migrations, and late-night incident calls that keep everything
-            else alive.
+            migrations, and incident calls that keep everything else alive.
           </p>
           <p>
             When you hire me, the person who designs your system is the same

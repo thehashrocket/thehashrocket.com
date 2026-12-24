@@ -276,7 +276,7 @@ describe("/care-plan", () => {
   });
 
   // Value: protects=an owner with an automation can see that wrong results are watched for, what the checks can't do,
-  //   and what a three-system sprint costs, on both pages; fails_when=the row or its limit goes, it promises an answer
+  //   and what a two- or three-system sprint costs, on both pages; fails_when=the row or its limit goes, it promises an answer
   //   outside office hours, or the pages give different prices; why_new=the plan only covered outages and an automation
   //   read as one system (buyer review, 2026-12-23); seam=none; no_claim=which checks a client gets
   it("covers bad or missing data and prices a sprint by the systems it connects", () => {
@@ -285,7 +285,7 @@ describe("/care-plan", () => {
     expect(row.body).toContain("checks we agree on before coverage starts");
     expect(row.body).toContain("not every possible mistake");
     expect(row.note).toBe(content.careReplyWindow);
-    const price = `a sprint that connects ${offers.SPRINT_MAX_SYSTEMS} systems is ${offers.formatUsd(offers.CARE_PLAN_MAX)} a month`;
+    const price = `a sprint that connects 2 or ${offers.SPRINT_MAX_SYSTEMS} systems is ${offers.formatUsd(offers.CARE_PLAN_MAX)} a month`;
     expect(offers.SPRINT_MAX_SYSTEMS).toBeLessThanOrEqual(offers.CARE_PLAN_MAX_SYSTEMS);
     expect(care).toContain(price);
     expect(content.careFaqs[0].answer).toContain(price);

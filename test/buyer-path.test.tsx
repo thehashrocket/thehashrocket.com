@@ -49,7 +49,9 @@ describe("/start-with-ai", () => {
     const text = container.textContent ?? "";
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     expect(text).toContain(offers.formatSprintPrice());
-    expect(text).toContain(`${offers.formatCarePrice()} a month`);
+    expect(text).toContain(`watches for bad or missing data, month to month: ${offers.careTiersText()}.`);
+    expect(startWithAiFaqs.at(-1)!.answer).toContain(offers.careTiersText());
+    expect(text).not.toContain(offers.formatCarePrice());
     const links = hrefs(container);
     expect(links).toContain("/automation-sprint");
     expect(links).toContain("/care-plan");
@@ -57,6 +59,21 @@ describe("/start-with-ai", () => {
     expect(text).not.toMatch(/undefined|NaN/);
     const faq = [...container.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent!));
     expect(faq.find((b) => b["@type"] === "FAQPage").mainEntity).toHaveLength(startWithAiFaqs.length);
+  });
+
+  // Value: protects=an owner whose automation already gives wrong answers finds a first step and a price here;
+  //   fails_when=the case, its links or its price goes, or the flat review price is offered for an automation with no
+  //   code, which the review's scope leaves out; why_new=the page only covered owners starting out, ChatGPT and
+  //   AI-built apps (buyer review, 2026-12-24); seam=next/link mocked; no_claim=what a fix costs
+  it("gives a running automation that's wrong a first step, a price and a rescue to read", () => {
+    const { container } = render(<StartWithAiPage />);
+    const row = [...container.querySelectorAll("h3")].find((h) => /gives us wrong answers/.test(h.textContent ?? ""))!.parentElement!;
+    const text = row.textContent ?? "";
+    expect(text).toContain("Bring those to a 20-minute call.");
+    expect(text).toContain(`For an app with its own code, that's the app review: a flat ${offers.formatReviewPrice()}, with a written report within ${offers.REVIEW_TURNAROUND}`);
+    expect(text).toContain("no code of its own, I quote that step after the call");
+    expect(text).toContain("a price for the fix before I start it");
+    expect(hrefs(row)).toEqual(["/work/automation-rescue", "/app-rescue"]);
   });
 
   // Value: protects=the page pairs the automation that failed with an AI job that worked, told as Jason's own product
@@ -90,7 +107,7 @@ describe.each([
     const cost = links[0].closest("dd")!.textContent!.trim();
     expect(cost).toContain(`one automation sprint: ${offers.formatSprintPrice()}`);
     expect(cost).toMatch(/starts\. Then I keep it running for /);
-    expect(cost.endsWith(`${offers.formatCarePrice()} a month, if you want it.`)).toBe(true);
+    expect(cost.endsWith(`${offers.formatConnectedCarePrice()} a month, if you want it.`)).toBe(true);
   });
 });
 
