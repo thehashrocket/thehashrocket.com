@@ -43,7 +43,80 @@ const CAMP_FIRE = "https://www.fire.ca.gov/our-impact/remembering-the-camp-fire"
 // here and not in lib/offers.ts.
 const AGENCY_SERVER_MONTHLY = formatUsd(40);
 
+const N8N_FORUM_TOPIC =
+  "https://community.n8n.io/t/multi-worker-queue-mode-on-n8n-3-6-5-how-are-you-alerting-when-1-of-2-workers-ooms-exit-137-while-healthz-and-canaries-stay-green/339657";
+// Pinned to the release the post is about, so the link keeps matching what it says.
+const N8N_QUEUE_SOURCE =
+  "https://raw.githubusercontent.com/n8n-io/n8n/n8n%403.6.5/packages/cli/src/scaling/scaling.service.ts";
+
 export const posts: Record<string, Post> = {
+  "the-error-alert-that-never-fired": {
+    slug: "the-error-alert-that-never-fired",
+    title: "The error alert that never fired",
+    date: "2026-12-24",
+    summary: "When part of an n8n setup dies mid-job, you might get an alert 94 seconds later, or none at all. Someone ran the test, and it comes down to what else went down with it.",
+    body: [
+      "Picture a new lead filling out the form on your website. An automation is supposed to add them to the CRM, text your salesperson and send a confirmation. Halfway through, the program doing that work dies. The lead is in the CRM, nobody got the text, and every status light you have is green.",
+      "How long until you find out? For one popular automation tool, the answer turned out to be either about a minute and a half, or whenever the customer calls to ask why you never got back to them. I learned that from a question on a forum.",
+      [{ text: "The setup", strong: true }],
+      "n8n is a tool for connecting the software a business already uses. Small setups run as a single program. Busier ones split up: one main process hands out the work, and two or more workers do it. If a worker dies the others keep going, which is the whole point of having more than one.",
+      [
+        "Someone on the n8n community forum, who goes by n8n-OpsAirLock, did something I wish more people did. They broke their own setup on purpose. They killed one of their two workers and watched what the monitoring said, and it said everything was fine. The health check stayed green. All five test requests went through, because the surviving worker answered them. The only sign of trouble was a batch of 20 jobs taking twice as long as usual. So they ",
+        { text: "asked how other people catch this", href: N8N_FORUM_TOPIC },
+        ".",
+      ],
+      "The checks were all telling the truth. They asked whether anything could do the work, and something could. Nobody had asked whether everyone was there.",
+      [{ text: "What happens to the job it was holding", strong: true }],
+      "Running slow for an afternoon is survivable. I was more interested in the job the worker was holding when it died, and the thread had two reasonable theories. One was that the surviving worker picks it up and runs it again from the top, which sounds helpful until a customer gets the same invoice twice. The other was that the job is lost and no alert goes out, because the worker that would have sent the alert is dead.",
+      "n8n's code is public, so I had Claude, the AI tool I use, read it. In version 3.6.5, the one they were running, neither theory looked right. A job whose worker dies doesn't get handed to another worker. And the alert doesn't come from the dead worker. It comes from the main process, which is waiting for that job to come back. When it realizes the job isn't coming, it marks it as crashed and starts your error workflow. Going by the timers in the code, that should take up to about two minutes.",
+      "There was a catch. All of it depends on the main process staying up. If that went down too, the code pointed to no alert at all.",
+      "Reading code tells you what should happen, which isn't always what does. I said in the thread that I hadn't tested any of it.",
+      [{ text: "Then somebody tested it", strong: true }],
+      "OpsAirLock went back and ran it: n8n 3.6.5 on default settings, two workers, four 25-second jobs, and a kill in the middle of the work.",
+      [
+        { text: "When only the worker died,", strong: true },
+        " its two jobs didn't run again. About 94 seconds after the kill, both were marked as crashed and the error alert fired for both.",
+      ],
+      [
+        { text: "When the main process died with it", strong: true },
+        " and came back 26 seconds later, no alert fired. The test ended at 202 seconds with n8n still listing both jobs as running. Nothing was running them.",
+      ],
+      "The second one is the one to worry about. If your whole setup lives on one server and that server goes down hard, the main process goes with it.",
+      [{ text: "Why those jobs stay stuck", strong: true }],
+      "For the technically curious: n8n does have a cleanup check for lost jobs. It runs when the main process starts, and it skips any job the queue still counts as active. Claude's best explanation is that 26 seconds after the kill, the dead jobs still looked active, so the check passed right over them. By default the next one is three hours later.",
+      "The setting is N8N_EXECUTIONS_QUEUE_RECOVERY_INTERVAL. It's in minutes, it defaults to 180, and lowering it should get those jobs marked as crashed much sooner. It won't get you an alert, though, because that cleanup doesn't start your error workflow. You'd have an accurate record that nobody's looking at.",
+      [
+        "This section comes from Claude's read of ",
+        { text: "the 3.6.5 code", href: N8N_QUEUE_SOURCE },
+        ", and nobody in the thread has tested it yet. Try a shorter interval on a copy before you trust it, and if you're on another version, check that one.",
+      ],
+      [{ text: "What I'd put in place", strong: true }],
+      "An alert that lives inside a system can't be relied on to tell you the system is down. So I'd put three checks outside n8n, watching it.",
+      [
+        { text: "A headcount.", strong: true },
+        " Every minute, a small script counts the healthy workers and pings an outside monitoring service only if they're all there. When the pings stop, that service alerts you. It also covers the whole server going dark, since a dead server can't ping anybody.",
+      ],
+      [
+        { text: "A crash watch.", strong: true },
+        " Workers are often set to restart themselves, so one can die and be back before the next headcount. If you run n8n in Docker, Docker reports the crash as it happens. Send that wherever you already read alerts.",
+      ],
+      [
+        { text: "A lost-job check.", strong: true },
+        " Look in n8n's own database for jobs newly marked as crashed, and for jobs that have been \"running\" far longer than they ever should.",
+      ],
+      "Then decide what happens to a lost job before you have one. n8n won't rerun it for you, so somebody has to choose, and rerunning is only safe if doing the work twice won't bill or email a customer twice.",
+      [{ text: "The question to ask", strong: true }],
+      [
+        "I've been on the wrong end of a quiet failure myself. My own timesheet automation once ",
+        { text: "logged 1.9 hours for an 11.6-hour day", href: "/writing/automate-the-boring-job-first" },
+        ", with no error and no alert. Loud failures get fixed, and quiet ones get believed.",
+      ],
+      "So if someone else looks after your automations, you don't need to remember any of the settings above. Ask them this: if one of these dies halfway through a job tonight, who finds out, and how? Then ask when they last killed it on purpose to check. OpsAirLock knows the answer because they did.",
+      "If nobody has a good answer, book a call and tell me what the automation does and what it would cost you to lose a job without knowing.",
+    ],
+    worksheet: false,
+    booking: true,
+  },
   "the-six-month-customer-test": {
     slug: "the-six-month-customer-test",
     title: "The six-month customer test",
