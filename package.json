@@ -19,7 +19,7 @@
     "@next/third-parties": "^16.5.3",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
-    "@sentry/nextjs": "^11.28.0",
+    "@sentry/nextjs": "^11.29.0",
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
     "@vercel/analytics": "^2.0.1",
@@ -27,9 +27,9 @@
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "resend": "^6.50.0",
-    "three": "^0.187.0",
-    "zustand": "^5.1.0"
+    "resend": "^6.50.1",
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
@@ -41,7 +41,7 @@
     "@types/node": "^24.19.5",
     "@types/react": "~19.3.4",
     "@types/react-dom": "~19.3.0",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "happy-dom": "^21.0.4",
