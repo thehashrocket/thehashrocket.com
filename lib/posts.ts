@@ -57,7 +57,7 @@ export const posts: Record<string, Post> = {
     summary: "When part of an n8n setup dies mid-job, you might get an alert 94 seconds later, or none at all. Someone ran the test, and it comes down to what else went down with it.",
     body: [
       "Picture a new lead filling out the form on your website. An automation is supposed to add them to the CRM, text your salesperson and send a confirmation. Halfway through, the program doing that work dies. The lead is in the CRM, nobody got the text, and every status light you have is green.",
-      "How long until you find out? For one popular automation tool, the answer turned out to be either about a minute and a half, or whenever the customer calls to ask why you never got back to them. I learned that from a question on a forum.",
+      "How long until you find out? For one popular automation tool, the answer turned out to be either a couple of minutes, or whenever the customer calls to ask why you never got back to them. I learned that from a question on a forum.",
       [{ text: "The setup", strong: true }],
       "n8n is a tool for connecting the software a business already uses. Small setups run as a single program. Busier ones split up: one main process hands out the work, and two or more workers do it. If a worker dies the others keep going, which is the whole point of having more than one.",
       [
@@ -84,12 +84,16 @@ export const posts: Record<string, Post> = {
       "The second one is the one to worry about. If your whole setup lives on one server and that server goes down hard, the main process goes with it.",
       [{ text: "Why those jobs stay stuck", strong: true }],
       "For the technically curious: n8n does have a cleanup check for lost jobs. It runs when the main process starts, and it skips any job the queue still counts as active. Claude's best explanation is that 26 seconds after the kill, the dead jobs still looked active, so the check passed right over them. By default the next one is three hours later.",
-      "The setting is N8N_EXECUTIONS_QUEUE_RECOVERY_INTERVAL. It's in minutes, it defaults to 180, and lowering it should get those jobs marked as crashed much sooner. It won't get you an alert, though, because that cleanup doesn't start your error workflow. You'd have an accurate record that nobody's looking at.",
       [
-        "This section comes from Claude's read of ",
+        "The setting is N8N_EXECUTIONS_QUEUE_RECOVERY_INTERVAL. It's in minutes, and it defaults to 180. From ",
         { text: "the 3.6.5 code", href: N8N_QUEUE_SOURCE },
-        ", and nobody in the thread has tested it yet. Try a shorter interval on a copy before you trust it, and if you're on another version, check that one.",
+        ", Claude expected a lower number to get those jobs marked as crashed much sooner, and still no alert, because that cleanup doesn't start your error workflow.",
       ],
+      [
+        { text: "Update: OpsAirLock has now tested that too.", strong: true },
+        " Same version, with the setting at 5, and the worker and the main process killed together again. The main process was back in 26 seconds, and both lost jobs still showed as running. About five minutes later, n8n marked them both as crashed. The error alert never fired in the seven minutes they watched.",
+      ],
+      "They also killed just the worker again, and the alert fired for both of its jobs, this time after 124 seconds. So a shorter setting cuts the wait to minutes, and you still end up with an accurate record that nobody's looking at. That's one test on one version, so try it on a copy first, and if you're on another version, check that one.",
       [{ text: "What I'd put in place", strong: true }],
       "An alert that lives inside a system can't be relied on to tell you the system is down. So I'd put three checks outside n8n, watching it.",
       [
