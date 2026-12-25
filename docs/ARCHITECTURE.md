@@ -39,7 +39,7 @@ app/layout.tsx (Server Component — metadata, fonts, JSON-LD)
 
 **Booking:** `lib/site.ts` is the only reader of `NEXT_PUBLIC_CALCOM_URL`. `BookingLink` falls back to the contact form when it is unset or unusable (`fallback="hide"` renders nothing instead). Offer-page heroes use `OfferHeroActions`, which keeps exactly one `data-testid="booking-cta"` (the hero's primary action) per page in both states. `lead="message"` puts the message link first, as on `/talks`; `messageLabel` and `bookingLabel` rename the two actions.
 
-**Geo landing pages:** Data-driven architecture via `lib/locations.ts`. Each city gets a statically generated page at `/locations/[slug]` with `dynamicParams = false`. Adding a new city is config-only: add an entry to `lib/locations.ts` and it automatically gets a page, OG image, sitemap entry, and JSON-LD structured data. Cities with `localExperience` get a career credibility block in the "Why a local engineer?" card. Cities with `sprintFirst` show the sprint price in the hero and a "Where to start" section under it.
+**Geo landing pages:** Data-driven architecture via `lib/locations.ts`. Each city gets a statically generated page at `/locations/[slug]` with `dynamicParams = false`. Adding a new city is config-only: add an entry to `lib/locations.ts` and it automatically gets a page, OG image, sitemap entry, and JSON-LD structured data. Cities with `localExperience` get a career credibility block in the "Why a local engineer?" card. Every city shows the sprint price in the hero and the same "Where to start" section under it (`WhereToStartSection`).
 
 **Career data:** `lib/experience.ts` holds typed career entries, the core stack, and domain tags. Consumed by the About page (timeline + stack and domain lists) and validated against `lib/locations.ts` slugs. The `Timeline` component uses progressive disclosure (expanded/compact/condensed tiers) with responsive behavior and scroll-reveal animations.
 
@@ -106,7 +106,7 @@ lib/
   ├── nav-input.ts      Keyboard vs pointer nav-link activation, set as `data-nav-input` on `<html>` (sessionStorage carries it across a full page load)
   ├── case-studies.ts   Shared case study data (used by homepage, work, geo pages)
   ├── experience.ts     Career data (entries, core stack, domains — used by about, timeline)
-  ├── offers.ts         Every offer number, the formatters (formatUsd, formatUsdRange, formatUsdCompact) and the pricing ladder (offerLadderParts/Text); type-only imports so client code may use it
+  ├── offers.ts         Every offer number, the formatters (formatUsd, formatUsdRange) and the pricing ladder (offerLadderParts/Text); type-only imports so client code may use it
   ├── offer-content.ts  Review, sprint, care-plan and talks page copy (server components only)
   ├── talk.ts           TALK_TITLE, the takeaways, TALK_ABSTRACT and WORKSHEET (the `public/pick-your-first-automation.pdf` link that /talks and each post share) (leaf module; tests import the exact strings)
   ├── posts.ts          /writing posts as typed data, like case-studies.ts, so the copy stays under `test/claims.test.ts` (getPost, getPostsByDate, formatPostDate, postSlugs; the sitemap and the source allow-list read it)

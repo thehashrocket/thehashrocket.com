@@ -33,8 +33,6 @@ export interface Location {
   /** The studies shown on this page, in order. Keep to the three most relevant. */
   caseStudyConnectors: CaseStudyConnector[];
   localExperience?: string;
-  /** Lead with the automation sprint: its price in the hero, then links to the sprint, care plan and AI pages. */
-  sprintFirst?: boolean;
 }
 
 export const locations: Record<string, Location> = {
@@ -128,7 +126,6 @@ export const locations: Record<string, Location> = {
       { slug: "fleet-security-audit", connector: "For when nobody can say what's running on your servers." },
     ],
     localExperience: "I've built warehouse and distribution software for pharmaceutical logistics, and spent over a year in Modesto on WMS, ERP, and CRM systems for local businesses.",
-    sprintFirst: true,
   },
   modesto: {
     slug: "modesto",

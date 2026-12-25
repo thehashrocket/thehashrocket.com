@@ -16,7 +16,6 @@ import {
   CARE_PLAN_MIN,
   REVIEW_CREDIT_DAYS,
   REVIEW_CREDIT_TEXT,
-  LOWEST_FIXED_PRICE,
   REVIEW_FRAMING,
   REVIEW_MONTHLY_CAP,
   REVIEW_PRICE,
@@ -27,7 +26,6 @@ import {
   clientCapLine,
   formatReviewPrice,
   formatUsd,
-  formatUsdCompact,
   formatUsdRange,
   indefiniteArticle,
   offerLadderParts,
@@ -50,17 +48,6 @@ describe("price formatting", () => {
     expect(formatUsdRange(3500, 5000)).toBe("$3,500–$5,000"); // pregate-literal: REVIEW_PRICE=5000 formatter input, not the review price
     expect(() => formatUsdRange(5000, 5000)).toThrow(); // pregate-literal: REVIEW_PRICE=5000 formatter input, not the review price
     expect(() => formatUsdRange(600, 300)).toThrow();
-  });
-
-  it("formats compact amounts for badges", () => {
-    expect(formatUsdCompact(3500)).toBe("$3.5K");
-    expect(formatUsdCompact(10000)).toBe("$10K");
-  });
-
-  it("puts the cheapest fixed-price offer on the city badge", () => {
-    expect([REVIEW_PRICE, SPRINT_PRICE_MIN]).toContain(LOWEST_FIXED_PRICE);
-    expect(LOWEST_FIXED_PRICE).toBeLessThanOrEqual(REVIEW_PRICE);
-    expect(LOWEST_FIXED_PRICE).toBeLessThanOrEqual(SPRINT_PRICE_MIN);
   });
 });
 
