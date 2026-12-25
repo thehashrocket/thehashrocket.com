@@ -116,7 +116,12 @@ export const posts: Record<string, Post> = {
         ", with no error and no alert. Loud failures get fixed, and quiet ones get believed.",
       ],
       "So if someone else looks after your automations, you don't need to remember any of the settings above. Ask them this: if one of these dies halfway through a job tonight, who finds out, and how? Then ask when they last killed it on purpose to check. OpsAirLock knows the answer because they did.",
-      "If nobody has a good answer, book a call and tell me what the automation does and what it would cost you to lose a job without knowing.",
+      [
+        "If nobody has a good answer, that can be my job. With my ",
+        { text: "care plan", href: "/care-plan" },
+        ", the alert comes to me. For an automation I built, that includes checks we agree on first, like whether every order made it across. If someone else built yours, it starts with a check of what you have, quoted after a call.",
+      ],
+      "So book a call and tell me what the automation does and what it would cost you to lose a job without knowing.",
     ],
     worksheet: false,
     booking: true,
