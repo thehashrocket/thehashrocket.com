@@ -26,9 +26,6 @@ export const SPRINT_WEEKS = "2–3";
 export const SPRINT_MONTHLY_CAP: number | null = 1;
 export const SPRINT_MAX_SYSTEMS = 3;
 
-/** The cheapest fixed-price way to start: the badge on city pages without `sprintFirst` shows it. */
-export const LOWEST_FIXED_PRICE = Math.min(REVIEW_PRICE, SPRINT_PRICE_MIN);
-
 /**
  * Care plan: two tiers by system count (#89). One system is CARE_PLAN_MIN a month with
  * CARE_PLAN_HOURS; two up to CARE_PLAN_MAX_SYSTEMS is CARE_PLAN_MAX with CARE_PLAN_MAX_HOURS.
@@ -59,13 +56,6 @@ const priceFormat = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
-const compactFormat = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  notation: "compact",
-  maximumFractionDigits: 1,
-});
-
 export function formatUsd(amount: number): string {
   return priceFormat.format(amount);
 }
@@ -74,11 +64,6 @@ export function formatUsd(amount: number): string {
 export function formatUsdRange(min: number, max: number): string {
   if (!(min < max)) throw new Error(`formatUsdRange: min (${min}) must be below max (${max})`);
   return `${formatUsd(min)}–${formatUsd(max)}`;
-}
-
-/** "$3.5K", "$10K". */
-export function formatUsdCompact(amount: number): string {
-  return compactFormat.format(amount);
 }
 
 export function formatReviewPrice(): string {

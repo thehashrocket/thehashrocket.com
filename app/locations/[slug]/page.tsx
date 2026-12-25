@@ -57,7 +57,7 @@ export default async function LocationPage({
       <LocationJsonLd location={location} slug={slug} />
       <FAQJsonLd faqs={location.faqs} />
       <HeroSection location={location} />
-      {location.sprintFirst && <WhereToStartSection location={location} />}
+      <WhereToStartSection location={location} />
       <ServicesSection location={location} />
       <CaseStudiesSection location={location} />
       <FAQSection key={slug} faqs={location.faqs} />

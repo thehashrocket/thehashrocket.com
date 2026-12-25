@@ -1,8 +1,8 @@
 /**
  * @vitest-environment jsdom
- * Value: protects=the Stockton page leads with the sprint price and links the sprint, care plan and AI pages in its body;
+ * Value: protects=every city page leads with the sprint price and links the sprint, care plan and AI pages in its body;
  *   fails_when=the hero goes back to the lowest price, a link drops, or a price is retyped;
- *   why_new=the page sold a "fixed-price start" and linked no offer (buyer review, 2026-12-25);
+ *   why_new=the city pages sold a "fixed-price start" and linked no offer (buyer review, 2026-12-25);
  *   seam=next/link mocked; no_claim=how the section looks
  */
 import { describe, expect, it, vi } from "vitest";
@@ -19,15 +19,12 @@ vi.mock("next/link", () => ({
 }));
 
 const { default: LocationPage } = await import("@/app/locations/[slug]/page");
+const { locationSlugs } = await import("@/lib/locations");
 const { formatCarePrice, formatSprintPrice } = await import("@/lib/offers");
 
-async function renderCity(slug: string) {
-  return render(await LocationPage({ params: Promise.resolve({ slug }) })).container;
-}
-
-describe("a sprint-first city page", () => {
+describe.each(locationSlugs)("/locations/%s", (slug) => {
   it("shows the sprint price in the hero and links the three pages in order", async () => {
-    const container = await renderCity("stockton");
+    const { container } = render(await LocationPage({ params: Promise.resolve({ slug }) }));
     const hero = container.querySelector("section")!.textContent;
     expect(hero).toContain(`${formatSprintPrice()} AUTOMATION SPRINT`);
     expect(hero).not.toContain("FIXED-PRICE START");
@@ -39,11 +36,5 @@ describe("a sprint-first city page", () => {
     ]);
     expect(start.textContent).toContain(formatSprintPrice());
     expect(start.textContent).toContain(`${formatCarePrice()} a month`);
-  });
-
-  it("leaves the other cities as they are", async () => {
-    const container = await renderCity("sacramento");
-    expect(container.querySelector("section")!.textContent).toContain("FIXED-PRICE START");
-    expect(container.querySelector('[data-testid="where-to-start"]')).toBeNull();
   });
 });
