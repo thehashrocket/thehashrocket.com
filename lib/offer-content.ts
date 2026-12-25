@@ -169,9 +169,9 @@ export const sprintFaqs: FAQ[] = [
       "Half to start, and half on the day it goes live. The price is fixed in the one-page scope, so you know both amounts before work starts. The 14 days of free fixes still apply after you've paid the second half.",
   },
   {
-    question: "Who owns the code, and what if you're away?",
+    question: "Who owns the code and the logins, and what if you're away?",
     answer:
-      "You own the code. If I'm away, or you'd rather work with someone else later, any developer can pick it up. Third-party subscriptions are yours too, billed to you directly.",
+      "You own the code. The accounts it runs on are in your name, billed to you directly, and you keep the main login. If I'm away, or you'd rather work with someone else later, any developer can pick it up.",
   },
   {
     question: "Do I need custom automation at all?",
@@ -197,9 +197,9 @@ export interface CareCoverage {
   note?: string;
 }
 
-/** Office hours for the reply promise, shared by the two coverage rows that promise to get back to you. */
+/** Office hours for the reply promise and its one exception, shared by the two coverage rows that promise to get back to you. */
 export const careReplyWindow =
-  `${OFFICE_HOURS}. After hours, you hear from me the next business morning.`;
+  `${OFFICE_HOURS}. After hours, you hear from me the next business morning. The exception is a planned day off, and I tell you about those ahead of time.`;
 
 export const careCoverage: CareCoverage[] = [
   {
@@ -303,9 +303,9 @@ export const careFaqs: FAQ[] = [
       "Extra time is quoted before I start it, so nothing shows up on an invoice you didn't agree to. Routine and security updates don't count toward your hours.",
   },
   {
-    question: "Who owns the code, and what if you're away?",
+    question: "Who owns the code and the logins, and what if you're away?",
     answer:
-      "You own the code, and the care plan doesn't change that. If I'm away, or you decide to stop the plan, any developer can pick it up.",
+      "You own the code, and the care plan doesn't change that. The accounts are in your name, and you keep the main login. I tell you about planned days off ahead of time. If I'm away, or you decide to stop the plan, any developer can pick it up.",
   },
   {
     question: "Can you look after something someone else built?",

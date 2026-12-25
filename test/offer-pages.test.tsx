@@ -248,7 +248,7 @@ describe("/automation-sprint", () => {
 
 // Value: protects=both pages tell a buyer they own the code and what happens if Jason is away; fails_when=either page
 //   drops the answer or hints at a backup person he doesn't have; why_new=the scorecard asks owners this and neither
-//   page answered it (buyer review, 2026-12-25); seam=none; no_claim=how the code is handed over
+//   page answered it (buyer review, 2026-12-25); seam=none; no_claim=how the code and logins are handed over
 describe.each([
   ["/automation-sprint", SprintPage],
   ["/care-plan", CarePage],
@@ -259,7 +259,20 @@ describe.each([
     expect(answer).toMatch(/^You own the code/);
     expect(answer).toMatch(/If I'm away, .*any developer can pick it up/);
     expect(answer).not.toMatch(/backup|partner|colleague|my team/i);
+    expect(answer).toMatch(/accounts .*in your name/);
+    expect(answer).toContain("you keep the main login");
   });
+});
+
+// Value: protects=the same-business-day reply names its exception wherever its hours are given, and in the FAQ;
+//   fails_when=the exception drops out, or it promises notice of a sick day; why_new=the promise had no exception for
+//   time off (owner decision, 2026-12-25); seam=none; no_claim=how clients are told
+it("/care-plan says planned days off are the exception to the reply, told ahead of time", () => {
+  expect(content.careReplyWindow).toContain("The exception is a planned day off, and I tell you about those ahead of time.");
+  const { container, text } = renderPage(CarePage);
+  expect(text.split(content.careReplyWindow)).toHaveLength(3);
+  const faq = jsonLd(container).find((b) => b["@type"] === "FAQPage");
+  expect(JSON.stringify(faq)).toContain("I tell you about planned days off ahead of time.");
 });
 
 // Value: protects=/care-plan renders its range, hours, coverage, terms and cap from lib/offers and lib/offer-content,
