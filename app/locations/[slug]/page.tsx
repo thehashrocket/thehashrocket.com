@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getLocation, getAllLocations, locationSlugs } from "@/lib/locations";
 import { LocationJsonLd, FAQJsonLd } from "@/components/layout/LocationJsonLd";
 import { HeroSection } from "@/components/ui/geo/HeroSection";
+import { WhereToStartSection } from "@/components/ui/geo/WhereToStartSection";
 import { ServicesSection } from "@/components/ui/geo/ServicesSection";
 import { CaseStudiesSection } from "@/components/ui/geo/CaseStudiesSection";
 import { FAQSection } from "@/components/ui/geo/FAQSection";
@@ -56,6 +57,7 @@ export default async function LocationPage({
       <LocationJsonLd location={location} slug={slug} />
       <FAQJsonLd faqs={location.faqs} />
       <HeroSection location={location} />
+      {location.sprintFirst && <WhereToStartSection location={location} />}
       <ServicesSection location={location} />
       <CaseStudiesSection location={location} />
       <FAQSection key={slug} faqs={location.faqs} />

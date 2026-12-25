@@ -79,6 +79,18 @@ describe("/ai-app-review", () => {
     expect(JSON.stringify(faq.mainEntity)).toContain(offers.REVIEW_CREDIT_TEXT);
   });
 
+  // Value: protects=the review page says when the fee is due, in the scope and as a question, and that all of it is credited;
+  //   fails_when=either place drops half of the schedule, or the two amounts stop adding up to the fee;
+  //   why_new=the page never said when to pay (buyer review, 2026-12-25); seam=none; no_claim=how he invoices
+  it("says half is due to start and half when the report is delivered", () => {
+    const { container, text } = renderPage(ReviewPage);
+    expect(text).toContain("You pay half the fee to start and half when I deliver the report.");
+    const faq = jsonLd(container).find((b) => b["@type"] === "FAQPage");
+    const answer = faq.mainEntity.find((q: { name: string }) => /When do I pay/.test(q.name)).acceptedAnswer.text;
+    expect(answer).toContain(`Half to start, and half when I deliver the report: ${offers.formatUsd(offers.REVIEW_PRICE / 2)} each time.`);
+    expect(answer).toContain("both halves count toward the credit");
+  });
+
   // Value: protects=setting REVIEW_MONTHLY_CAP to null hides the capacity line instead of printing "null reviews";
   //   fails_when=the null gate is dropped or changed to a truthy check that still renders the sentence;
   //   why_new=the test above only runs with the shipped cap of 3, so the null branch never renders;
@@ -231,6 +243,22 @@ describe("/automation-sprint", () => {
     const faq = blocks.find((b) => b["@type"] === "FAQPage");
     expect(faq.mainEntity).toHaveLength(content.sprintFaqs.length);
     expect(container.querySelector('[data-testid="current-scene"]')).toBeNull();
+  });
+});
+
+// Value: protects=both pages tell a buyer they own the code and what happens if Jason is away; fails_when=either page
+//   drops the answer or hints at a backup person he doesn't have; why_new=the scorecard asks owners this and neither
+//   page answered it (buyer review, 2026-12-25); seam=none; no_claim=how the code is handed over
+describe.each([
+  ["/automation-sprint", SprintPage],
+  ["/care-plan", CarePage],
+])("%s code ownership", (_path, Page) => {
+  it("says the client owns the code and any developer can pick it up", () => {
+    const faq = jsonLd(renderPage(Page).container).find((b) => b["@type"] === "FAQPage");
+    const answer = faq.mainEntity.find((q: { name: string }) => /Who owns the code/.test(q.name)).acceptedAnswer.text;
+    expect(answer).toMatch(/^You own the code/);
+    expect(answer).toMatch(/If I'm away, .*any developer can pick it up/);
+    expect(answer).not.toMatch(/backup|partner|colleague|my team/i);
   });
 });
 

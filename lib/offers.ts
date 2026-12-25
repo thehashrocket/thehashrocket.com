@@ -26,7 +26,7 @@ export const SPRINT_WEEKS = "2–3";
 export const SPRINT_MONTHLY_CAP: number | null = 1;
 export const SPRINT_MAX_SYSTEMS = 3;
 
-/** The cheapest fixed-price way to start: the city-page badge shows it. */
+/** The cheapest fixed-price way to start: the badge on city pages without `sprintFirst` shows it. */
 export const LOWEST_FIXED_PRICE = Math.min(REVIEW_PRICE, SPRINT_PRICE_MIN);
 
 /**

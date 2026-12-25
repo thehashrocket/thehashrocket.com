@@ -11,6 +11,7 @@ import {
   REVIEW_CREDIT_DAYS,
   REVIEW_CREDIT_TEXT,
   REVIEW_MAX_INTEGRATIONS,
+  REVIEW_PRICE,
   REVIEW_TURNAROUND,
   SPRINT_MAX_SYSTEMS,
   SPRINT_PRICE_MAX,
@@ -61,6 +62,7 @@ export const reviewScope = [
   `One codebase, one production deployment, one database, a single tenant, and up to ${REVIEW_MAX_INTEGRATIONS} third-party integrations. Anything larger gets a quote instead.`,
   "What I need from you: read access to the repository, read access to the hosting console, and a 30-minute walkthrough.",
   "The turnaround starts on the agreed start date, once access works and the walkthrough is done. Incomplete access delays the start.",
+  "You pay half the fee to start and half when I deliver the report.",
   "Anything urgent, like a live exposed secret or open admin access, is reported the same day I find it.",
   "Anything the access doesn't reach is listed in the report as not verified.",
 ];
@@ -75,6 +77,10 @@ export const reviewFaqs: FAQ[] = [
     question: "Is this a security audit or a penetration test?",
     answer:
       "It's a code and configuration review. Automated scanning is included, but the value is a senior engineer reading the code and telling you what matters. It doesn't replace a penetration test if your industry requires one.",
+  },
+  {
+    question: "When do I pay for the review?",
+    answer: `Half to start, and half when I deliver the report: ${formatUsd(REVIEW_PRICE / 2)} each time. If you go on to a fix or an automation sprint, both halves count toward the credit.`,
   },
   {
     question: "What happens after the review?",
@@ -161,6 +167,11 @@ export const sprintFaqs: FAQ[] = [
     question: "When do I pay for a sprint?",
     answer:
       "Half to start, and half on the day it goes live. The price is fixed in the one-page scope, so you know both amounts before work starts. The 14 days of free fixes still apply after you've paid the second half.",
+  },
+  {
+    question: "Who owns the code, and what if you're away?",
+    answer:
+      "You own the code. If I'm away, or you'd rather work with someone else later, any developer can pick it up. Third-party subscriptions are yours too, billed to you directly.",
   },
   {
     question: "Do I need custom automation at all?",
@@ -290,6 +301,11 @@ export const careFaqs: FAQ[] = [
     question: "What if I need more than my included hours in a month?",
     answer:
       "Extra time is quoted before I start it, so nothing shows up on an invoice you didn't agree to. Routine and security updates don't count toward your hours.",
+  },
+  {
+    question: "Who owns the code, and what if you're away?",
+    answer:
+      "You own the code, and the care plan doesn't change that. If I'm away, or you decide to stop the plan, any developer can pick it up.",
   },
   {
     question: "Can you look after something someone else built?",
