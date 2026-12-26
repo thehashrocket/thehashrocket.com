@@ -6,6 +6,7 @@ import { AtlasCard } from "@/components/ui/AtlasCard";
 import { BookingLink, primaryButton, secondaryButton } from "@/components/ui/BookingLink";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { FocusOnHash } from "@/components/ui/FocusOnHash";
+import { Quote } from "@/components/ui/Quote";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { accentLink, eyebrow, inlineLink, sectionHeading } from "@/components/ui/styles";
 import { getCaseStudySummaries } from "@/lib/case-studies";
@@ -18,6 +19,7 @@ import {
   formatSprintPrice,
   offerLadderParts,
 } from "@/lib/offers";
+import { socialMediaQuote } from "@/lib/quotes";
 import { SITE_TITLE } from "@/lib/site";
 import { WORKSHEET } from "@/lib/talk";
 
@@ -250,6 +252,8 @@ export default function Home() {
                 </div>
               </li>
             </ol>
+
+            <Quote quote={socialMediaQuote} className="mt-16" />
 
             <div className="mt-16 flex flex-col">
               {sideDoors.map((door) => (

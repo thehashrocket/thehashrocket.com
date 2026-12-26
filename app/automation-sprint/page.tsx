@@ -7,6 +7,7 @@ import { ClosingCta } from "@/components/ui/ClosingCta";
 import { DimCanvasBelow } from "@/components/ui/DimCanvasBelow";
 import { OfferHeroActions } from "@/components/ui/OfferHeroActions";
 import { NumberedSteps } from "@/components/ui/NumberedSteps";
+import { Quote } from "@/components/ui/Quote";
 import {
   accentLink,
   eyebrow,
@@ -42,6 +43,7 @@ import {
   formatCarePrice,
   formatSprintPrice,
 } from "@/lib/offers";
+import { confidenceQuote } from "@/lib/quotes";
 
 const SOURCE = "automation-sprint";
 const PAGE_URL = "https://www.jasonshultz.com/automation-sprint";
@@ -166,6 +168,9 @@ export default function AutomationSprintPage() {
               {sprintExclusion}
             </p>
           </div>
+        </div>
+        <div className="mx-auto mt-16 max-w-[1280px]">
+          <Quote quote={confidenceQuote} />
         </div>
       </section>
 
