@@ -40,7 +40,7 @@ export const careerEntries: CareerEntry[] = [
       "Led digital transformation for local businesses transitioning from manual to automated workflows",
       "Built WMS, ERP, and CRM systems for companies undergoing operational modernization",
     ],
-    technologies: ["Ruby on Rails", "React", "PostgreSQL", "Redis", "Docker"],
+    technologies: ["Ruby on Rails", "React", "Vue.js", "PostgreSQL", "Redis", "Docker"],
   },
   {
     description: "Pharmaceutical distribution and logistics",
