@@ -3,6 +3,7 @@
 // on lib/offers.ts so this copy stays out of client bundles.
 import type { FAQ } from "@/lib/locations";
 import {
+  BUILD_PRICE_FLOOR,
   CARE_PLAN_HOURS,
   CARE_PLAN_MAX,
   CARE_PLAN_MAX_HOURS,
@@ -122,9 +123,14 @@ export const sprintExamples: SprintExample[] = [
 ];
 
 /** Three pages about one kind of sprint each, linked from the homepage's sprint card and the sprint page. */
-export const sprintStartingPoints: { href: string; label: string }[] = [
+export const sprintStartingPoints: { href: string; label: string; note?: string }[] = [
   { href: "/quickbooks-integration", label: "Orders and invoices someone retypes into QuickBooks" },
-  { href: "/spreadsheet-replacement", label: "The spreadsheet only one person understands" },
+  {
+    href: "/spreadsheet-replacement",
+    label: "The spreadsheet only one person understands",
+    // The sprint price doesn't buy a replacement: spreadsheetPaths (lib/spreadsheet-replacement.ts) says the same.
+    note: `A sprint automates around it, so nobody copies data in or out by hand. Replacing it with a full system is quoted after a call, and larger builds start at ${formatUsd(BUILD_PRICE_FLOOR)}.`,
+  },
   { href: "/print-shops", label: "Paper job tickets in a print shop" },
 ];
 
@@ -187,7 +193,7 @@ export const sprintFaqs: FAQ[] = [
 
 // --- Care plan -----------------------------------------------------------------
 // The coverage rows are service promises. The owner confirmed all but "Bad or missing data" on 2026-11-15 (#89); that row
-// came from the 2026-12-23 buyer review. Changing one is an owner decision.
+// came from the 2026-12-23 buyer review and has covered automations he fixed since 2026-12-26 (owner decision). Changing one is an owner decision.
 // Routine and security updates are part of the base price and never use the included hours (#89, 2026-11-15).
 
 export interface CareCoverage {
@@ -208,7 +214,7 @@ export const careCoverage: CareCoverage[] = [
   },
   {
     title: "Bad or missing data",
-    body: "An automation can run on time and still get it wrong. For one I built, monitoring also runs checks we agree on before coverage starts, like whether every order made it across. When a check fails, the alert comes to me and I tell you what it found. The checks catch what we agreed to look for, not every possible mistake.",
+    body: "An automation can run on time and still get it wrong. For one I built or fixed, monitoring also runs checks we agree on before coverage starts, like whether every order made it across. When a check fails, the alert comes to me and I tell you what it found. The checks catch what we agreed to look for, not every possible mistake.",
     note: careReplyWindow,
   },
   {

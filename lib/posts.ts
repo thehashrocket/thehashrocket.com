@@ -119,7 +119,7 @@ export const posts: Record<string, Post> = {
       [
         "If nobody has a good answer, that can be my job. With my ",
         { text: "care plan", href: "/care-plan" },
-        ", the alert comes to me. For an automation I built, that includes checks we agree on first, like whether every order made it across. If someone else built yours, it starts with a check of what you have, quoted after a call.",
+        ", the alert comes to me. For an automation I built or fixed, that includes checks we agree on first, like whether every order made it across. If someone else built yours, it starts with a check of what you have, quoted after a call.",
       ],
       "So book a call and tell me what the automation does and what it would cost you to lose a job without knowing.",
     ],

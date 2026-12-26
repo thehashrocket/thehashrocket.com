@@ -13,6 +13,7 @@ import type { AnchorHTMLAttributes } from "react";
 
 const { trackEvent } = vi.hoisted(() => ({ trackEvent: vi.fn() }));
 vi.mock("@/lib/analytics", () => ({ trackEvent }));
+vi.mock("@/components/ui/CaseStudyScroll", () => ({ CaseStudyScroll: () => null }));
 vi.mock("@/lib/actions", () => ({ submitScorecard: vi.fn() }));
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
@@ -27,6 +28,7 @@ const AfterTheTalkPage = (await import("@/app/next/page")).default;
 const QuickbooksPage = (await import("@/app/quickbooks-integration/page")).default;
 const SpreadsheetPage = (await import("@/app/spreadsheet-replacement/page")).default;
 const TalksPage = (await import("@/app/talks/page")).default;
+const CaseStudyPage = (await import("@/app/work/[slug]/page")).default;
 const { Scorecard } = await import("@/components/ui/Scorecard");
 const { caseStudies, caseStudySlugs } = await import("@/lib/case-studies");
 const offers = await import("@/lib/offers");
@@ -108,6 +110,28 @@ describe.each([
     expect(cost).toContain(`one automation sprint: ${offers.formatSprintPrice()}`);
     expect(cost).toMatch(/starts\. Then I keep it running for /);
     expect(cost.endsWith(`${offers.formatConnectedCarePrice()} a month, if you want it.`)).toBe(true);
+  });
+});
+
+// Value: protects=the three case studies closest to a sprint end with the sprint and the care plan, priced from lib/offers;
+//   fails_when=either link drops out, a price is retyped, or the line spreads to a study it wasn't written for;
+//   why_new=they linked both offers only in the footer (buyer review, 2026-12-26); seam=next/link and the scroll
+//   narrative mocked; no_claim=layout
+describe("case study endings", () => {
+  const withLine = ["pharma-wms", "print-portal", "automation-rescue"];
+
+  it.each(caseStudySlugs)("%s", async (slug) => {
+    const { container } = render(await CaseStudyPage({ params: Promise.resolve({ slug }) }));
+    const line = container.querySelector('[data-testid="start-smaller"]');
+    if (!withLine.includes(slug)) {
+      expect(line).toBeNull();
+      return;
+    }
+    expect(hrefs(line!)).toEqual(["/automation-sprint", "/care-plan"]);
+    expect(line!.textContent).toContain(offers.formatSprintPrice());
+    expect(line!.textContent).toContain(`${offers.formatCarePrice()} a month, if you want it.`);
+    fireEvent.click(line!.querySelector("a")!);
+    expect(trackEvent).toHaveBeenLastCalledWith("offer_click", { route: "/automation-sprint", placement: `work-${slug}` });
   });
 });
 
