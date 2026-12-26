@@ -36,8 +36,6 @@ const ANNABEL =
   "“He helped me coordinate my social media, so that with one posting from my phone I am reaching out to numerous media outlets. This has saved me time and made me money.”Annabel S., a client from my earlier web work. Written in 2011.";
 const BRAD =
   "“Jason doesn't exaggerate his capabilities which has given me the confidence to choose him for a project and move on without revisiting the issue.”Brad G., a client from my earlier web work. Written in 2006.";
-const CORY =
-  "“The group feedback regarding his code was always very positive, and while he's fantastic for big projects, he's not ‘too good’ for small ones.”Cory R., CEO of an education software company when I worked there. Written in 2016.";
 const SEAN =
   "“In my short time working with Jason, he designed a ReactJS application to replace one of our larger legacy Ruby apps, learned GraphQL, and published an iOS application to the App Store.”Sean J., a former teammate. Written in 2016.";
 
@@ -55,7 +53,7 @@ describe("quotes", () => {
   it.each([
     ["the homepage", <Home key="home" />, [ANNABEL]],
     ["the sprint page", <SprintPage key="sprint" />, [BRAD]],
-    ["the About page", <AboutPage key="about" />, [CORY, SEAN]],
+    ["the About page", <AboutPage key="about" />, [SEAN]],
   ])("shows each one word for word with its credit on %s", (_name, page, expected) => {
     const { container, quotes } = quotesOn(page);
     expect(quotes).toEqual(expected);
