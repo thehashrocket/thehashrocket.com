@@ -80,7 +80,7 @@ export const careerEntries: CareerEntry[] = [
       "Developed features for a learning management platform serving thousands of educators",
       "Built real-time collaboration tools and assessment engines",
     ],
-    technologies: ["Ruby on Rails", "Vue.js", "PostgreSQL", "ElasticSearch"],
+    technologies: ["Ruby on Rails", "React", "MySQL", "ElasticSearch"],
   },
   {
     description: "Web development and consulting",
