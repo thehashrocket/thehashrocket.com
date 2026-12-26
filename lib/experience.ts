@@ -5,6 +5,8 @@ export interface CareerEntry {
   endYear: number | null;
   location: string;
   locationSlug?: string;
+  /** One owner-approved sentence, shown at every size. Highlights show only on the two newest jobs. */
+  summary?: string;
   highlights: string[];
   technologies: string[];
 }
@@ -46,6 +48,8 @@ export const careerEntries: CareerEntry[] = [
     startYear: 2018,
     endYear: 2020,
     location: "Saint George, UT",
+    summary:
+      "Led development of the system connecting a distributor's warehouse apps to its online store, including UPS labels, stored and scheduled payments, and real-time reports for executives.",
     highlights: [
       "Built a warehouse management system handling $200M+ in annual pharmaceutical distribution",
       "Designed barcode-driven workflows and real-time inventory tracking across 4 facilities",
@@ -59,6 +63,8 @@ export const careerEntries: CareerEntry[] = [
     startYear: 2016,
     endYear: 2018,
     location: "Salt Lake City, UT",
+    summary:
+      "Built a CRM that sales staff used for orders, change orders and freight quotes, and an API that connected its two separate databases.",
     highlights: [],
     technologies: ["PHP", "Ruby on Rails", "Angular", "MySQL"],
   },
