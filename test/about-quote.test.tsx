@@ -29,7 +29,7 @@ const AboutPage = (await import("@/app/about/page")).default;
 afterEach(cleanup);
 
 const CORY =
-  "“…while he's fantastic for big projects, he's not ‘too good’ for small ones.”Cory R., CEO of an education software company when I worked there. Written in 2016.";
+  "“The group feedback regarding his code was always very positive, and while he's fantastic for big projects, he's not ‘too good’ for small ones.”Cory R., CEO of an education software company when I worked there. Written in 2016.";
 
 describe("About page quote", () => {
   it("shows word for word with its credit", () => {
