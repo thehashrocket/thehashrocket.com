@@ -43,7 +43,7 @@ The portfolio showcases eight projects (order matches `lib/case-studies.ts`):
 
 The `/lab` page lists side projects from `lib/side-projects.ts`.
 
-**Claims rule:** only publish a claim the owner can defend on a sales call. Cut anything without a case study behind it, and don't name institutions Jason hasn't worked with. `test/claims.test.ts` fails on known-bad claims, but it cannot tell whether a number is true.
+**Claims rule:** only publish a claim the owner can defend on a sales call. Cut anything without a case study behind it, and don't name institutions Jason hasn't worked with. `test/claims.test.ts` fails on known-bad claims, but it cannot tell whether a number is true. Job places and titles in `lib/experience.ts` match Jason's LinkedIn (owner decision, 2026-12-26), and a city page never says he did a job in a city where he didn't.
 
 **Confidentiality rule:** never name clients or employers in case studies, timeline, copy, or images, including screenshots and logos in photos. Describe them generically ("a print company", "an agency"). Avoid incident details that would embarrass a client or employer.
 
