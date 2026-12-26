@@ -70,6 +70,17 @@ describe("homepage Services path", () => {
     expect(item).toContain(`larger builds start at ${offers.formatUsd(offers.BUILD_PRICE_FLOOR)}`);
   });
 
+  // Value: protects=a print shop owner sees that the sprint price connects tools and doesn't buy a portal; fails_when=the
+  //   note leaves the sprint card or the build price is retyped; why_new=same gap as the spreadsheet link (2026-12-26);
+  //   seam=none; no_claim=layout
+  it("says the sprint connects a print shop's tools and a full portal costs more", () => {
+    const { getByTestId } = render(<Home />);
+    const link = getByTestId("offer-path").querySelector('a[href="/print-shops"]')!;
+    const item = link.closest("li")!.textContent ?? "";
+    expect(item).toContain("A sprint can connect two tools you already run");
+    expect(item).toContain(`a larger build, and those start at ${offers.formatUsd(offers.BUILD_PRICE_FLOOR)}`);
+  });
+
   it("links every offer page except /talks, which is for organizers", () => {
     const { getByTestId } = render(<Home />);
     const hrefs = hrefsIn(getByTestId("service-choices"));
