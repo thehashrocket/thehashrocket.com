@@ -6,6 +6,7 @@ import { FAQSection } from "@/components/ui/geo/FAQSection";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { DimCanvasBelow } from "@/components/ui/DimCanvasBelow";
 import { OfferHeroActions } from "@/components/ui/OfferHeroActions";
+import { Quote } from "@/components/ui/Quote";
 import {
   accentLink,
   eyebrow,
@@ -34,6 +35,7 @@ import {
   formatCareHours,
   formatCarePrice,
 } from "@/lib/offers";
+import { repeatClientQuote } from "@/lib/quotes";
 
 const SOURCE = "care-plan";
 const PAGE_URL = "https://www.jasonshultz.com/care-plan";
@@ -116,6 +118,7 @@ export default function CarePlanPage() {
             ))}
           </dl>
           <p className={`mt-6 ${heroFact}`}>{carePriceLine}</p>
+          <Quote quote={repeatClientQuote} className="mt-16" />
         </div>
       </section>
 
