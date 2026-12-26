@@ -60,7 +60,7 @@ export const careerEntries: CareerEntry[] = [
     endYear: 2018,
     location: "Salt Lake City, UT",
     highlights: [],
-    technologies: ["Ruby on Rails", "Angular", "PostgreSQL", "GraphQL"],
+    technologies: ["PHP", "Ruby on Rails", "Angular", "MySQL"],
   },
   {
     description: "EdTech SaaS platform",
