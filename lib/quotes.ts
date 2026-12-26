@@ -16,6 +16,24 @@ export interface Quote {
   client: boolean;
 }
 
+/** Homepage, under the two offers. */
+export const socialMediaQuote: Quote = {
+  text: "He helped me coordinate my social media, so that with one posting from my phone I am reaching out to numerous media outlets. This has saved me time and made me money.",
+  name: "Annabel S.",
+  who: "a client from my earlier web work",
+  year: 2011,
+  client: true,
+};
+
+/** /automation-sprint, under the terms. */
+export const confidenceQuote: Quote = {
+  text: "Jason doesn't exaggerate his capabilities which has given me the confidence to choose him for a project and move on without revisiting the issue.",
+  name: "Brad G.",
+  who: "a client from my earlier web work",
+  year: 2006,
+  client: true,
+};
+
 /** /about: people Jason worked with in a job, not clients. */
 export const coworkerQuotes: Quote[] = [
   {
