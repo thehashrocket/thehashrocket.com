@@ -223,6 +223,11 @@ export default function Home() {
                         <TrackedLink href={point.href} placement="home-services" className={accentLink}>
                           {point.label} →
                         </TrackedLink>
+                        {point.note && (
+                          <p className="max-w-[640px] text-sm leading-relaxed text-[var(--text-secondary)] md:mb-2">
+                            {point.note}
+                          </p>
+                        )}
                       </li>
                     ))}
                   </ul>

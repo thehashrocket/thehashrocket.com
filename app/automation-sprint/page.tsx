@@ -126,6 +126,11 @@ export default function AutomationSprintPage() {
                 <Link href={point.href} className={accentLink}>
                   {point.label} →
                 </Link>
+                {point.note && (
+                  <p className="max-w-[640px] text-sm leading-relaxed text-[var(--text-secondary)] md:mb-2">
+                    {point.note}
+                  </p>
+                )}
               </li>
             ))}
           </ul>
@@ -179,7 +184,7 @@ export default function AutomationSprintPage() {
             data, using checks we agree on first.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">
-            Because I built it, there&apos;s no onboarding check, and coverage can start the day it&apos;s handed off.
+            Because I built or fixed it, there&apos;s no onboarding check, and coverage can start the day it&apos;s handed off.
           </p>
           <Link href="/care-plan" className={`mt-4 ${accentLink}`}>
             See the care plan →

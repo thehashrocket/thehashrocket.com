@@ -27,7 +27,7 @@ const OFFER_LINES: Record<(typeof OFFER_ROUTES)[number], string> = {
   "/quickbooks-integration": `QuickBooks integration: orders and invoices sent to QuickBooks automatically. Usually one automation sprint, ${formatSprintPrice()}.`,
   "/spreadsheet-replacement": `Spreadsheet replacement: a plain answer on whether to keep a business-critical spreadsheet, automate around it, buy software or build a system.`,
   "/print-shops": `Software for print shops: a production portal from quote to QuickBooks, scoped to the shop.`,
-  "/care-plan": `Care plan: monitoring, checks for bad or missing data in automations I built, backups, updates and a same-business-day reply when something breaks (planned days off are the exception, and clients hear about those ahead of time), ${formatCarePrice()} a month.`,
+  "/care-plan": `Care plan: monitoring, checks for bad or missing data in automations I built or fixed, backups, updates and a same-business-day reply when something breaks (planned days off are the exception, and clients hear about those ahead of time), ${formatCarePrice()} a month.`,
   "/talks": `Free talk: ${TALK_MINUTES_MIN}–${TALK_MINUTES_MAX} minutes for chambers of commerce, SBDCs and business groups.`,
 };
 

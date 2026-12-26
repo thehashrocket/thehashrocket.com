@@ -5,9 +5,11 @@ import { ArchitectureDiagram } from "@/components/ui/ArchitectureDiagram";
 import { CaseStudyScroll } from "@/components/ui/CaseStudyScroll";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { SceneSync } from "@/components/ui/SceneSync";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import { inlineLink } from "@/components/ui/styles";
 import { caseStudies, caseStudySlugs } from "@/lib/case-studies";
 import { getAllLocations } from "@/lib/locations";
+import { formatCarePrice, formatSprintPrice } from "@/lib/offers";
 
 const studies = caseStudies;
 
@@ -153,6 +155,20 @@ export default async function CaseStudyPage({
           body={study.cta.body}
           source={`work-${slug}`}
         />
+
+        {study.startSmaller && (
+          <p data-testid="start-smaller" className="mt-8 max-w-xl leading-relaxed text-[var(--text-secondary)]">
+            You don&apos;t have to start this big. An{" "}
+            <TrackedLink href="/automation-sprint" placement={`work-${slug}`} className={inlineLink}>
+              automation sprint
+            </TrackedLink>{" "}
+            takes on one process for {formatSprintPrice()}, and{" "}
+            <TrackedLink href="/care-plan" placement={`work-${slug}`} className={inlineLink}>
+              the care plan
+            </TrackedLink>{" "}
+            keeps it running after that for {formatCarePrice()} a month, if you want it.
+          </p>
+        )}
 
         {study.relatedLanding && (
           <Link
