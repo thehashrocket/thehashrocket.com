@@ -22,6 +22,9 @@ vi.mock("@/components/ui/BookingAnchor", () => ({
   BookingAnchor: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>,
 }));
 
+// The career timeline needs browser observers jsdom lacks, and has its own test.
+vi.mock("@/components/ui/Timeline", () => ({ Timeline: () => null }));
+
 const Home = (await import("@/app/page")).default;
 const SprintPage = (await import("@/app/automation-sprint/page")).default;
 const AboutPage = (await import("@/app/about/page")).default;
