@@ -55,6 +55,16 @@ export const careerEntries: CareerEntry[] = [
     technologies: ["Ruby on Rails", "React", "PostgreSQL", "Redis", "AWS"],
   },
   {
+    description: "Full-stack web application development",
+    role: "Software Engineer",
+    startYear: 2016,
+    endYear: 2018,
+    location: "Sacramento, CA",
+    locationSlug: "sacramento",
+    highlights: [],
+    technologies: ["Ruby on Rails", "Angular", "PostgreSQL", "GraphQL"],
+  },
+  {
     description: "EdTech SaaS platform",
     role: "Software Engineer",
     startYear: 2014,
@@ -65,16 +75,6 @@ export const careerEntries: CareerEntry[] = [
       "Built real-time collaboration tools and assessment engines",
     ],
     technologies: ["Ruby on Rails", "Vue.js", "PostgreSQL", "ElasticSearch"],
-  },
-  {
-    description: "Full-stack web application development",
-    role: "Software Engineer",
-    startYear: 2014,
-    endYear: 2016,
-    location: "Sacramento, CA",
-    locationSlug: "sacramento",
-    highlights: [],
-    technologies: ["Ruby on Rails", "Angular", "PostgreSQL", "GraphQL"],
   },
   {
     description: "Web development and consulting",
