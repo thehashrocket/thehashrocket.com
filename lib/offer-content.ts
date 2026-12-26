@@ -131,7 +131,12 @@ export const sprintStartingPoints: { href: string; label: string; note?: string 
     // The sprint price doesn't buy a replacement: spreadsheetPaths (lib/spreadsheet-replacement.ts) says the same.
     note: `A sprint automates around it, so nobody copies data in or out by hand. Replacing it with a full system is quoted after a call, and larger builds start at ${formatUsd(BUILD_PRICE_FLOOR)}.`,
   },
-  { href: "/print-shops", label: "Paper job tickets in a print shop" },
+  {
+    href: "/print-shops",
+    label: "Paper job tickets in a print shop",
+    // Same reason as the spreadsheet: /print-shops only offers the sprint for connecting two tools a shop already runs.
+    note: `A sprint can connect two tools you already run, so nobody retypes the same job between them. A full portal that replaces the tickets is a larger build, and those start at ${formatUsd(BUILD_PRICE_FLOOR)}.`,
+  },
 ];
 
 export const sprintTooBig = "Bigger than one sprint? I'll tell you on the call and quote it separately.";
