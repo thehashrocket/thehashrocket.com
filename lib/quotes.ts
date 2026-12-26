@@ -37,7 +37,7 @@ export const confidenceQuote: Quote = {
 /** /about: people Jason worked with in a job, not clients. */
 export const coworkerQuotes: Quote[] = [
   {
-    text: "…while he's fantastic for big projects, he's not ‘too good’ for small ones.",
+    text: "The group feedback regarding his code was always very positive, and while he's fantastic for big projects, he's not ‘too good’ for small ones.",
     name: "Cory R.",
     who: "CEO of an education software company when I worked there",
     year: 2016,
