@@ -74,6 +74,8 @@ export const careerEntries: CareerEntry[] = [
     startYear: 2014,
     endYear: 2016,
     location: "Provo, UT",
+    summary:
+      "Rebuilt a core part of a SaaS education platform, so searches came back in near real time without a page reload.",
     highlights: [
       "Developed features for a learning management platform serving thousands of educators",
       "Built real-time collaboration tools and assessment engines",
