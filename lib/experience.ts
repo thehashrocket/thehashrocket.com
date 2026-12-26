@@ -57,8 +57,8 @@ export const careerEntries: CareerEntry[] = [
   {
     description: "EdTech SaaS platform",
     role: "Software Engineer",
-    startYear: 2016,
-    endYear: 2018,
+    startYear: 2014,
+    endYear: 2016,
     location: "Remote",
     highlights: [
       "Developed features for a learning management platform serving thousands of educators",
