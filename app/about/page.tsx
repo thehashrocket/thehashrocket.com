@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/ui/ClosingCta";
+import { Quote } from "@/components/ui/Quote";
 import { Timeline } from "@/components/ui/Timeline";
 import { careerEntries, coreStack, domains } from "@/lib/experience";
 import { TALK_MINUTES_MAX, TALK_MINUTES_MIN } from "@/lib/offers";
+import { coworkerQuotes } from "@/lib/quotes";
 import { inlineLink } from "@/components/ui/styles";
 import { GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
 
@@ -66,6 +68,17 @@ export default function AboutPage() {
             </Link>
           </p>
         </div>
+
+        <section aria-labelledby="coworker-quotes" className="mt-16">
+          <h2 id="coworker-quotes" className="mb-8 font-display text-xl font-semibold text-[var(--text-primary)]">
+            From people I&apos;ve worked with
+          </h2>
+          <div className="flex flex-col gap-10">
+            {coworkerQuotes.map((quote) => (
+              <Quote key={quote.name} quote={quote} />
+            ))}
+          </div>
+        </section>
 
         <div className="mt-16 grid gap-8 md:grid-cols-2">
           <div>

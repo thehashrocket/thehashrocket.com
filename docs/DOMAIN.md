@@ -45,7 +45,9 @@ The `/lab` page lists side projects from `lib/side-projects.ts`.
 
 **Claims rule:** only publish a claim the owner can defend on a sales call. Cut anything without a case study behind it, and don't name institutions Jason hasn't worked with. `test/claims.test.ts` fails on known-bad claims, but it cannot tell whether a number is true.
 
-**Confidentiality rule:** never name clients or employers in case studies, timeline, copy, or images, including screenshots and logos in photos. Describe them generically ("a print company", "an agency"). Avoid incident details that would embarrass a client or employer.
+**Confidentiality rule:** never name clients or employers in case studies, timeline, copy, or images, including screenshots and logos in photos. Describe them generically ("a print company", "an agency"). Avoid incident details that would embarrass a client or employer. The one exception is a quote's credit, under the next rule.
+
+**Quotes rule:** recommendations people wrote about Jason live in `lib/quotes.ts` and show through `components/ui/Quote.tsx`. Quote them word for word. Credit first name and last initial (owner decision, 2026-12-26), how they knew Jason and the year they wrote it, with no surname, employer name or link. Don't label a coworker or a boss as a client, and don't let an old web-work client read as an automation client. Clients go beside the offers (homepage, `/automation-sprint`); people from a job go on `/about`. No Review or rating structured data. Publish a quote only when the owner is happy to use it.
 
 Case study content (descriptions, tech stacks, narratives) lives in `lib/case-studies.ts`. This file is the source of truth for project details — do not duplicate here.
 

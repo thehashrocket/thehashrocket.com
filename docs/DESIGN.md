@@ -164,6 +164,10 @@
 - **Pattern:** 10% opacity accent bg + 20% opacity accent border + full accent text
 - **Success:** green, **Warning:** amber, **Error:** red, **Info:** blue
 
+### Quotes
+- **Pattern:** 2px `--accent` rule on the left, no card, max-width 720px, left-aligned (`components/ui/Quote.tsx`)
+- **Words:** Inter 20px in `--text-primary`; **credit:** Inter 16px in `--text-secondary`
+
 ### Tags/Badges
 - **Background:** `--accent-subtle`
 - **Text:** `--accent`

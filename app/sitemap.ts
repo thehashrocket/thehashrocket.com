@@ -48,11 +48,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
-    { url: baseUrl, lastModified: "2026-12-21", changeFrequency: "monthly", priority: 1 },
+    { url: baseUrl, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 1 },
     { url: `${baseUrl}/work`, lastModified: "2025-01-01", changeFrequency: "monthly", priority: 0.8 },
     ...caseStudyEntries,
     ...locationEntries,
-    { url: `${baseUrl}/about`, lastModified: "2026-12-24", changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/about`, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.6 },
     ...offerEntries,
     { url: `${baseUrl}/ai-app-review/sample-report`, lastModified: SAMPLE_REVIEW.updated, changeFrequency: "yearly", priority: 0.7 },
     { url: `${baseUrl}/scorecard`, lastModified: "2026-12-14", changeFrequency: "yearly", priority: 0.7 },
