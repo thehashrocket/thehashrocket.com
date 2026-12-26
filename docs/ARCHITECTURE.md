@@ -109,7 +109,7 @@ lib/
   ├── offers.ts         Every offer number, the formatters (formatUsd, formatUsdRange) and the pricing ladder (offerLadderParts/Text); type-only imports so client code may use it
   ├── offer-content.ts  Review, sprint, care-plan and talks page copy (server components only)
   ├── talk.ts           TALK_TITLE, the takeaways, TALK_ABSTRACT and WORKSHEET (the `public/pick-your-first-automation.pdf` link that /talks and each post share) (leaf module; tests import the exact strings)
-  ├── quotes.ts         Recommendations quoted on the homepage, `/automation-sprint` and `/about`, with their credits (rules in docs/DOMAIN.md)
+  ├── quotes.ts         Recommendations for the homepage, `/automation-sprint` and `/about`, with their credits (rules in docs/DOMAIN.md)
   ├── posts.ts          /writing posts as typed data, like case-studies.ts, so the copy stays under `test/claims.test.ts` (getPost, getPostsByDate, formatPostDate, postSlugs; the sitemap and the source allow-list read it)
   ├── contact-intro.ts  /contact intro text per source
   ├── contact-email.ts  Contact email subject, the rate-limit wait message (tooManyMessage), the sender check (contactFromAddress, CONTACT_FROM_FALLBACK) and the one-address check (isSingleEmailAddress)
