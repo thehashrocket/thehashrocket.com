@@ -32,6 +32,9 @@ function TimelineEntry({
   const isInView = useInView(ref, { once: true, margin: "-64px" });
 
   const dateRange = `${entry.startYear}–${entry.endYear ?? "Present"}`;
+  const summary = entry.summary && (
+    <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">{entry.summary}</p>
+  );
 
   return (
     <motion.li
@@ -54,9 +57,12 @@ function TimelineEntry({
         <p className="font-mono text-sm text-[var(--text-muted)]">{dateRange}</p>
 
         {tier === "condensed" ? (
-          <p className="mt-1 font-display text-lg font-semibold text-[var(--text-primary)]">
-            {entry.description}
-          </p>
+          <>
+            <p className="mt-1 font-display text-lg font-semibold text-[var(--text-primary)]">
+              {entry.description}
+            </p>
+            {summary}
+          </>
         ) : (
           <>
             {/* Description heading */}
@@ -73,6 +79,8 @@ function TimelineEntry({
             <p className="mt-0.5 text-sm text-[var(--text-muted)]">
               {entry.location}
             </p>
+
+            {summary}
 
             {/* Highlights (expanded only) */}
             {tier === "expanded" && entry.highlights.length > 0 && (

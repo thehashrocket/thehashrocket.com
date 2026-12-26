@@ -108,6 +108,32 @@ describe("Timeline", () => {
     expect(screen.getByText("2018–2020")).toBeInTheDocument();
   });
 
+  // Value: protects=an older job's one-line summary shows on a phone and on a desktop, though its highlights don't;
+  //   fails_when=the summary moves behind the expanded tier; why_new=highlights only show on the two newest jobs, so
+  //   approved copy for older ones never reached the page; seam=matchMedia mocked; no_claim=how it lays out
+  it.each([
+    ["desktop", false],
+    ["phone", true],
+  ])("shows an older entry's summary on %s", (_size, isPhone) => {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({ ...original(query), matches: isPhone })) as typeof window.matchMedia;
+    try {
+      const older = [2016, 2014, 2012, 2010, 2008].map((startYear) => ({
+        ...entries[1],
+        description: `Job ${startYear}`,
+        startYear,
+        endYear: startYear + 2,
+        highlights: [`Highlight ${startYear}`],
+        summary: `Summary ${startYear}`,
+      }));
+      render(<Timeline entries={older} />);
+      for (const { summary } of older) expect(screen.getByText(summary)).toBeInTheDocument();
+      expect(screen.queryByText("Highlight 2012")).toBeNull();
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+
   it("entries have aria-label with date range", () => {
     render(<Timeline entries={entries} />);
     const items = document.querySelectorAll("ol > li");

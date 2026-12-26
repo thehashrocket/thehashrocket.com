@@ -5,6 +5,8 @@ export interface CareerEntry {
   endYear: number | null;
   location: string;
   locationSlug?: string;
+  /** One owner-approved sentence, shown at every size. Highlights show only on the two newest jobs. */
+  summary?: string;
   highlights: string[];
   technologies: string[];
 }
@@ -38,15 +40,16 @@ export const careerEntries: CareerEntry[] = [
       "Led digital transformation for local businesses transitioning from manual to automated workflows",
       "Built WMS, ERP, and CRM systems for companies undergoing operational modernization",
     ],
-    technologies: ["Ruby on Rails", "React", "PostgreSQL", "Redis", "Docker"],
+    technologies: ["Ruby on Rails", "React", "Vue.js", "PostgreSQL", "Redis", "Docker"],
   },
   {
     description: "Pharmaceutical distribution and logistics",
-    role: "Software Engineer",
+    role: "Senior Software Engineer",
     startYear: 2018,
     endYear: 2020,
-    location: "Sacramento, CA",
-    locationSlug: "sacramento",
+    location: "Saint George, UT",
+    summary:
+      "Led development of the system connecting a distributor's warehouse apps to its online store, including UPS labels, stored and scheduled payments, and real-time reports for executives.",
     highlights: [
       "Built a warehouse management system handling $200M+ in annual pharmaceutical distribution",
       "Designed barcode-driven workflows and real-time inventory tracking across 4 facilities",
@@ -55,26 +58,29 @@ export const careerEntries: CareerEntry[] = [
     technologies: ["Ruby on Rails", "React", "PostgreSQL", "Redis", "AWS"],
   },
   {
-    description: "EdTech SaaS platform",
-    role: "Software Engineer",
+    description: "Full-stack web application development",
+    role: "Senior Software Engineer",
     startYear: 2016,
     endYear: 2018,
-    location: "Remote",
+    location: "Salt Lake City, UT",
+    summary:
+      "Built a CRM that sales staff used for orders, change orders and freight quotes, and an API that connected its two separate databases.",
+    highlights: [],
+    technologies: ["PHP", "Ruby on Rails", "Angular", "MySQL"],
+  },
+  {
+    description: "EdTech SaaS platform",
+    role: "Software Engineer",
+    startYear: 2014,
+    endYear: 2016,
+    location: "Provo, UT",
+    summary:
+      "Rebuilt a core part of a SaaS education platform, so searches came back in near real time without a page reload.",
     highlights: [
       "Developed features for a learning management platform serving thousands of educators",
       "Built real-time collaboration tools and assessment engines",
     ],
-    technologies: ["Ruby on Rails", "Vue.js", "PostgreSQL", "ElasticSearch"],
-  },
-  {
-    description: "Full-stack web application development",
-    role: "Software Engineer",
-    startYear: 2014,
-    endYear: 2016,
-    location: "Sacramento, CA",
-    locationSlug: "sacramento",
-    highlights: [],
-    technologies: ["Ruby on Rails", "Angular", "PostgreSQL", "GraphQL"],
+    technologies: ["Ruby on Rails", "React", "MySQL", "ElasticSearch"],
   },
   {
     description: "Web development and consulting",

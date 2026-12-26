@@ -30,6 +30,8 @@ export interface CaseStudy extends CaseStudySummary {
   liveSite?: { href: string; label: string };
   /** An offer page for businesses like this client, linked under the CTA. */
   relatedLanding?: { href: string; label: string };
+  /** Adds the sprint and care plan line under the CTA, for work an owner might want a smaller version of. */
+  startSmaller?: true;
 }
 
 export const caseStudies: Record<string, CaseStudy> = {
@@ -52,6 +54,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       body: "I build inventory and compliance systems that hold up when the auditor shows up. Tell me what you're working with.",
     },
     relatedLanding: { href: "/spreadsheet-replacement", label: "Outgrown a spreadsheet of your own? See what replacing it looks like →" },
+    startSmaller: true,
     beats: [
       {
         heading: "The Problem",
@@ -89,6 +92,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       body: "Let's talk. Tell me how a job moves through your shop today and I'll tell you what it would take to get it off paper.",
     },
     relatedLanding: { href: "/print-shops", label: "Run a print shop? See what this looks like for yours →" },
+    startSmaller: true,
     beats: [
       {
         heading: "Before",
@@ -243,6 +247,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       body: "I'll figure out what it actually does, tell you plainly what it'll take, and get it working again.",
     },
     relatedLanding: { href: "/app-rescue", label: "Stuck with an app nobody wants to touch? See how a rescue works →" },
+    startSmaller: true,
     beats: [
       {
         heading: "The Problem",

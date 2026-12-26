@@ -323,7 +323,7 @@ describe("/care-plan", () => {
   it("covers bad or missing data and prices a sprint by the systems it connects", () => {
     const care = renderPage(CarePage).text;
     const row = content.careCoverage.find((r) => r.title === "Bad or missing data")!;
-    expect(row.body).toContain("checks we agree on before coverage starts");
+    expect(row.body).toContain("For one I built or fixed, monitoring also runs checks we agree on before coverage starts");
     expect(row.body).toContain("not every possible mistake");
     expect(row.note).toBe(content.careReplyWindow);
     const price = `a sprint that connects 2 or ${offers.SPRINT_MAX_SYSTEMS} systems is ${offers.formatUsd(offers.CARE_PLAN_MAX)} a month`;

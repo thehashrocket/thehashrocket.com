@@ -42,10 +42,10 @@ export const locations: Record<string, Location> = {
     region: "Sacramento County, CA",
     metaTitle: "Custom Software & Automation in Sacramento, CA",
     metaDescription:
-      "Software and automation consultant in Sacramento building custom software for businesses running on paper, spreadsheets, or systems nobody wants to touch.",
+      "Software and automation consultant serving Sacramento. Custom software for businesses running on paper, spreadsheets, or systems nobody wants to touch.",
     heroHeadline: "I build complex systems\nfor Sacramento businesses",
     heroSubheadline:
-      "20+ years engineering high-stakes software, including years in Sacramento building pharmaceutical distribution systems. You work directly with the engineer who builds it.",
+      "20+ years engineering high-stakes software, including a pharmaceutical warehouse system that handles $200M+ in annual distribution. You work directly with the engineer who builds it.",
     industries: [
       { name: "Distribution & Life Sciences", line: "Audited inventory movements and temperature excursion alerts, built for pharmaceutical distribution." },
       { name: "Nonprofits & Civic Tech", line: "Nonprofit platforms, plus aging WordPress sites brought up to date without starting over." },
@@ -73,11 +73,11 @@ export const locations: Record<string, Location> = {
       },
     ],
     caseStudyConnectors: [
-      { slug: "pharma-wms", connector: "Compliance-heavy warehouse software from my years working in Sacramento." },
+      { slug: "pharma-wms", connector: "Compliance-heavy warehouse software, built for pharmaceutical distribution." },
       { slug: "wordpress-modernization", connector: "How I bring aging nonprofit and e-commerce sites up to date without starting over." },
       { slug: "nonprofit-matching", connector: "Relevant if your organization runs on donors and community relationships." },
     ],
-    localExperience: "I spent several years working in Sacramento, building pharmaceutical distribution systems — the kind of compliance-heavy, data-intensive software this region's industries demand.",
+    localExperience: "I live in Manteca, and I've built pharmaceutical distribution systems, the kind of compliance-heavy, data-intensive software this region's industries demand.",
   },
   stockton: {
     slug: "stockton",
@@ -222,7 +222,7 @@ export const locations: Record<string, Location> = {
       { slug: "print-portal", connector: "What it looks like when a production floor comes off paper." },
       { slug: "automation-rescue", connector: "Taking over a system nobody fully understood." },
     ],
-    localExperience: "I live in Manteca, and I've spent years building software in Sacramento and Modesto.",
+    localExperience: "I live in Manteca, and I spent over a year building WMS, ERP, and CRM systems at a Modesto company.",
   },
 };
 
