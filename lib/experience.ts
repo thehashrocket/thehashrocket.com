@@ -42,11 +42,10 @@ export const careerEntries: CareerEntry[] = [
   },
   {
     description: "Pharmaceutical distribution and logistics",
-    role: "Software Engineer",
+    role: "Senior Software Engineer",
     startYear: 2018,
     endYear: 2020,
-    location: "Sacramento, CA",
-    locationSlug: "sacramento",
+    location: "Saint George, UT",
     highlights: [
       "Built a warehouse management system handling $200M+ in annual pharmaceutical distribution",
       "Designed barcode-driven workflows and real-time inventory tracking across 4 facilities",
@@ -56,11 +55,10 @@ export const careerEntries: CareerEntry[] = [
   },
   {
     description: "Full-stack web application development",
-    role: "Software Engineer",
+    role: "Senior Software Engineer",
     startYear: 2016,
     endYear: 2018,
-    location: "Sacramento, CA",
-    locationSlug: "sacramento",
+    location: "Salt Lake City, UT",
     highlights: [],
     technologies: ["Ruby on Rails", "Angular", "PostgreSQL", "GraphQL"],
   },
@@ -69,7 +67,7 @@ export const careerEntries: CareerEntry[] = [
     role: "Software Engineer",
     startYear: 2014,
     endYear: 2016,
-    location: "Remote",
+    location: "Provo, UT",
     highlights: [
       "Developed features for a learning management platform serving thousands of educators",
       "Built real-time collaboration tools and assessment engines",

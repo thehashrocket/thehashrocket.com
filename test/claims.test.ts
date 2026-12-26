@@ -44,6 +44,10 @@ const BANNED = [
   /rescued \d+/i,
   // Job-seeker framing on a consulting site. The title lives in lib/site.ts (JOB_TITLE).
   /full-stack engineer/i,
+  // His pharma and full-stack jobs were in Utah (his LinkedIn, 2026-12-26). He serves Sacramento from Manteca.
+  /years (working )?in Sacramento/i,
+  /working in Sacramento/i,
+  /building software in Sacramento/i,
 ];
 
 describe("claims", () => {
