@@ -129,7 +129,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     status: "Completed",
     diagram: ["9 storefronts", "1 Next.js app", "PostgreSQL", "Production system"],
     industry: "Commercial printing and e-commerce",
-    results: ["9 stores on 1 platform", "1 patch cycle instead of 9", "Orders go straight to production"],
+    results: ["9 stores on 1 platform", "1 patch cycle, not 9", "Orders go straight to production"],
     cta: {
       heading: "Patching the same store over and over?",
       body: "If you're paying to maintain several versions of one business, I'll tell you plainly whether to fix them or fold them into one.",
