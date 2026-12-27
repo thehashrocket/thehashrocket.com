@@ -5,7 +5,7 @@
 //   Jason has built with AI, next to the case studies that back it;
 //   fails_when=either link or price drops out, the click loses its placement, or the AI line goes further than the studies;
 //   why_new=About never mentioned AI and neither page linked an offer in its body (buyer review, 2026-12-27);
-//   seam=next/link and analytics mocked; no_claim=layout
+//   seam=next/link, analytics and the timeline mocked; no_claim=layout
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import type { AnchorHTMLAttributes } from "react";
@@ -19,6 +19,9 @@ vi.mock("next/link", () => ({
     </a>
   ),
 }));
+
+// The career timeline needs browser observers jsdom lacks, and has its own test.
+vi.mock("@/components/ui/Timeline", () => ({ Timeline: () => null }));
 
 const AboutPage = (await import("@/app/about/page")).default;
 const WorkPage = (await import("@/app/work/page")).default;
