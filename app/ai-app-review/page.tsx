@@ -35,7 +35,7 @@ import {
   REVIEW_PRICE,
   REVIEW_TURNAROUND,
   capLine,
-  formatOneSystemCarePrice,
+  formatSingleCarePrice,
   formatReviewPrice,
 } from "@/lib/offers";
 
@@ -200,7 +200,7 @@ export default function AiAppReviewPage() {
         <div className="mx-auto max-w-[1280px]">
           {/* After the FAQ, so it doesn't interrupt the review purchase. */}
           <Link href="/care-plan" className={`mb-12 ${accentLink}`}>
-            After the fixes, the care plan keeps it running: {formatOneSystemCarePrice()} a month for one app →
+            After the fixes, the care plan keeps it running: {formatSingleCarePrice()} a month for one app →
           </Link>
           <ClosingCta
             heading="Not sure it's safe to keep running?"

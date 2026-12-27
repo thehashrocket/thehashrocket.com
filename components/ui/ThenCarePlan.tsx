@@ -1,18 +1,18 @@
 import Link from "next/link";
-import { formatConnectedCarePrice } from "@/lib/offers";
+import { formatSingleCarePrice } from "@/lib/offers";
 import { inlineLink } from "./styles";
 
 interface ThenCarePlanProps {
-  /** The monthly price in words. The default is the one for two or three connected systems. */
+  /** The monthly price in words. The default is the one for a single automation. */
   price?: string;
 }
 
 /**
  * The step after a sprint, said right beside the sprint's price on the pages that sell one kind of sprint.
- * Those pages connect at least two systems, so the default names the one price that applies, not the plan's
- * range. /print-shops also uses it after a larger build, with the range (careRangeText).
+ * One sprint is one automation, however many systems it connects, so the default names that price, not the
+ * plan's range. /print-shops also uses it after a larger build, with the range (careRangeText).
  */
-export function ThenCarePlan({ price = `${formatConnectedCarePrice()} a month` }: ThenCarePlanProps) {
+export function ThenCarePlan({ price = `${formatSingleCarePrice()} a month` }: ThenCarePlanProps) {
   return (
     <>
       Then{" "}

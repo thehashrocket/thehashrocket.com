@@ -109,7 +109,7 @@ describe.each([
     const cost = links[0].closest("dd")!.textContent!.trim();
     expect(cost).toContain(`one automation sprint: ${offers.formatSprintPrice()}`);
     expect(cost).toMatch(/starts\. Then I keep it running for /);
-    expect(cost.endsWith(`${offers.formatConnectedCarePrice()} a month, if you want it.`)).toBe(true);
+    expect(cost.endsWith(`${offers.formatSingleCarePrice()} a month, if you want it.`)).toBe(true);
   });
 });
 
@@ -129,7 +129,7 @@ describe("case study endings", () => {
     }
     expect(hrefs(line!)).toEqual(["/automation-sprint", "/care-plan"]);
     expect(line!.textContent).toContain(offers.formatSprintPrice());
-    expect(line!.textContent).toContain(`${offers.formatCarePrice()} a month, if you want it.`);
+    expect(line!.textContent).toContain(`${offers.formatSingleCarePrice()} a month, if you want it.`);
     fireEvent.click(line!.querySelector("a")!);
     expect(trackEvent).toHaveBeenLastCalledWith("offer_click", { route: "/automation-sprint", placement: `work-${slug}` });
   });

@@ -2,7 +2,7 @@
 // case study (caseStudies["print-portal"]), never retyped here. One print shop
 // client: say "a print shop", never imply many.
 import type { FAQ } from "@/lib/locations";
-import { BUILD_PRICE_FLOOR, SPRINT_WEEKS, careRangeText, formatSprintPrice, formatUsd } from "@/lib/offers";
+import { BUILD_PRICE_FLOOR, SPRINT_WEEKS, careTiersText, formatSprintPrice, formatUsd } from "@/lib/offers";
 
 export const PRINT_SHOP_SOURCE = "print-shops";
 
@@ -19,8 +19,8 @@ export interface PrintShopPath {
   ownership: string;
   cost: string;
   /**
-   * Adds the care plan line after the cost (ThenCarePlan). A sprint here connects two tools, so one price
-   * applies; a build's system count isn't known before the call, so it shows the range.
+   * Adds the care plan line after the cost (ThenCarePlan). A sprint is one automation, so one price
+   * applies; a build may end up as more than one app, so it shows the range.
    */
   thenCarePlan?: "connected" | "range";
 }
@@ -65,7 +65,7 @@ export const printShopFeatures = [
 export const printShopFaqs: FAQ[] = [
   {
     question: "What does it cost?",
-    answer: `It depends which answer fits. Connecting two tools you already run can fit one automation sprint: ${formatSprintPrice()}, ${SPRINT_WEEKS} weeks, fixed before work starts. A full portal that replaces the paper tickets is a larger build, quoted after a call, and those start at ${formatUsd(BUILD_PRICE_FLOOR)}. After either one, the care plan is ${careRangeText()}, if you want it.`,
+    answer: `It depends which answer fits. Connecting two tools you already run can fit one automation sprint: ${formatSprintPrice()}, ${SPRINT_WEEKS} weeks, fixed before work starts. A full portal that replaces the paper tickets is a larger build, quoted after a call, and those start at ${formatUsd(BUILD_PRICE_FLOOR)}. Keeping it running after either one is optional, on the care plan: ${careTiersText()}.`,
   },
   {
     question: "How long does it take to get off paper?",

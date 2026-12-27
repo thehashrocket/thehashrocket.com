@@ -7,7 +7,7 @@ import {
   CARE_PLAN_HOURS,
   CARE_PLAN_MAX,
   CARE_PLAN_MAX_HOURS,
-  CARE_PLAN_MAX_SYSTEMS,
+  CARE_PLAN_MAX_ITEMS,
   CARE_PLAN_MIN,
   REVIEW_CREDIT_DAYS,
   REVIEW_CREDIT_TEXT,
@@ -17,8 +17,8 @@ import {
   SPRINT_MAX_SYSTEMS,
   SPRINT_PRICE_MAX,
   SPRINT_PRICE_MIN,
-  formatConnectedCarePrice,
   formatReviewPrice,
+  formatSingleCarePrice,
   formatUsd,
 } from "@/lib/offers";
 import { OFFICE_HOURS } from "@/lib/site";
@@ -232,7 +232,7 @@ export const careCoverage: CareCoverage[] = [
   },
   {
     title: "Included hours each month",
-    body: `${CARE_PLAN_HOURS} hours with one system, ${CARE_PLAN_MAX_HOURS} with two or three. For fixes, small changes, questions, or an update that breaks something or needs code changes to apply.`,
+    body: `${CARE_PLAN_HOURS} hours with one site, app or automation, ${CARE_PLAN_MAX_HOURS} with two or three. For fixes, small changes, questions, or an update that breaks something or needs code changes to apply.`,
   },
   {
     title: "Same-business-day reply when something breaks",
@@ -241,21 +241,19 @@ export const careCoverage: CareCoverage[] = [
   },
 ];
 
-/** The two tiers, stated outright so a two-system client isn't left guessing (#89). */
-export const careTiers: { systems: string; price: string; hours: string }[] = [
-  { systems: "1 system", price: `${formatUsd(CARE_PLAN_MIN)} a month`, hours: `${CARE_PLAN_HOURS} hours included` },
+/** The two tiers, stated outright so a client with two apps isn't left guessing (#89). */
+export const careTiers: { covers: string; price: string; hours: string }[] = [
+  { covers: "1 site, app or automation", price: `${formatUsd(CARE_PLAN_MIN)} a month`, hours: `${CARE_PLAN_HOURS} hours included` },
   {
-    systems: `2–${CARE_PLAN_MAX_SYSTEMS} systems`,
+    covers: `2–${CARE_PLAN_MAX_ITEMS} sites, apps or automations`,
     price: `${formatUsd(CARE_PLAN_MAX)} a month`,
     hours: `${CARE_PLAN_MAX_HOURS} hours included`,
   },
-  { systems: `More than ${CARE_PLAN_MAX_SYSTEMS}`, price: "Quoted", hours: "Scoped to what you run" },
+  { covers: `More than ${CARE_PLAN_MAX_ITEMS}`, price: "Quoted", hours: "Scoped to what you run" },
 ];
 
-/** An automation is counted by what it connects, not as one deployment (owner decision, 2026-12-23). */
-export const careSprintPrice = `a sprint that connects 2 or ${SPRINT_MAX_SYSTEMS} systems is ${formatConnectedCarePrice()} a month`;
-
-export const carePriceLine = `A system is one site or app with one production deployment. For an automation, count the systems it connects: ${careSprintPrice}.`;
+/** An automation counts as one, whatever it connects (owner decision, 2026-12-27). Systems only move the sprint's own price. */
+export const carePriceLine = `An automation counts as one, however many systems it connects, so what one sprint builds is ${formatSingleCarePrice()} a month. A site or app counts as one if it has one production deployment.`;
 
 /** The reply is an acknowledgment and a plan, never a promise the fix lands that day. */
 export const careHoursOut =
@@ -306,7 +304,7 @@ export const careTerms: { term: string; detail: string }[] = [
 export const careFaqs: FAQ[] = [
   {
     question: "What sets my monthly price?",
-    answer: `How many systems you run. One system is ${formatUsd(CARE_PLAN_MIN)} a month with ${CARE_PLAN_HOURS} hours included; two or three are ${formatUsd(CARE_PLAN_MAX)} a month with ${CARE_PLAN_MAX_HOURS} hours. ${carePriceLine} More than ${CARE_PLAN_MAX_SYSTEMS} is quoted. You get the number before you sign.`,
+    answer: `How many sites, apps and automations you want looked after. One is ${formatUsd(CARE_PLAN_MIN)} a month with ${CARE_PLAN_HOURS} hours included; two or three are ${formatUsd(CARE_PLAN_MAX)} a month with ${CARE_PLAN_MAX_HOURS} hours. ${carePriceLine} More than ${CARE_PLAN_MAX_ITEMS} is quoted. You get the number before you sign.`,
   },
   {
     question: "What if I need more than my included hours in a month?",

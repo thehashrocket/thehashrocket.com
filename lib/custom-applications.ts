@@ -63,7 +63,7 @@ export interface BuildPath {
   path: string;
   bestFit: string;
   cost: string;
-  /** Adds the care plan line after the cost (ThenCarePlan), with the range: a build's system count isn't known before the call. */
+  /** Adds the care plan line after the cost (ThenCarePlan), with the range: a build may end up as more than one app. */
   thenCarePlan?: true;
 }
 
