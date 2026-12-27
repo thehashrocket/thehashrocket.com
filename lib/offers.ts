@@ -89,9 +89,9 @@ export function formatOneSystemCarePrice(): string {
   return formatUsd(CARE_PLAN_MIN);
 }
 
-/** "$300–$600 a month for up to 3 systems": the range with its limit, for a job whose system count isn't known yet. */
+/** "$300–$600 a month (up to 3 systems)": the range with its limit, for a job whose system count isn't known yet. */
 export function careRangeText(): string {
-  return `${formatCarePrice()} a month for up to ${CARE_PLAN_MAX_SYSTEMS} systems`;
+  return `${formatCarePrice()} a month (up to ${CARE_PLAN_MAX_SYSTEMS} systems)`;
 }
 
 /** Both care tiers in a sentence, for pages where a job may touch one system or several. */

@@ -37,7 +37,7 @@ export const printShopPaths: PrintShopPath[] = [
     path: "Connect what you already run",
     bestFit: "The tools mostly work, but people retype the same job between them.",
     disruption: "Low: a small integration, and staff keep the screens they know.",
-    ownership: "Small and cheap to keep running, though it breaks when a vendor changes its API.",
+    ownership: "Little to maintain, though it breaks when a vendor changes its API.",
     cost: `Connecting two tools can fit one automation sprint: ${formatSprintPrice()}, ${SPRINT_WEEKS} weeks, price fixed before work starts.`,
     thenCarePlan: "connected",
   },
