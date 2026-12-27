@@ -84,6 +84,16 @@ export function formatConnectedCarePrice(): string {
   return formatUsd(CARE_PLAN_MAX);
 }
 
+/** "$300": the care plan for one system, meaning one site or app with one production deployment. */
+export function formatOneSystemCarePrice(): string {
+  return formatUsd(CARE_PLAN_MIN);
+}
+
+/** "$300–$600 a month for up to 3 systems": the range with its limit, for a job whose system count isn't known yet. */
+export function careRangeText(): string {
+  return `${formatCarePrice()} a month for up to ${CARE_PLAN_MAX_SYSTEMS} systems`;
+}
+
 /** Both care tiers in a sentence, for pages where a job may touch one system or several. */
 export function careTiersText(): string {
   return `${formatUsd(CARE_PLAN_MIN)} a month if the job touches one system, ${formatUsd(CARE_PLAN_MAX)} if it connects 2 or ${CARE_PLAN_MAX_SYSTEMS}`;

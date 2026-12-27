@@ -6,8 +6,10 @@ import { ArchitectureDiagram } from "@/components/ui/ArchitectureDiagram";
 import { BookingLink, secondaryButton } from "@/components/ui/BookingLink";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { DimCanvasBelow } from "@/components/ui/DimCanvasBelow";
+import { ThenCarePlan } from "@/components/ui/ThenCarePlan";
 import { FAQSection } from "@/components/ui/geo/FAQSection";
 import { caseStudies } from "@/lib/case-studies";
+import { careRangeText } from "@/lib/offers";
 import {
   PRINT_SHOP_SOURCE,
   printShopFaqs,
@@ -118,7 +120,7 @@ export default function PrintShopsPage() {
             {printShopPaths.map((row) => (
               <div key={row.path} className="grid gap-4 border-t border-[var(--border)] py-8 md:grid-cols-[1fr_3fr]">
                 <h3 className="font-display text-2xl font-semibold text-[var(--text-primary)]">{row.path}</h3>
-                <dl className="grid gap-4 md:grid-cols-3">
+                <dl className="grid gap-4 md:grid-cols-2">
                   <div>
                     <dt className="font-mono text-xs text-[var(--text-muted)]">Best fit</dt>
                     <dd className="mt-1 text-[var(--text-secondary)]">{row.bestFit}</dd>
@@ -131,12 +133,19 @@ export default function PrintShopsPage() {
                     <dt className="font-mono text-xs text-[var(--text-muted)]">Ongoing ownership</dt>
                     <dd className="mt-1 text-[var(--text-secondary)]">{row.ownership}</dd>
                   </div>
+                  <div>
+                    <dt className="font-mono text-xs text-[var(--text-muted)]">Cost</dt>
+                    <dd className="mt-1 text-[var(--text-secondary)]">
+                      {row.cost} {row.thenCarePlan === "connected" && <ThenCarePlan />}
+                      {row.thenCarePlan === "range" && <ThenCarePlan price={careRangeText()} />}
+                    </dd>
+                  </div>
                 </dl>
               </div>
             ))}
           </div>
           <Link href="/automation-sprint" className={`mt-8 ${accentLink}`}>
-            Connecting two tools you already run can fit an automation sprint →
+            See how the automation sprint works →
           </Link>
         </div>
       </section>

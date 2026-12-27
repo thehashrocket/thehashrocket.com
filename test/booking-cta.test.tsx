@@ -64,8 +64,9 @@ describe("ClosingCta", () => {
 });
 
 describe("ContactPage", () => {
-  // Value: protects=the contact page shows booking only with Cal.com and forwards only known sources;
-  //   fails_when=the booking gate goes, or a raw ?source= reaches Cal.com or the hidden form field;
+  // Value: protects=the contact page shows booking only with Cal.com, forwards only known sources and tags the rest "contact";
+  //   fails_when=the booking gate goes, a raw ?source= reaches Cal.com or the hidden form field, or a visit from
+  //   "Let's Talk" books a call with no source (buyer review, 2026-12-27);
   //   why_new=e2e opens /contact without a source and with no Cal.com assertion; nothing covers the gate;
   //   seam=none; no_claim=real searchParams parsing or form submission (props passed directly)
   it("gates booking on Cal.com and forwards only known sources", async () => {
@@ -81,9 +82,10 @@ describe("ContactPage", () => {
       href: `${CAL_URL}?source=home`,
     });
 
-    for (const hostile of ["evil&x=1", ["home", "work"]]) {
-      const page = (await renderContactPage(hostile)).container;
-      expect(links(page)).toContainEqual({ text: "Book a 20-minute call", href: CAL_URL });
+    // No source is how the nav's "Let's Talk" arrives.
+    for (const unknown of [undefined, "evil&x=1", ["home", "work"]]) {
+      const page = (await renderContactPage(unknown)).container;
+      expect(links(page)).toContainEqual({ text: "Book a 20-minute call", href: `${CAL_URL}?source=contact` });
       expect(page.querySelector("input[name='source']")).toBeNull();
     }
   });

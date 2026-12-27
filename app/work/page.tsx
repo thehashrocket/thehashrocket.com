@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/ui/ArchitectureDiagram";
 import { ClosingCta } from "@/components/ui/ClosingCta";
+import { SprintThenCare } from "@/components/ui/SprintThenCare";
 import { Tag } from "@/components/ui/Tag";
 import { getCaseStudyGroups } from "@/lib/case-studies";
 
@@ -28,11 +29,14 @@ export default function WorkPage() {
         <h1 className="mb-6 font-display text-6xl font-bold tracking-[-0.02em] text-[var(--text-primary)] md:text-[64px]">
           Work
         </h1>
-        <p className="mb-16 max-w-2xl text-xl text-[var(--text-secondary)]">
+        <p className="mb-6 max-w-2xl text-xl text-[var(--text-secondary)]">
           Over 20 years I&apos;ve built systems across pharma logistics, EdTech,
           nonprofit technology, e-commerce, and print production, and kept the
           infrastructure under them running. Client names stay private; the
           problems and the work are real.
+        </p>
+        <p data-testid="work-offers" className="mb-16 max-w-2xl text-lg leading-relaxed text-[var(--text-secondary)]">
+          Your first job doesn&apos;t have to be as big as these. <SprintThenCare placement="work" />
         </p>
 
         {/* Full-width previews, alternating sides per docs/DESIGN.md */}
