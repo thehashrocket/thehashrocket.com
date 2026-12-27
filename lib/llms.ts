@@ -5,6 +5,7 @@
 import { getContactPhone } from "@/lib/phone";
 import { OFFER_ROUTES, PHONE_NOTE, SERVICE_AREA_SENTENCE, SITE_DESCRIPTION, SITE_TITLE, CONTACT_EMAIL } from "@/lib/site";
 import {
+  BUILD_BOTH_PLATFORMS_TEXT,
   BUILD_PRICE_FLOOR,
   REVIEW_TURNAROUND,
   SPRINT_WEEKS,
@@ -21,7 +22,7 @@ const SITE_URL = "https://www.jasonshultz.com";
 /** One line per OFFER_ROUTES page. A new offer route is a compile error until it has a line here. */
 const OFFER_LINES: Record<(typeof OFFER_ROUTES)[number], string> = {
   "/automation-sprint": `Automation sprint: one business process automated in ${SPRINT_WEEKS} weeks, at a fixed price set before work starts, ${formatSprintPrice()}.`,
-  "/custom-applications": `Custom applications: web and mobile apps designed and built for one business, such as an internal system, a customer portal or a product. Builds start at ${formatUsd(BUILD_PRICE_FLOOR)}, after a paid discovery phase.`,
+  "/custom-applications": `Custom applications: web and mobile apps designed and built for one business, such as an internal system, a customer portal or a product. Builds start at ${formatUsd(BUILD_PRICE_FLOOR)}, after a paid discovery phase. ${BUILD_BOTH_PLATFORMS_TEXT}`,
   "/start-with-ai": `Where to start with AI: how an owner picks the first job to hand to AI or automation, what to leave alone, when AI isn't needed, and what to do about an automation that gives wrong answers. Leads to the automation sprint.`,
   "/ai-app-review": `AI-built app review: a written report on what's risky in an app built with AI or inherited from someone else, and what to fix first. ${formatReviewPrice()}, within ${REVIEW_TURNAROUND}.`,
   "/app-rescue": `App rescue: legacy or AI-built apps mapped, secured and fixed. Starts with the ${formatReviewPrice()} review; fixes are priced before work starts.`,

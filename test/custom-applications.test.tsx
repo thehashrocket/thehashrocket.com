@@ -71,7 +71,8 @@ describe("/custom-applications", () => {
     const text = container.textContent ?? "";
     const floor = offers.formatUsd(offers.BUILD_PRICE_FLOOR);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(text).toContain(`From ${floor} · starts with a paid discovery`);
+    expect(text).toContain(`From ${floor} · starts with a paid discovery${offers.BUILD_BOTH_PLATFORMS_TEXT}`);
+    expect(customApplicationsFaqs[0].answer).toContain(`Builds start at ${floor}. ${offers.BUILD_BOTH_PLATFORMS_TEXT}`);
     const row = [...container.querySelectorAll("h3")].find((h) => h.textContent === "Build an application")!.parentElement!;
     expect(row.textContent).toContain(`Builds start at ${floor}.`);
     expect(row.textContent).toContain(`Then I keep it running for ${offers.careRangeText()}, if you want it.`);

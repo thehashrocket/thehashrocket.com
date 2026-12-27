@@ -1,10 +1,18 @@
 // Copy for /custom-applications: designing and building a whole application, web or mobile (he offers
 // both, 2026-12-27). Every example is an existing case study, told only as far as that study goes, except
 // the mobile one: that is a job on /about, so it claims no results, and nothing here says those apps are part of the
-// Pharma WMS study. Don't name phone platforms or a separate mobile price he hasn't given. Don't add a kind of
+// Pharma WMS study. Don't name phone platforms or a separate mobile price he hasn't given; web and mobile together
+// costs more than the starting price, with no figure (2026-12-27). Don't add a kind of
 // application with no work behind it, or hours, dollars, timelines or counts he hasn't supplied.
 import type { FAQ } from "@/lib/locations";
-import { BUILD_PRICE_FLOOR, SPRINT_WEEKS, careRangeText, formatSprintPrice, formatUsd } from "@/lib/offers";
+import {
+  BUILD_BOTH_PLATFORMS_TEXT,
+  BUILD_PRICE_FLOOR,
+  SPRINT_WEEKS,
+  careRangeText,
+  formatSprintPrice,
+  formatUsd,
+} from "@/lib/offers";
 
 export const CUSTOM_APPLICATIONS_SOURCE = "custom-applications";
 
@@ -15,6 +23,7 @@ export const customApplicationsHero = {
   subline:
     "For owners whose work has outgrown spreadsheets, paper or the software they can buy. I design and build web and mobile apps: the system your team works in all day, the portal your customers log in to, or a product of your own.",
   priceLine: `From ${buildFloor} · starts with a paid discovery`,
+  priceNote: BUILD_BOTH_PLATFORMS_TEXT,
 };
 
 export interface ApplicationKind {
@@ -89,7 +98,7 @@ export const buildPaths: BuildPath[] = [
 export const customApplicationsFaqs: FAQ[] = [
   {
     question: "What does a custom application cost?",
-    answer: `Builds start at ${buildFloor}. A paid discovery comes first, quoted after a 20-minute call, and its written plan gives you the estimates for the build. After launch, the care plan is ${careRangeText()}, if you want it.`,
+    answer: `Builds start at ${buildFloor}. ${BUILD_BOTH_PLATFORMS_TEXT} A paid discovery comes first, quoted after a 20-minute call, and its written plan gives you the estimates for the build. After launch, the care plan is ${careRangeText()}, if you want it.`,
   },
   {
     question: "How long does a build take?",
@@ -99,7 +108,7 @@ export const customApplicationsFaqs: FAQ[] = [
   {
     question: "Do you build mobile apps too?",
     answer:
-      "Yes, I build for web and mobile. Working out which one your team or your customers need is part of the discovery, so you don't pay for both when one will do.",
+      "Yes, I build for web and mobile. An app for both costs more than the starting price, so the discovery works out which one your team or your customers need. You don't pay for both when one will do.",
   },
   {
     question: "Do I have to start with something this big?",

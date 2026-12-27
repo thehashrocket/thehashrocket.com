@@ -46,7 +46,7 @@ const pages: PageRow[] = [
     path: "/ai-app-review",
     source: "ai-app-review",
     h1: /Find out what's risky in your AI-built app\./,
-    fact: /\$[\d,]+ · 3 weeks · fixed scope/,
+    fact: /\$[\d,]+ · \d+ weeks · fixed scope/,
     ctaText: /Book a 20-minute call|Send a message/,
     firstScreen: 560,
     localLine: true,

@@ -71,6 +71,7 @@ describe("homepage Services path", () => {
     expect(block.querySelector("h3")?.textContent).toBe("Custom applications");
     expect(block.textContent).toContain(`From ${offers.formatUsd(offers.BUILD_PRICE_FLOOR)}`);
     expect(block.textContent).toContain("starts with a paid discovery");
+    expect(block.textContent).toContain(offers.BUILD_BOTH_PLATFORMS_TEXT);
     expect(hrefsIn(block)).toEqual(["/custom-applications"]);
     expect(block.textContent).toContain("$200M+ a year in pharma distribution");
     expect(caseStudies["pharma-wms"].results).toContain("$200M+ annual distribution");

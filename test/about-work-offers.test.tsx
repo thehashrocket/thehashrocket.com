@@ -66,7 +66,7 @@ describe("custom applications", () => {
 
   it("/about gives the starting price and the discovery", () => {
     const line = render(<AboutPage />).container.querySelector('[data-testid="about-builds"]')!;
-    expect(line.textContent).toContain(`start at ${offers.formatUsd(offers.BUILD_PRICE_FLOOR)}, after a paid discovery.`);
+    expect(line.textContent).toContain(`start at ${offers.formatUsd(offers.BUILD_PRICE_FLOOR)}, after a paid discovery. ${offers.BUILD_BOTH_PLATFORMS_TEXT}`);
   });
 });
 
