@@ -48,7 +48,7 @@ const featuredStudies = FEATURED_SLUGS.flatMap((slug) => summaries.get(slug) ?? 
 const proofPoints = [
   { value: "$200M+", label: "a year in pharma distribution runs on a system I built" },
   { value: "125", label: "sites audited, servers hardened" },
-  { value: "9 → 1", label: "storefronts consolidating into one platform" },
+  { value: "9 → 1", label: "storefronts moved onto one platform" },
   { value: "20+", label: "years shipping production software" },
 ];
 

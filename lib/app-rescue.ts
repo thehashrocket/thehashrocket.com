@@ -67,7 +67,7 @@ export const rescueStories: RescueStory[] = [
   },
   {
     business: "A print company with nine online stores",
-    body: "Nine aging storefronts, each its own codebase and patch schedule. Fixing them in place had stopped being realistic, so I recommended a rebuild onto one platform. Sometimes the honest answer is to start over.",
+    body: "Nine aging storefronts, each its own codebase and patch schedule. Fixing them in place had stopped being realistic, so I recommended a rebuild, and all nine now run on one platform. Sometimes the honest answer is to start over.",
     caseStudy: "storefront-consolidation",
   },
 ];

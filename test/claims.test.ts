@@ -121,6 +121,17 @@ describe("claims", () => {
     }
   });
 
+  // Finished 2026-12-27: Jason confirmed all nine stores are live and orders go straight into production.
+  it("finished work doesn't read as a target or as still being built", () => {
+    for (const slug of caseStudySlugs) {
+      const study = caseStudies[slug];
+      if (study.status === "In progress") continue;
+      const text = [study.subtitle, study.outcome, ...study.results, ...study.beats.map((beat) => beat.body)].join("\n");
+      expect(text, slug).not.toMatch(/\bTarget:|\btargets, not results|\bstill being built|\bbeing (rebuilt|collapsed)/i);
+    }
+    expect(caseStudies["storefront-consolidation"].status).toBe("Completed");
+  });
+
   it("each location shows exactly three studies that exist", () => {
     for (const slug of locationSlugs) {
       const connectors = locations[slug].caseStudyConnectors;

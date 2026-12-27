@@ -63,9 +63,11 @@ describe("WorkPage", () => {
     );
   });
 
-  it("tags in-progress work", () => {
+  // Every study is finished today, so no card may carry the tag. test/atlas-card.test.tsx covers a card that does.
+  it("tags only in-progress work", () => {
     const { container } = render(React.createElement(WorkPage));
-    expect(container.textContent).toContain("In progress");
+    const tags = [...container.querySelectorAll("span")].filter((span) => span.textContent === "In progress");
+    expect(tags).toHaveLength(getCaseStudySummaries().filter((study) => study.status === "In progress").length);
   });
 
   it("alternates layout direction across rows", () => {

@@ -120,16 +120,16 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "storefront-consolidation",
     title: "Storefront Consolidation",
     subtitle:
-      "Nine legacy e-commerce storefronts being rebuilt as one multi-tenant platform",
+      "Nine legacy e-commerce storefronts rebuilt as one multi-tenant platform",
     outcome:
-      "Nine aging e-commerce stores, nine patch schedules, being collapsed into one platform.",
+      "Nine aging e-commerce stores, now one platform with one patch schedule.",
     accent: "#fb923c",
     tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Multi-tenant"],
     group: "build",
-    status: "In progress",
+    status: "Completed",
     diagram: ["9 storefronts", "1 Next.js app", "PostgreSQL", "Production system"],
     industry: "Commercial printing and e-commerce",
-    results: ["Target: 9 stores on 1 platform", "Target: 1 patch cycle instead of 9"],
+    results: ["9 stores on 1 platform", "1 patch cycle instead of 9", "Orders go straight to production"],
     cta: {
       heading: "Patching the same store over and over?",
       body: "If you're paying to maintain several versions of one business, I'll tell you plainly whether to fix them or fold them into one.",
@@ -146,11 +146,11 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
       {
         heading: "The Architecture",
-        body: "One Next.js and TypeScript application with Prisma over PostgreSQL. Each storefront becomes a tenant with its own catalog, branding, and customers, sharing one codebase and one deployment pipeline. Orders flow straight into the print shop's production system instead of being re-keyed by hand.",
+        body: "One Next.js and TypeScript application with Prisma over PostgreSQL. Each storefront is a tenant with its own catalog, branding, and customers, sharing one codebase and one deployment pipeline. Orders flow straight into the print shop's production system instead of being re-keyed by hand.",
       },
       {
         heading: "The Results",
-        body: "This one is still being built, so these are targets, not results yet. Nine codebases become one. Security patches ship once instead of nine times. A new customer program launches as a tenant configuration instead of a new server, and orders land in production without anyone retyping them.",
+        body: "All nine stores are live on the new platform. Nine codebases are now one, so a security patch ships once instead of nine times. Orders go straight into the print shop's production system without anyone retyping them. The platform is built so that a new customer program can be added as a tenant configuration instead of a new server.",
       },
     ],
   },
