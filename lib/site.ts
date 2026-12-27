@@ -84,6 +84,6 @@ export const OFFER_ROUTE_UPDATED: Record<OfferRoute, string> = {
   "/spreadsheet-replacement": "2026-12-27",
   "/print-shops": "2026-12-27",
   "/ai-app-review": "2026-12-27",
-  "/app-rescue": "2026-12-14",
+  "/app-rescue": "2026-12-27",
   "/talks": "2026-12-21",
 };
