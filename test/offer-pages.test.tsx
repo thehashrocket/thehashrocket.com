@@ -348,6 +348,13 @@ describe("/care-plan", () => {
     expect(blocks.find((b) => b["@type"] === "FAQPage").mainEntity).toHaveLength(content.careFaqs.length);
   });
 
+  // Value: protects=the review page names the one-app price on its care plan link; fails_when=the price drops out or becomes
+  //   the range; why_new=the link had no price (buyer review, 2026-12-27); seam=none; no_claim=an app that is more than one system
+  it("has its one-app price on the review page's link", () => {
+    const link = renderPage(ReviewPage).container.querySelector('a[href="/care-plan"]')!;
+    expect(link.textContent).toContain(`${offers.formatUsd(offers.CARE_PLAN_MIN)} a month for one app`);
+  });
+
   it("is linked from both offer pages, and the sprint no longer says upkeep is on request", () => {
     for (const Page of [SprintPage, ReviewPage]) {
       const hrefs = [...renderPage(Page).container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
@@ -367,6 +374,36 @@ describe("/print-shops", () => {
     for (const result of study.results) expect(text).toContain(result);
     for (const step of study.diagram) expect(text).toContain(step);
     expect(text).toContain("One print shop, after rollout:");
+  });
+
+  // Value: protects=a print shop owner sees what connecting, building and upkeep cost, from lib/offers, beside each answer
+  //   and in the FAQ; fails_when=a cost drops out, a build is priced like a sprint, or the care plan loses its link;
+  //   why_new=the page had no price and no care plan (buyer review, 2026-12-27); seam=none; no_claim=what a given shop pays
+  it("prices each answer, with the care plan after the sprint and the build", () => {
+    const { container } = renderPage(PrintPage);
+    const cost = (path: string) => {
+      const row = [...container.querySelectorAll("h3")].find((h) => h.textContent === path)!.parentElement!;
+      const dd = [...row.querySelectorAll("dt")].find((dt) => dt.textContent === "Cost")!.nextElementSibling!;
+      return { text: dd.textContent!.trim(), hrefs: [...dd.querySelectorAll("a")].map((a) => a.getAttribute("href")) };
+    };
+    const buy = cost("Configure a packaged print MIS");
+    expect(buy.text).not.toMatch(/\$/);
+    expect(buy.hrefs).toEqual([]);
+    const connect = cost("Connect what you already run");
+    expect(connect.text).toContain(`one automation sprint: ${offers.formatSprintPrice()}, ${offers.SPRINT_WEEKS} weeks`);
+    expect(connect.text).toContain(`Then I keep it running for ${offers.formatConnectedCarePrice()} a month, if you want it.`);
+    expect(connect.hrefs).toEqual(["/care-plan"]);
+    const build = cost("Build custom");
+    expect(build.text).toContain(`Larger builds start at ${offers.formatUsd(offers.BUILD_PRICE_FLOOR)}.`);
+    expect(build.text).toContain(`Then I keep it running for ${offers.careRangeText()}, if you want it.`);
+    expect(build.text).not.toContain(offers.formatSprintPrice());
+    expect(build.hrefs).toEqual(["/care-plan"]);
+
+    const faq = jsonLd(container).find((b) => b["@type"] === "FAQPage");
+    const answer = faq.mainEntity.find((q: { name: string }) => q.name === "What does it cost?").acceptedAnswer.text;
+    for (const price of [offers.formatSprintPrice(), offers.formatUsd(offers.BUILD_PRICE_FLOOR), offers.careRangeText()]) {
+      expect(answer).toContain(price);
+    }
   });
 
   it("keeps the MIS comparison out of the FAQ JSON-LD and mounts no scene", () => {

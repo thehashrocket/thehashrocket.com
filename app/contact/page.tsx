@@ -48,7 +48,8 @@ export default async function ContactPage({
         {/* Without Cal.com this link would point back at this page */}
         {getBookingUrl(source) && (
           <div className={phone ? "mb-6" : "mb-12"}>
-            <BookingLink source={source} />
+            {/* "Let's Talk" opens this page with no source; "contact" is the tag ContactForm's booking link uses too. */}
+            <BookingLink source={source ?? "contact"} />
           </div>
         )}
 

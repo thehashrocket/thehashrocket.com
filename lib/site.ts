@@ -80,8 +80,8 @@ export const OFFER_ROUTE_UPDATED: Record<OfferRoute, string> = {
   "/start-with-ai": "2026-12-24",
   "/quickbooks-integration": "2026-12-24",
   "/spreadsheet-replacement": "2026-12-24",
-  "/print-shops": "2026-12-21",
-  "/ai-app-review": "2026-12-25",
+  "/print-shops": "2026-12-27",
+  "/ai-app-review": "2026-12-27",
   "/app-rescue": "2026-12-14",
   "/talks": "2026-12-21",
 };

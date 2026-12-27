@@ -2,6 +2,7 @@
 // case study (caseStudies["print-portal"]), never retyped here. One print shop
 // client: say "a print shop", never imply many.
 import type { FAQ } from "@/lib/locations";
+import { BUILD_PRICE_FLOOR, SPRINT_WEEKS, careRangeText, formatSprintPrice, formatUsd } from "@/lib/offers";
 
 export const PRINT_SHOP_SOURCE = "print-shops";
 
@@ -11,24 +12,42 @@ export const printShopHero = {
     "For print shop owners whose jobs still live on paper tickets and spreadsheets. I built a production portal for a print shop that now runs every job through it, from quote to QuickBooks.",
 };
 
-export const printShopPaths = [
+export interface PrintShopPath {
+  path: string;
+  bestFit: string;
+  disruption: string;
+  ownership: string;
+  cost: string;
+  /**
+   * Adds the care plan line after the cost (ThenCarePlan). A sprint here connects two tools, so one price
+   * applies; a build's system count isn't known before the call, so it shows the range.
+   */
+  thenCarePlan?: "connected" | "range";
+}
+
+export const printShopPaths: PrintShopPath[] = [
   {
     path: "Configure a packaged print MIS",
     bestFit: "Your workflow matches how the software expects a shop to run.",
     disruption: "High at the start: migrating jobs and customers, and retraining every department.",
     ownership: "The vendor maintains it; you pay the subscription and live with its limits.",
+    cost: "The vendor's subscription. If that's your answer, I'll say so on the call.",
   },
   {
     path: "Connect what you already run",
     bestFit: "The tools mostly work, but people retype the same job between them.",
     disruption: "Low: a small integration, and staff keep the screens they know.",
     ownership: "Small and cheap to keep running, though it breaks when a vendor changes its API.",
+    cost: `Connecting two tools can fit one automation sprint: ${formatSprintPrice()}, ${SPRINT_WEEKS} weeks, price fixed before work starts.`,
+    thenCarePlan: "connected",
   },
   {
     path: "Build custom",
     bestFit: "Your shop works in a way no package fits, and the gap costs you every week.",
     disruption: "Medium: migration and staff adoption, staged one department at a time.",
     ownership: "You own it and it needs maintenance, from me or from another engineer.",
+    cost: `Quoted after a call. Larger builds start at ${formatUsd(BUILD_PRICE_FLOOR)}.`,
+    thenCarePlan: "range",
   },
 ];
 
@@ -44,6 +63,10 @@ export const printShopFeatures = [
 ];
 
 export const printShopFaqs: FAQ[] = [
+  {
+    question: "What does it cost?",
+    answer: `It depends which answer fits. Connecting two tools you already run can fit one automation sprint: ${formatSprintPrice()}, ${SPRINT_WEEKS} weeks, fixed before work starts. A full portal that replaces the paper tickets is a larger build, quoted after a call, and those start at ${formatUsd(BUILD_PRICE_FLOOR)}. After either one, the care plan is ${careRangeText()}, if you want it.`,
+  },
   {
     question: "How long does it take to get off paper?",
     answer:

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { Quote } from "@/components/ui/Quote";
+import { SprintThenCare } from "@/components/ui/SprintThenCare";
 import { Timeline } from "@/components/ui/Timeline";
 import { careerEntries, coreStack, domains } from "@/lib/experience";
 import { TALK_MINUTES_MAX, TALK_MINUTES_MIN } from "@/lib/offers";
@@ -60,6 +61,23 @@ export default function AboutPage() {
             When you hire me, the person who designs your system is the same
             person who knows what happens when it breaks. I help teams make
             architectural decisions they won&apos;t regret in two years.
+          </p>
+          <p>
+            I work with AI too. I built a pipeline that{" "}
+            <Link href="/work/grant-discovery" className={inlineLink}>
+              matches applicants with grants
+            </Link>{" "}
+            they would otherwise miss. On my own product, VolunteerReady, I had AI{" "}
+            <Link href="/work/volunteerready" className={inlineLink}>
+              sort the email coming in
+            </Link>
+            , and no reply went out until I approved it.{" "}
+            <Link href="/start-with-ai" className={inlineLink}>
+              See where to start with AI →
+            </Link>
+          </p>
+          <p data-testid="about-offers">
+            You can start small. <SprintThenCare placement="about" />
           </p>
           <p>
             I give a free {TALK_MINUTES_MIN}–{TALK_MINUTES_MAX} minute talk for chambers and business groups.{" "}
