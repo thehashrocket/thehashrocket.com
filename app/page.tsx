@@ -12,11 +12,13 @@ import { accentLink, eyebrow, inlineLink, sectionHeading } from "@/components/ui
 import { getCaseStudySummaries } from "@/lib/case-studies";
 import { sprintStartingPoints, sprintTooBig } from "@/lib/offer-content";
 import {
+  BUILD_PRICE_FLOOR,
   REVIEW_TURNAROUND,
   SPRINT_WEEKS,
   formatCarePrice,
   formatReviewPrice,
   formatSprintPrice,
+  formatUsd,
   offerLadderParts,
 } from "@/lib/offers";
 import { socialMediaQuote } from "@/lib/quotes";
@@ -52,8 +54,9 @@ const proofPoints = [
 
 /**
  * The Services section is one path: the sprint, then the care plan. The QuickBooks,
- * spreadsheet and print-shop pages sit inside the sprint card as places to start, and
- * visitors who aren't at the sprint yet get one of two side doors below. Every
+ * spreadsheet and print-shop pages sit inside the sprint card as places to start. A
+ * custom application is not a third step: its block sits right under the path, for a job
+ * one sprint can't cover. Visitors who aren't at the sprint yet get one of two side doors below. Every
  * OFFER_ROUTES page except /talks has a link here (test/home-services.test.tsx);
  * /talks is for organizers and stays in the footer and on /about.
  */
@@ -97,7 +100,11 @@ const steps: { title: string; body: ReactNode }[] = [
         <Link href="/ai-app-review" className={inlineLink}>
           fixed-fee review
         </Link>
-        . Larger work starts with a paid discovery: I map what exists, find the real problems, and give you a written
+        . Larger work, like a{" "}
+        <Link href="/custom-applications" className={inlineLink}>
+          custom application
+        </Link>
+        , starts with a paid discovery: I map what exists, find the real problems, and give you a written
         plan with estimates. You own the written result either way.
       </>
     ),
@@ -257,6 +264,33 @@ export default function Home() {
                 </div>
               </li>
             </ol>
+
+            <div
+              data-testid="custom-applications"
+              className="mt-4 grid gap-6 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-6 md:p-8 lg:grid-cols-[5fr_7fr] lg:gap-8"
+            >
+              <div>
+                <p className={eyebrow}>Bigger than one process?</p>
+                <h3 className={pathCardTitle}>Custom applications</h3>
+                <p className={pathPrice}>From {formatUsd(BUILD_PRICE_FLOOR)}</p>
+              </div>
+              <div>
+                <p className="max-w-[640px] leading-relaxed text-[var(--text-secondary)]">
+                  I also design and build whole web applications: the system your team works in all day, a portal
+                  your customers log in to, or a product of your own. I built the warehouse system behind $200M+ a
+                  year in pharma distribution, and the portal a print shop runs 200 jobs a week through.
+                </p>
+                <p className="mt-3 max-w-[640px] leading-relaxed text-[var(--text-secondary)]">
+                  It starts with a paid discovery, so you have a written plan with estimates before you commit to the
+                  build. You own the plan and the code.
+                </p>
+                <div className="mt-6">
+                  <TrackedLink href="/custom-applications" placement="home-services" className={secondaryButton}>
+                    See what I build
+                  </TrackedLink>
+                </div>
+              </div>
+            </div>
 
             <Quote quote={socialMediaQuote} className="mt-16" />
 
