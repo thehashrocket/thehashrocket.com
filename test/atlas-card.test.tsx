@@ -48,6 +48,13 @@ describe("AtlasCard", () => {
     expect(cancelsClick(link)).toBe(false);
   });
 
+  it("tags a study only while it's in progress", () => {
+    const { queryByText, rerender } = render(<AtlasCard {...defaultProps} status="In progress" />);
+    expect(queryByText("In progress")).not.toBeNull();
+    rerender(<AtlasCard {...defaultProps} status="Completed" />);
+    expect(queryByText("In progress")).toBeNull();
+  });
+
   it("leaves the scene to the case-study page", () => {
     const before = useSceneStore.getState();
     const { getByRole } = render(<AtlasCard {...defaultProps} />);

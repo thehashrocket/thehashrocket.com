@@ -58,9 +58,11 @@ describe("/custom-applications", () => {
     expect(container.textContent).not.toMatch(/iPhone|Android|\biOS\b/);
   });
 
-  it("says so when a build isn't finished", () => {
+  it("says a build isn't finished only when it isn't", () => {
     for (const item of applicationKinds) {
-      if (item.caseStudy && caseStudies[item.caseStudy].status === "In progress") expect(item.body).toContain("still being built");
+      if (!item.caseStudy) continue;
+      const unfinished = caseStudies[item.caseStudy].status === "In progress";
+      expect(item.body.includes("still being built"), item.kind).toBe(unfinished);
     }
   });
 

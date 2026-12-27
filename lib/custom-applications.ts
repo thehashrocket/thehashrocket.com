@@ -47,7 +47,7 @@ export const applicationKinds: ApplicationKind[] = [
   },
   {
     kind: "One platform in place of several",
-    body: "A print company has nine aging online stores, each with its own code and its own patches to keep up with. I'm rebuilding them as one application where each store keeps its own catalog and branding. This one is still being built.",
+    body: "A print company ran nine aging online stores, each with its own code and its own patches to keep up with. I rebuilt them as one application where each store keeps its own catalog and branding. All nine are live on it, and their orders go straight into the print shop's production system.",
     caseStudy: "storefront-consolidation",
   },
 ];
