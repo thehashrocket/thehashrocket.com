@@ -49,6 +49,27 @@ describe.each([
   });
 });
 
+// Value: protects=About and Work each say he builds applications and link the page; fails_when=either link drops out, loses its
+//   placement, or About retypes the price; why_new=neither named it as a service (Jason, 2026-12-27); seam=as above;
+//   no_claim=layout
+describe("custom applications", () => {
+  it.each([
+    ["about", AboutPage],
+    ["work", WorkPage],
+  ])("/%s links the page", (placement, Page) => {
+    const { container } = render(<Page />);
+    const links = container.querySelectorAll('a[href="/custom-applications"]');
+    expect(links).toHaveLength(1);
+    fireEvent.click(links[0]);
+    expect(trackEvent).toHaveBeenLastCalledWith("offer_click", { route: "/custom-applications", placement });
+  });
+
+  it("/about gives the starting price and the discovery", () => {
+    const line = render(<AboutPage />).container.querySelector('[data-testid="about-builds"]')!;
+    expect(line.textContent).toContain(`start at ${offers.formatUsd(offers.BUILD_PRICE_FLOOR)}, after a paid discovery.`);
+  });
+});
+
 describe("/about", () => {
   it("says what he has built with AI, as far as the case studies go", () => {
     const { container } = render(<AboutPage />);

@@ -21,6 +21,7 @@ describe("normalizeSource", () => {
       "spreadsheet-replacement",
       "automation-sprint",
       "care-plan",
+      "custom-applications",
       "start-with-ai",
       "talks",
       "talk-attendee",

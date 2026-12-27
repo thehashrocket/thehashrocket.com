@@ -1,0 +1,107 @@
+// Copy for /custom-applications: designing and building a whole web application. Every example is
+// an existing case study, told only as far as that study goes. Don't add a kind of application that has
+// no case study behind it, and don't add hours, dollars, timelines or counts Jason hasn't supplied. Say "web
+// application": whether he takes on mobile apps is his to decide (asked 2026-12-27).
+import type { FAQ } from "@/lib/locations";
+import { BUILD_PRICE_FLOOR, SPRINT_WEEKS, careRangeText, formatSprintPrice, formatUsd } from "@/lib/offers";
+
+export const CUSTOM_APPLICATIONS_SOURCE = "custom-applications";
+
+const buildFloor = formatUsd(BUILD_PRICE_FLOOR);
+
+export const customApplicationsHero = {
+  headline: "Software built around how your business works.",
+  subline:
+    "For owners whose work has outgrown spreadsheets, paper or the software they can buy. I design and build web applications: the system your team works in all day, the portal your customers log in to, or a product of your own.",
+  priceLine: `From ${buildFloor} · starts with a paid discovery`,
+};
+
+export interface ApplicationKind {
+  kind: string;
+  /** The real example. Keep to what the case study says. */
+  body: string;
+  caseStudy: string;
+}
+
+export const applicationKinds: ApplicationKind[] = [
+  {
+    kind: "A system your team works in",
+    body: "A pharmaceutical distributor ran its warehouses on spreadsheets and legacy tools. I built one warehouse system with barcode workflows, automated compliance checks and live inventory across facilities. It handles $200M+ in distribution a year, and the business grew from one facility to four without a rebuild.",
+    caseStudy: "pharma-wms",
+  },
+  {
+    kind: "A portal your staff and customers share",
+    body: "A print shop ran every job on a paper ticket. Now each of its four departments opens a live queue, clients approve proofs online, and invoices sync with QuickBooks. The portal handles 200 jobs a week, and no paper tickets are left.",
+    caseStudy: "print-portal",
+  },
+  {
+    kind: "A product of your own",
+    body: "VolunteerReady is mine. I took it from an empty repo to a live platform where nonprofits post opportunities, screen volunteers, order background checks and track hours, with billing built in. You can open it and look around.",
+    caseStudy: "volunteerready",
+  },
+  {
+    kind: "One platform in place of several",
+    body: "A print company has nine aging online stores, each with its own code and its own patches to keep up with. I'm rebuilding them as one application where each store keeps its own catalog and branding. This one is still being built.",
+    caseStudy: "storefront-consolidation",
+  },
+];
+
+export const buildSteps = [
+  "We start with a 20-minute call. You tell me what the software has to do and who would use it, and I tell you whether you need a custom application at all.",
+  "Then comes a paid discovery. I map how the work gets done today, find the real problems and give you a written plan with estimates. You own that plan, whatever you decide next.",
+  "If you go ahead, we agree on the scope and the price before the build starts.",
+  "The application ships, and you get a handoff you can follow. You own the code, and the accounts it runs on are in your name.",
+];
+
+export interface BuildPath {
+  path: string;
+  bestFit: string;
+  cost: string;
+  /** Adds the care plan line after the cost (ThenCarePlan), with the range: a build's system count isn't known before the call. */
+  thenCarePlan?: true;
+}
+
+export const buildPaths: BuildPath[] = [
+  {
+    path: "Buy it",
+    bestFit: "Software made for your industry already works the way you do.",
+    cost: "A subscription. If that's your answer, I'll say so on the call.",
+  },
+  {
+    path: "Automate one process",
+    bestFit: "The tools you have mostly work, and one job in between them eats the hours.",
+    cost: `One automation sprint: ${formatSprintPrice()}, ${SPRINT_WEEKS} weeks, price fixed before work starts.`,
+  },
+  {
+    path: "Build an application",
+    bestFit: "Several people, locations or customers would depend on it, and nothing you can buy fits how you work.",
+    cost: `Builds start at ${buildFloor}. The discovery comes first and is quoted after the call.`,
+    thenCarePlan: true,
+  },
+];
+
+export const customApplicationsFaqs: FAQ[] = [
+  {
+    question: "What does a custom application cost?",
+    answer: `Builds start at ${buildFloor}. A paid discovery comes first, quoted after a 20-minute call, and its written plan gives you the estimates for the build. After launch, the care plan is ${careRangeText()}, if you want it.`,
+  },
+  {
+    question: "How long does a build take?",
+    answer:
+      "It depends on how much the application has to do and how many people it has to work for. The written plan from the discovery comes with estimates, so you see them before you commit to the build.",
+  },
+  {
+    question: "Do I have to start with something this big?",
+    answer: `No. If one process causes most of the trouble, start there: an automation sprint takes on that one process for ${formatSprintPrice()} in ${SPRINT_WEEKS} weeks. If the job turns out to be bigger than a sprint, I'll tell you on the call.`,
+  },
+  {
+    question: "Will it work with the software we already use?",
+    answer:
+      "That's usually part of the job. The distributor's and the print shop's systems both sync with QuickBooks, and VolunteerReady connects to Stripe for billing and to two background check services.",
+  },
+  {
+    question: "Who owns the code and the logins, and what if you're away?",
+    answer:
+      "You own the code. The accounts it runs on are in your name, billed to you directly, and you keep the main login. If I'm away, or you'd rather work with someone else later, any developer can pick it up.",
+  },
+];

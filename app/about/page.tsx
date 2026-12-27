@@ -5,8 +5,9 @@ import { ClosingCta } from "@/components/ui/ClosingCta";
 import { Quote } from "@/components/ui/Quote";
 import { SprintThenCare } from "@/components/ui/SprintThenCare";
 import { Timeline } from "@/components/ui/Timeline";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import { careerEntries, coreStack, domains } from "@/lib/experience";
-import { TALK_MINUTES_MAX, TALK_MINUTES_MIN } from "@/lib/offers";
+import { BUILD_PRICE_FLOOR, TALK_MINUTES_MAX, TALK_MINUTES_MIN, formatUsd } from "@/lib/offers";
 import { coworkerQuotes } from "@/lib/quotes";
 import { inlineLink } from "@/components/ui/styles";
 import { GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
@@ -78,6 +79,13 @@ export default function AboutPage() {
           </p>
           <p data-testid="about-offers">
             You can start small. <SprintThenCare placement="about" />
+          </p>
+          <p data-testid="about-builds">
+            When a business needs software of its own, I design and build that too.{" "}
+            <TrackedLink href="/custom-applications" placement="about" className={inlineLink}>
+              Custom applications
+            </TrackedLink>{" "}
+            start at {formatUsd(BUILD_PRICE_FLOOR)}, after a paid discovery.
           </p>
           <p>
             I give a free {TALK_MINUTES_MIN}–{TALK_MINUTES_MAX} minute talk for chambers and business groups.{" "}

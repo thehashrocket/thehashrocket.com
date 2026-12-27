@@ -25,6 +25,7 @@ const Home = (await import("@/app/page")).default;
 const { Footer } = await import("@/components/layout/Footer");
 const { OFFER_ROUTES } = await import("@/lib/site");
 const offers = await import("@/lib/offers");
+const { caseStudies } = await import("@/lib/case-studies");
 const { WORKSHEET } = await import("@/lib/talk");
 
 afterEach(cleanup);
@@ -57,6 +58,23 @@ describe("homepage Services path", () => {
       "/print-shops",
     ]);
     expect(hrefsIn(steps[1])).toEqual(["/care-plan"]);
+  });
+
+  // Value: protects=a visitor sees right under the path that he builds whole applications, with the starting price, the
+  //   discovery and the two systems that back it, while the path stays two steps; fails_when=the block leaves the
+  //   Services section, moves above the path or into it, retypes the price, or claims more than the case studies;
+  //   why_new=the homepage never named app development as a service (Jason, 2026-12-27); seam=none; no_claim=layout
+  it("names custom applications right after the path, from the build price", () => {
+    const { getByTestId } = render(<Home />);
+    const block = getByTestId("custom-applications");
+    expect(getByTestId("offer-path").nextElementSibling).toBe(block);
+    expect(block.querySelector("h3")?.textContent).toBe("Custom applications");
+    expect(block.textContent).toContain(`From ${offers.formatUsd(offers.BUILD_PRICE_FLOOR)}`);
+    expect(block.textContent).toContain("starts with a paid discovery");
+    expect(hrefsIn(block)).toEqual(["/custom-applications"]);
+    expect(block.textContent).toContain("$200M+ a year in pharma distribution");
+    expect(caseStudies["pharma-wms"].results).toContain("$200M+ annual distribution");
+    expect(block.textContent).toContain(caseStudies["print-portal"].results[0]);
   });
 
   // Value: protects=an owner with a one-person spreadsheet sees what the sprint price buys and what replacing it starts at;

@@ -72,12 +72,13 @@ E2E runs two dev servers: port 3178 with booking off, and port 3179 with a fake 
 
 ```
 app/                    Routes (App Router)
-  ├── page.tsx          Homepage (hero, proof strip, services, selected work, why me, how it works, CTA). Services is one path (`data-testid="offer-path"`): the sprint card, then the care plan card, 7 / 5 on the 12-column lg grid, prices from `lib/offers.ts`. The QuickBooks, spreadsheet and print-shop pages are links inside the sprint card (`sprintStartingPoints` in `lib/offer-content.ts`), and `sideDoors` below cover "where do I start with AI" and app review/rescue. Every `OFFER_ROUTES` page except `/talks` is linked here
+  ├── page.tsx          Homepage (hero, proof strip, services, selected work, why me, how it works, CTA). Services is one path (`data-testid="offer-path"`): the sprint card, then the care plan card, 7 / 5 on the 12-column lg grid, prices from `lib/offers.ts`. The QuickBooks, spreadsheet and print-shop pages are links inside the sprint card (`sprintStartingPoints` in `lib/offer-content.ts`), a custom applications block (`data-testid="custom-applications"`) sits right under the path, and `sideDoors` below cover "where do I start with AI" and app review/rescue. Every `OFFER_ROUTES` page except `/talks` is linked here
   ├── opengraph-image.tsx  Homepage OG image (1200×630 via next/og)
   ├── about/            About page + opengraph-image.tsx
   ├── automation-sprint/ Fixed-price automation sprint offer + opengraph-image.tsx (Service AggregateOffer + FAQ JSON-LD)
   ├── ai-app-review/    Fixed-fee AI-built app review offer + opengraph-image.tsx (Service + FAQ JSON-LD)
   ├── care-plan/        Monthly care plan + opengraph-image.tsx (Service with a monthly UnitPriceSpecification + FAQ JSON-LD)
+  ├── custom-applications/ Whole web applications, from the build price after a paid discovery + opengraph-image.tsx (Service + FAQ JSON-LD, no offer)
   ├── contact/          Contact form + opengraph-image.tsx
   ├── lab/              Side projects page + opengraph-image.tsx
   ├── work/             Case studies index + opengraph-image.tsx

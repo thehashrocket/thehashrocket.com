@@ -60,6 +60,14 @@ const pages: PageRow[] = [
     firstScreen: 560,
   },
   {
+    path: "/custom-applications",
+    source: "custom-applications",
+    h1: /Software built around how your business works\./,
+    fact: /From \$[\d,]+ · starts with a paid discovery/,
+    ctaText: /Book a 20-minute call|Start a conversation/,
+    firstScreen: false,
+  },
+  {
     path: "/start-with-ai",
     source: "start-with-ai",
     h1: "Where do I start with AI?",

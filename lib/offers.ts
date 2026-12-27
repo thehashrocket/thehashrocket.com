@@ -168,7 +168,7 @@ export function offerLadderParts(framing: ReviewFraming = REVIEW_FRAMING): Ladde
   }
   parts.push(
     { offer: null, text: ". " },
-    { offer: "build", text: `Larger builds start at ${formatUsd(BUILD_PRICE_FLOOR)}` },
+    { offer: "build", text: `Larger builds start at ${formatUsd(BUILD_PRICE_FLOOR)}`, href: "/custom-applications" },
     { offer: null, text: ". Keep it running for " },
     { offer: "care", text: `${formatCarePrice()} a month`, href: "/care-plan" },
     { offer: null, text: "." },

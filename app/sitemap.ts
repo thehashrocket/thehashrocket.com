@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
-    { url: baseUrl, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 1 },
+    { url: baseUrl, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 1 },
     { url: `${baseUrl}/work`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.8 },
     ...caseStudyEntries,
     ...locationEntries,

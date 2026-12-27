@@ -149,6 +149,9 @@ export default function SpreadsheetReplacementPage() {
             <Link href="/automation-sprint" className={`inline-flex min-h-11 items-center ${accentLink}`}>
               See how the automation sprint works →
             </Link>
+            <Link href="/custom-applications" className={`inline-flex min-h-11 items-center ${accentLink}`}>
+              See how building a real system works →
+            </Link>
             <Link href="/quickbooks-integration" className={`inline-flex min-h-11 items-center ${accentLink}`}>
               Retyping orders into QuickBooks? See the QuickBooks page →
             </Link>

@@ -162,7 +162,7 @@ describe("the pricing ladder", () => {
 
   it("links each priced offer to its page", () => {
     const hrefs = offerLadderParts("small-door").flatMap((part) => (part.href ? [part.href] : []));
-    expect(hrefs).toEqual(["/automation-sprint", "/ai-app-review", "/care-plan"]);
+    expect(hrefs).toEqual(["/automation-sprint", "/ai-app-review", "/custom-applications", "/care-plan"]);
   });
 });
 

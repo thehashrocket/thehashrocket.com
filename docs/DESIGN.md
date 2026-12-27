@@ -203,4 +203,5 @@
 | 2026-11-04 | Homepage hero uses the 64px page-title size, not 96px | The longer headline and the photo column do not fit at hero display size. |
 | 2026-11-04 | Selected work replaces the Atlas sections | The homepage plan features four outcome-first studies. |
 | 2026-12-21 | Homepage Services is one path, two cards | Eight equal offer cards read as a menu. The sprint (7 columns) leads to the care plan (5 columns); narrower pages sit inside the sprint card, and two side doors sit below. |
+| 2026-12-27 | Custom applications block under the path | One full-width card with no step number and a secondary button, so the sprint stays the first thing to press. |
 | 2026-11-15 | Buyer facts in body text, not mono fine print | A fact a buyer decides on (price conditions, location, format) read as fine print in 12–14px gray mono. Mono stays for labels, eyebrows and numbers. |

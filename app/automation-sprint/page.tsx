@@ -137,6 +137,9 @@ export default function AutomationSprintPage() {
             ))}
           </ul>
           <p className={`mt-4 ${heroFact}`}>{sprintTooBig}</p>
+          <Link href="/custom-applications" className={`mt-2 ${accentLink}`}>
+            Need a whole application? See what I build →
+          </Link>
         </div>
       </section>
 
