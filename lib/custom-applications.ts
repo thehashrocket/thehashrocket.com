@@ -1,7 +1,8 @@
-// Copy for /custom-applications: designing and building a whole web application. Every example is
-// an existing case study, told only as far as that study goes. Don't add a kind of application that has
-// no case study behind it, and don't add hours, dollars, timelines or counts Jason hasn't supplied. Say "web
-// application": whether he takes on mobile apps is his to decide (asked 2026-12-27).
+// Copy for /custom-applications: designing and building a whole application, web or mobile (he offers
+// both, 2026-12-27). Every example is an existing case study, told only as far as that study goes, except
+// the mobile one: that is a job on /about, so it claims no results, and nothing here says those apps are part of the
+// Pharma WMS study. Don't name phone platforms or a separate mobile price he hasn't given. Don't add a kind of
+// application with no work behind it, or hours, dollars, timelines or counts he hasn't supplied.
 import type { FAQ } from "@/lib/locations";
 import { BUILD_PRICE_FLOOR, SPRINT_WEEKS, careRangeText, formatSprintPrice, formatUsd } from "@/lib/offers";
 
@@ -12,15 +13,16 @@ const buildFloor = formatUsd(BUILD_PRICE_FLOOR);
 export const customApplicationsHero = {
   headline: "Software built around how your business works.",
   subline:
-    "For owners whose work has outgrown spreadsheets, paper or the software they can buy. I design and build web applications: the system your team works in all day, the portal your customers log in to, or a product of your own.",
+    "For owners whose work has outgrown spreadsheets, paper or the software they can buy. I design and build web and mobile apps: the system your team works in all day, the portal your customers log in to, or a product of your own.",
   priceLine: `From ${buildFloor} · starts with a paid discovery`,
 };
 
 export interface ApplicationKind {
   kind: string;
-  /** The real example. Keep to what the case study says. */
+  /** The real example. Keep to what the case study (or /about) says. */
   body: string;
-  caseStudy: string;
+  /** The case study behind it. Without one, the page links the job on /about instead. */
+  caseStudy?: string;
 }
 
 export const applicationKinds: ApplicationKind[] = [
@@ -33,6 +35,10 @@ export const applicationKinds: ApplicationKind[] = [
     kind: "A portal your staff and customers share",
     body: "A print shop ran every job on a paper ticket. Now each of its four departments opens a live queue, clients approve proofs online, and invoices sync with QuickBooks. The portal handles 200 jobs a week, and no paper tickets are left.",
     caseStudy: "print-portal",
+  },
+  {
+    kind: "A mobile app",
+    body: "From 2018 to 2020 I worked on a distributor's warehouse apps, built with React and React Native. I led development of the system that connected them to its online store.",
   },
   {
     kind: "A product of your own",
@@ -89,6 +95,11 @@ export const customApplicationsFaqs: FAQ[] = [
     question: "How long does a build take?",
     answer:
       "It depends on how much the application has to do and how many people it has to work for. The written plan from the discovery comes with estimates, so you see them before you commit to the build.",
+  },
+  {
+    question: "Do you build mobile apps too?",
+    answer:
+      "Yes, I build for web and mobile. Working out which one your team or your customers need is part of the discovery, so you don't pay for both when one will do.",
   },
   {
     question: "Do I have to start with something this big?",

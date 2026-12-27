@@ -78,7 +78,7 @@ app/                    Routes (App Router)
   ├── automation-sprint/ Fixed-price automation sprint offer + opengraph-image.tsx (Service AggregateOffer + FAQ JSON-LD)
   ├── ai-app-review/    Fixed-fee AI-built app review offer + opengraph-image.tsx (Service + FAQ JSON-LD)
   ├── care-plan/        Monthly care plan + opengraph-image.tsx (Service with a monthly UnitPriceSpecification + FAQ JSON-LD)
-  ├── custom-applications/ Whole web applications, from the build price after a paid discovery + opengraph-image.tsx (Service + FAQ JSON-LD, no offer)
+  ├── custom-applications/ Whole applications, web or mobile, from the build price after a paid discovery + opengraph-image.tsx (Service + FAQ JSON-LD, no offer)
   ├── contact/          Contact form + opengraph-image.tsx
   ├── lab/              Side projects page + opengraph-image.tsx
   ├── work/             Case studies index + opengraph-image.tsx

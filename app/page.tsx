@@ -276,8 +276,8 @@ export default function Home() {
               </div>
               <div>
                 <p className="max-w-[640px] leading-relaxed text-[var(--text-secondary)]">
-                  I also design and build whole web applications: the system your team works in all day, a portal
-                  your customers log in to, or a product of your own. I built the warehouse system behind $200M+ a
+                  I also design and build whole applications, for web and mobile: the system your team works in all
+                  day, a portal your customers log in to, or a product of your own. I built the warehouse system behind $200M+ a
                   year in pharma distribution, and the portal a print shop runs 200 jobs a week through.
                 </p>
                 <p className="mt-3 max-w-[640px] leading-relaxed text-[var(--text-secondary)]">

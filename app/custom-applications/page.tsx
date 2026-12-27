@@ -24,10 +24,10 @@ import { getContactHref } from "@/lib/site";
 const SOURCE = CUSTOM_APPLICATIONS_SOURCE;
 const PAGE_URL = "https://www.jasonshultz.com/custom-applications";
 const DESCRIPTION =
-  "Custom web applications for owner-operated businesses: internal systems, customer portals and products, designed and built by one senior engineer.";
+  "Custom web and mobile apps for owner-operated businesses: internal systems, customer portals and products, designed and built by one senior engineer.";
 
 export const metadata: Metadata = {
-  title: "Custom web application development",
+  title: "Custom web and mobile app development",
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
@@ -39,7 +39,7 @@ export default function CustomApplicationsPage() {
   return (
     <div className="relative">
       {/* Only a starting price is known before the discovery, so the markup carries no offer. */}
-      <ServiceJsonLd name="Custom web application development" description={DESCRIPTION} url={PAGE_URL} />
+      <ServiceJsonLd name="Custom web and mobile app development" description={DESCRIPTION} url={PAGE_URL} />
       <FAQJsonLd faqs={customApplicationsFaqs} />
 
       {/* Hero */}
@@ -63,7 +63,7 @@ export default function CustomApplicationsPage() {
       </section>
       <DimCanvasBelow />
 
-      {/* What I build, each kind with the case study behind it */}
+      {/* What I build, each kind with the work behind it */}
       <section aria-labelledby="application-kinds" className={section}>
         <div className="mx-auto max-w-[1280px]">
           <h2 id="application-kinds" className={sectionHeading}>
@@ -75,9 +75,15 @@ export default function CustomApplicationsPage() {
                 <h3 className="font-display text-2xl font-semibold text-[var(--text-primary)]">{item.kind}</h3>
                 <div>
                   <p className="max-w-[720px] text-lg leading-relaxed text-[var(--text-secondary)]">{item.body}</p>
-                  <Link href={`/work/${item.caseStudy}`} className={`mt-4 ${accentLink}`}>
-                    Read the {caseStudies[item.caseStudy].title} case study →
-                  </Link>
+                  {item.caseStudy ? (
+                    <Link href={`/work/${item.caseStudy}`} className={`mt-4 ${accentLink}`}>
+                      Read the {caseStudies[item.caseStudy].title} case study →
+                    </Link>
+                  ) : (
+                    <Link href="/about" className={`mt-4 ${accentLink}`}>
+                      See where I&apos;ve worked →
+                    </Link>
+                  )}
                 </div>
               </li>
             ))}
