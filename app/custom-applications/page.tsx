@@ -8,7 +8,7 @@ import { DimCanvasBelow } from "@/components/ui/DimCanvasBelow";
 import { NumberedSteps } from "@/components/ui/NumberedSteps";
 import { ThenCarePlan } from "@/components/ui/ThenCarePlan";
 import { FAQSection } from "@/components/ui/geo/FAQSection";
-import { accentLink, eyebrow, offerSummary, section, sectionHeading } from "@/components/ui/styles";
+import { accentLink, eyebrow, heroFact, offerSummary, section, sectionHeading } from "@/components/ui/styles";
 import { caseStudies } from "@/lib/case-studies";
 import {
   CUSTOM_APPLICATIONS_SOURCE,
@@ -53,6 +53,7 @@ export default function CustomApplicationsPage() {
             {customApplicationsHero.subline}
           </p>
           <p className={offerSummary}>{customApplicationsHero.priceLine}</p>
+          <p className={`mt-2 ${heroFact}`}>{customApplicationsHero.priceNote}</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <BookingLink source={SOURCE} />
             <Link href={getContactHref(SOURCE)} className={secondaryButton}>

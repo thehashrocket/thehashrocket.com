@@ -5,7 +5,8 @@
 
 /** AI-built app review: flat fee in US dollars. */
 export const REVIEW_PRICE = 1500;
-export const REVIEW_TURNAROUND = "3 weeks";
+/** From the agreed start date to the written report. Down from 3 weeks (owner decision, 2026-12-27). */
+export const REVIEW_TURNAROUND = "2 weeks";
 /** Reviews taken per month; null hides the line. Revisit with real hours (TODOS.md, 90-day read). */
 export const REVIEW_MONTHLY_CAP: number | null = 2;
 export const REVIEW_MAX_INTEGRATIONS = 3;
@@ -47,6 +48,8 @@ export const TALK_MINUTES_MAX = 45;
 
 /** Larger builds. */
 export const BUILD_PRICE_FLOOR = 10000;
+/** Goes with the build price wherever the copy offers web and mobile together. How much more is quoted, never published (owner decision, 2026-12-27). */
+export const BUILD_BOTH_PLATFORMS_TEXT = "An app for both web and mobile costs more than the starting price.";
 
 /** Know Your Way Out's town study (knowyourwayout.com), quoted in the launch post. Not a consulting offer; it lives here so the price guard in test/claims.test.ts still covers it. */
 export const KYWO_STUDY_PRICE = 99;

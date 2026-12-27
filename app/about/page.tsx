@@ -7,7 +7,7 @@ import { SprintThenCare } from "@/components/ui/SprintThenCare";
 import { Timeline } from "@/components/ui/Timeline";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { careerEntries, coreStack, domains } from "@/lib/experience";
-import { BUILD_PRICE_FLOOR, TALK_MINUTES_MAX, TALK_MINUTES_MIN, formatUsd } from "@/lib/offers";
+import { BUILD_BOTH_PLATFORMS_TEXT, BUILD_PRICE_FLOOR, TALK_MINUTES_MAX, TALK_MINUTES_MIN, formatUsd } from "@/lib/offers";
 import { coworkerQuotes } from "@/lib/quotes";
 import { inlineLink } from "@/components/ui/styles";
 import { GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
@@ -85,7 +85,7 @@ export default function AboutPage() {
             <TrackedLink href="/custom-applications" placement="about" className={inlineLink}>
               Custom applications
             </TrackedLink>{" "}
-            start at {formatUsd(BUILD_PRICE_FLOOR)}, after a paid discovery.
+            start at {formatUsd(BUILD_PRICE_FLOOR)}, after a paid discovery. {BUILD_BOTH_PLATFORMS_TEXT}
           </p>
           <p>
             I give a free {TALK_MINUTES_MIN}–{TALK_MINUTES_MAX} minute talk for chambers and business groups.{" "}

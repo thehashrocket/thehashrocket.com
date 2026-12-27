@@ -12,6 +12,7 @@ import { accentLink, eyebrow, inlineLink, sectionHeading } from "@/components/ui
 import { getCaseStudySummaries } from "@/lib/case-studies";
 import { sprintStartingPoints, sprintTooBig } from "@/lib/offer-content";
 import {
+  BUILD_BOTH_PLATFORMS_TEXT,
   BUILD_PRICE_FLOOR,
   REVIEW_TURNAROUND,
   SPRINT_WEEKS,
@@ -282,7 +283,7 @@ export default function Home() {
                 </p>
                 <p className="mt-3 max-w-[640px] leading-relaxed text-[var(--text-secondary)]">
                   It starts with a paid discovery, so you have a written plan with estimates before you commit to the
-                  build. You own the plan and the code.
+                  build. {BUILD_BOTH_PLATFORMS_TEXT} You own the plan and the code.
                 </p>
                 <div className="mt-6">
                   <TrackedLink href="/custom-applications" placement="home-services" className={secondaryButton}>
