@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-// Value: protects=/custom-applications says what he builds with a case study behind each kind, gives the starting price and
+// Value: protects=/custom-applications says what he builds with real work behind each kind, web and mobile, gives the starting price and
 //   the paid discovery, and still points to the sprint and the care plan; fails_when=a kind loses its study or claims more
 //   than it, an unfinished build reads as finished, a price is retyped, or the page grows a build timeline
 //   he hasn't set; why_new=new page (Jason, 2026-12-27); seam=next/link mocked; no_claim=layout
@@ -21,6 +21,7 @@ vi.mock("next/link", () => ({
 const Page = (await import("@/app/custom-applications/page")).default;
 const { caseStudies } = await import("@/lib/case-studies");
 const { applicationKinds, customApplicationsFaqs } = await import("@/lib/custom-applications");
+const { careerEntries } = await import("@/lib/experience");
 const offers = await import("@/lib/offers");
 
 const hrefs = (el: Element) => [...el.querySelectorAll("a")].map((a) => a.getAttribute("href"));
@@ -29,9 +30,10 @@ const bodyOf = (slug: string) => applicationKinds.find((item) => item.caseStudy 
 afterEach(cleanup);
 
 describe("/custom-applications", () => {
-  it("backs every kind of application with a case study that exists", () => {
+  it("backs every kind of application with a case study that exists, or the job on /about", () => {
     const { container } = render(<Page />);
     for (const item of applicationKinds) {
+      if (!item.caseStudy) continue;
       expect(caseStudies[item.caseStudy], item.kind).toBeDefined();
       expect(hrefs(container), item.kind).toContain(`/work/${item.caseStudy}`);
     }
@@ -40,9 +42,25 @@ describe("/custom-applications", () => {
     expect(bodyOf("print-portal")).toContain(caseStudies["print-portal"].results[0]);
   });
 
+  // The warehouse apps are a job, not a case study: they carry no results and don't borrow the Pharma WMS ones.
+  it("offers mobile, with a job on /about as the only example and no results claimed", () => {
+    const { container } = render(<Page />);
+    const withoutStudy = applicationKinds.filter((item) => !item.caseStudy);
+    expect(withoutStudy.map((item) => item.kind)).toEqual(["A mobile app"]);
+    const row = [...container.querySelectorAll("h3")].find((h) => h.textContent === "A mobile app")!.closest("li")!;
+    expect(hrefs(row)).toEqual(["/about"]);
+    expect(withoutStudy[0].body).toContain("React Native");
+    expect(withoutStudy[0].body).not.toMatch(/%|\$|pharma/i);
+    const job = careerEntries.find((entry) => entry.startYear === 2018)!;
+    expect(job.endYear).toBe(2020);
+    expect(job.summary).toContain("Led development of the system connecting a distributor's warehouse apps to its online store");
+    expect(container.textContent).toContain("Yes, I build for web and mobile.");
+    expect(container.textContent).not.toMatch(/iPhone|Android|\biOS\b/);
+  });
+
   it("says so when a build isn't finished", () => {
     for (const item of applicationKinds) {
-      if (caseStudies[item.caseStudy].status === "In progress") expect(item.body).toContain("still being built");
+      if (item.caseStudy && caseStudies[item.caseStudy].status === "In progress") expect(item.body).toContain("still being built");
     }
   });
 

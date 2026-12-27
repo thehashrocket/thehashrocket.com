@@ -10,8 +10,8 @@ export default async function Image() {
   return new ImageResponse(
     <OgImageTemplate
       label="For business owners"
-      title="Custom web applications"
-      subtitle="Internal systems, customer portals and products"
+      title="Custom applications"
+      subtitle="Web and mobile apps built around how your business works"
     />,
     {
       ...size,

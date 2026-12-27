@@ -81,7 +81,7 @@ export default function AboutPage() {
             You can start small. <SprintThenCare placement="about" />
           </p>
           <p data-testid="about-builds">
-            When a business needs software of its own, I design and build that too.{" "}
+            When a business needs software of its own, I design and build that too, for web and mobile.{" "}
             <TrackedLink href="/custom-applications" placement="about" className={inlineLink}>
               Custom applications
             </TrackedLink>{" "}
