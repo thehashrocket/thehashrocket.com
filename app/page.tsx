@@ -270,7 +270,7 @@ export default function Home() {
               className="mt-4 grid gap-6 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-6 md:p-8 lg:grid-cols-[5fr_7fr] lg:gap-8"
             >
               <div>
-                <p className={eyebrow}>Bigger than one process?</p>
+                <p className={eyebrow}>When you need more than a sprint</p>
                 <h3 className={pathCardTitle}>Custom applications</h3>
                 <p className={pathPrice}>From {formatUsd(BUILD_PRICE_FLOOR)}</p>
               </div>

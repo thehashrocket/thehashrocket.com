@@ -81,7 +81,7 @@ export const buildPaths: BuildPath[] = [
   {
     path: "Build an application",
     bestFit: "Several people, locations or customers would depend on it, and nothing you can buy fits how you work.",
-    cost: `Builds start at ${buildFloor}. The discovery comes first and is quoted after the call.`,
+    cost: `The discovery comes first and is quoted after the call. Builds start at ${buildFloor}.`,
     thenCarePlan: true,
   },
 ];
