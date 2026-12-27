@@ -66,7 +66,7 @@ describe("owner gate inputs", () => {
       "CARE_PLAN_MAX",
       "CARE_PLAN_HOURS",
       "CARE_PLAN_MAX_HOURS",
-      "CARE_PLAN_MAX_SYSTEMS",
+      "CARE_PLAN_MAX_ITEMS",
       "BUILD_PRICE_FLOOR",
     ] as const;
     for (const key of numeric) {
@@ -85,13 +85,13 @@ describe("owner gate inputs", () => {
     expect(SPRINT_PRICE_MIN).toBeLessThan(SPRINT_PRICE_MAX);
     expect(SPRINT_PRICE_MAX).toBeLessThan(BUILD_PRICE_FLOOR);
     expect(CARE_PLAN_MIN).toBeLessThan(CARE_PLAN_MAX);
-    // Value: protects=the care tiers stay coherent: more systems buys more hours, and the second tier reads "2–N systems";
+    // Value: protects=the care tiers stay coherent: covering more buys more hours, and the second tier reads "2–N sites, apps or automations";
     //   fails_when=CARE_PLAN_HOURS reaches CARE_PLAN_MAX_HOURS (formatCareHours throws on every page) or
-    //   CARE_PLAN_MAX_SYSTEMS drops below 2 ("2–1 systems"); why_new=render tests only fail on the throw, by stack trace,
-    //   and never on the tier label; seam=none; no_claim=the owner's chosen hours and system counts are right
+    //   CARE_PLAN_MAX_ITEMS drops below 2 ("2–1 sites"); why_new=render tests only fail on the throw, by stack trace,
+    //   and never on the tier label; seam=none; no_claim=the owner's chosen hours and counts are right
     expect(offers.CARE_PLAN_HOURS).toBeLessThan(offers.CARE_PLAN_MAX_HOURS);
     expect(offers.formatCareHours()).toBe(`${offers.CARE_PLAN_HOURS}–${offers.CARE_PLAN_MAX_HOURS}`);
-    expect(offers.CARE_PLAN_MAX_SYSTEMS).toBeGreaterThanOrEqual(2);
+    expect(offers.CARE_PLAN_MAX_ITEMS).toBeGreaterThanOrEqual(2);
     if (REVIEW_FRAMING === "small-door") expect(REVIEW_PRICE).toBeLessThan(SPRINT_PRICE_MAX);
   });
 

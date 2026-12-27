@@ -43,7 +43,7 @@ describe.each([
     const line = render(<Page />).container.querySelector(`[data-testid="${placement}-offers"]`)!;
     expect(hrefs(line)).toEqual(["/automation-sprint", "/care-plan"]);
     expect(line.textContent).toContain(`one process for ${offers.formatSprintPrice()}`);
-    expect(line.textContent).toContain(`${offers.formatCarePrice()} a month, if you want it.`);
+    expect(line.textContent).toContain(`${offers.formatSingleCarePrice()} a month, if you want it.`);
     fireEvent.click(line.querySelector("a")!);
     expect(trackEvent).toHaveBeenLastCalledWith("offer_click", { route: "/automation-sprint", placement });
   });
