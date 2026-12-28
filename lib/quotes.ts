@@ -1,6 +1,6 @@
 // Words other people wrote about working with Jason, from their recommendations of him.
-// Rules (docs/DOMAIN.md, "Quotes rule"): each quote is word for word, and starts with an ellipsis if it
-// starts mid-sentence; people appear by first name and last initial, never with a surname, employer or
+// Rules (docs/DOMAIN.md, "Quotes rule"): each quote is word for word, with an ellipsis where it starts
+// or stops mid-sentence; people appear by first name and last initial, never with a surname, employer or
 // link; the year they wrote it always shows; and someone who wasn't a client is never labeled as one.
 // No Review or rating markup: these are old recommendations, not ratings of today's offers.
 
@@ -49,6 +49,13 @@ export const coworkerQuotes: Quote[] = [
     text: "The group feedback regarding his code was always very positive, and while he's fantastic for big projects, he's not ‘too good’ for small ones.",
     name: "Cory R.",
     who: "CEO of an education software company when I worked there",
+    year: 2016,
+    client: false,
+  },
+  {
+    text: "…he designed a ReactJS application to replace one of our larger legacy Ruby apps…",
+    name: "Sean J.",
+    who: "a former teammate",
     year: 2016,
     client: false,
   },

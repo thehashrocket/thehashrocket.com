@@ -97,7 +97,7 @@ export default function AboutPage() {
 
         <section aria-labelledby="coworker-quotes" className="mt-16">
           <h2 id="coworker-quotes" className="mb-8 font-display text-xl font-semibold text-[var(--text-primary)]">
-            From someone I&apos;ve worked with
+            From people I&apos;ve worked with
           </h2>
           <div className="flex flex-col gap-10">
             {coworkerQuotes.map((quote) => (
