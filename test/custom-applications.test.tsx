@@ -53,7 +53,8 @@ describe("/custom-applications", () => {
     expect(withoutStudy[0].body).not.toMatch(/%|\$|pharma/i);
     const job = careerEntries.find((entry) => entry.startYear === 2018)!;
     expect(job.endYear).toBe(2020);
-    expect(job.summary).toContain("Led development of the system connecting a distributor's warehouse apps to its online store");
+    expect(job.summary).toContain("Led development of the system connecting a distributor's React Native warehouse apps to its online store");
+    expect(job.technologies).toContain("React Native");
     expect(container.textContent).toContain("Yes, I build for web and mobile.");
     expect(container.textContent).not.toMatch(/iPhone|Android|\biOS\b/);
   });
