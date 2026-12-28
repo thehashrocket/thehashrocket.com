@@ -49,13 +49,13 @@ export const careerEntries: CareerEntry[] = [
     endYear: 2020,
     location: "Saint George, UT",
     summary:
-      "Led development of the system connecting a distributor's warehouse apps to its online store, including UPS labels, stored and scheduled payments, and real-time reports for executives.",
+      "Led development of the system connecting a distributor's React Native warehouse apps to its online store, including UPS labels, stored and scheduled payments, and real-time reports for executives.",
     highlights: [
       "Built a warehouse management system handling $200M+ in annual pharmaceutical distribution",
       "Designed barcode-driven workflows and real-time inventory tracking across 4 facilities",
       "Achieved 98% reduction in compliance incidents",
     ],
-    technologies: ["Ruby on Rails", "React", "PostgreSQL", "Redis", "AWS"],
+    technologies: ["Ruby on Rails", "React", "React Native", "PostgreSQL", "Redis", "AWS"],
   },
   {
     description: "Full-stack web application development",
