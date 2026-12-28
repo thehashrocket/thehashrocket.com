@@ -336,6 +336,20 @@ describe("/care-plan", () => {
     expect(sprint).toContain("I also watch for bad or missing data");
   });
 
+  // Value: protects=an owner with a web and a mobile app sees they count as two, what the pair costs, and who does the app store
+  //   releases; fails_when=the counting rule leaves the price section or the FAQ, or the releases go unmentioned; why_new=the
+  //   plan never mentioned mobile (buyer review, 2026-12-28); seam=none; no_claim=how long a store's review takes
+  it("counts a web app and its mobile app as two and says who handles app store releases", () => {
+    const { text } = renderPage(CarePage);
+    expect(content.carePriceLine).toContain("A web app and its mobile app count as two.");
+    expect(text).toContain(content.carePriceLine);
+    const updates = content.careCoverage.find((r) => r.title === "Updates")!;
+    expect(updates.note).toContain("the app store accounts are yours and I handle the releases");
+    expect(text).toContain(updates.note!);
+    const answer = content.careFaqs.find((faq) => /mobile apps/.test(faq.question))!.answer;
+    expect(answer).toContain(`${offers.formatUsd(offers.CARE_PLAN_MAX)} a month for the pair, with ${offers.CARE_PLAN_MAX_HOURS} hours included`);
+  });
+
   it("publishes a monthly price range and the FAQ as JSON-LD", () => {
     const blocks = jsonLd(renderPage(CarePage).container);
     const service = blocks.find((b) => b["@type"] === "Service");

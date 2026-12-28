@@ -81,6 +81,22 @@ describe("/custom-applications", () => {
     expect(text).not.toMatch(/undefined|NaN/);
   });
 
+  // Value: protects=the page says when a build is paid, in the steps and as a question, and what upkeep of a mobile app costs;
+  //   fails_when=either place drops the three payments, or web plus mobile is priced as one app; why_new=a buyer couldn't see
+  //   when $10,000 falls due (buyer review, 2026-12-28); seam=none; no_claim=how he invoices
+  it("says a build is paid in thirds, and web plus mobile is two apps on the care plan", () => {
+    const { container } = render(<Page />);
+    const steps = container.querySelector("ol")!.textContent;
+    expect(offers.BUILD_PAYMENT_TEXT).toMatch(/a third to start, a third once .*working version together, and a third at launch/);
+    expect(steps).toContain(offers.BUILD_PAYMENT_TEXT);
+    const answer = (question: RegExp) => customApplicationsFaqs.find((faq) => question.test(faq.question))!.answer;
+    expect(answer(/When do I pay/)).toContain(offers.BUILD_PAYMENT_TEXT);
+    const upkeep = answer(/looks after a mobile app/);
+    expect(upkeep).toContain(offers.CARE_BOTH_PLATFORMS_TEXT);
+    expect(upkeep).toContain(`${offers.formatUsd(offers.CARE_PLAN_MAX)} a month`);
+    expect(upkeep).toContain("The app store accounts are yours, and I handle the releases.");
+  });
+
   it("rules out buying and a single sprint before a build", () => {
     const { container } = render(<Page />);
     const row = [...container.querySelectorAll("h3")].find((h) => h.textContent === "Automate one process")!.parentElement!;
