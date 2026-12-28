@@ -4,6 +4,7 @@
 import type { FAQ } from "@/lib/locations";
 import {
   BUILD_PRICE_FLOOR,
+  CARE_BOTH_PLATFORMS_TEXT,
   CARE_PLAN_HOURS,
   CARE_PLAN_MAX,
   CARE_PLAN_MAX_HOURS,
@@ -229,6 +230,7 @@ export const careCoverage: CareCoverage[] = [
   {
     title: "Updates",
     body: "Security updates within a week and routine updates monthly, tested first (in staging when your system has one). Updates are included and don't use your hours.",
+    note: "For a mobile app, the app store accounts are yours and I handle the releases. The stores review each one and decide when it goes live.",
   },
   {
     title: "Included hours each month",
@@ -253,7 +255,7 @@ export const careTiers: { covers: string; price: string; hours: string }[] = [
 ];
 
 /** An automation counts as one, whatever it connects (owner decision, 2026-12-27). Systems only move the sprint's own price. */
-export const carePriceLine = `An automation counts as one, however many systems it connects, so what one sprint builds is ${formatSingleCarePrice()} a month. A site or app counts as one if it has one production deployment.`;
+export const carePriceLine = `An automation counts as one, however many systems it connects, so what one sprint builds is ${formatSingleCarePrice()} a month. A site or app counts as one if it has one production deployment. ${CARE_BOTH_PLATFORMS_TEXT}`;
 
 /** The reply is an acknowledgment and a plan, never a promise the fix lands that day. */
 export const careHoursOut =
@@ -315,6 +317,10 @@ export const careFaqs: FAQ[] = [
     question: "Who owns the code and the logins, and what if you're away?",
     answer:
       "You own the code, and the care plan doesn't change that. The accounts are in your name, and you keep the main login. I tell you about planned days off ahead of time. If I'm away, or you decide to stop the plan, any developer can pick it up.",
+  },
+  {
+    question: "Do you look after mobile apps?",
+    answer: `Yes. ${CARE_BOTH_PLATFORMS_TEXT} That's ${formatUsd(CARE_PLAN_MAX)} a month for the pair, with ${CARE_PLAN_MAX_HOURS} hours included. The app store accounts are yours, and I handle the releases.`,
   },
   {
     question: "Can you look after something someone else built?",

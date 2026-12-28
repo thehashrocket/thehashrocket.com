@@ -7,7 +7,10 @@
 import type { FAQ } from "@/lib/locations";
 import {
   BUILD_BOTH_PLATFORMS_TEXT,
+  BUILD_PAYMENT_TEXT,
   BUILD_PRICE_FLOOR,
+  CARE_BOTH_PLATFORMS_TEXT,
+  CARE_PLAN_MAX,
   SPRINT_WEEKS,
   careRangeText,
   formatSprintPrice,
@@ -64,7 +67,7 @@ export const applicationKinds: ApplicationKind[] = [
 export const buildSteps = [
   "We start with a 20-minute call. You tell me what the software has to do and who would use it, and I tell you whether you need a custom application at all.",
   "Then comes a paid discovery. I map how the work gets done today, find the real problems and give you a written plan with estimates. You own that plan, whatever you decide next.",
-  "If you go ahead, we agree on the scope and the price before the build starts.",
+  `If you go ahead, we agree on the scope and the price before the build starts. ${BUILD_PAYMENT_TEXT}`,
   "The application ships, and you get a handoff you can follow. You own the code, and the accounts it runs on are in your name.",
 ];
 
@@ -101,6 +104,10 @@ export const customApplicationsFaqs: FAQ[] = [
     answer: `Builds start at ${buildFloor}. ${BUILD_BOTH_PLATFORMS_TEXT} A paid discovery comes first, quoted after a 20-minute call, and its written plan gives you the estimates for the build. After launch, the care plan is ${careRangeText()}, if you want it.`,
   },
   {
+    question: "When do I pay for a build?",
+    answer: `${BUILD_PAYMENT_TEXT} We agree on the price before the build starts, so you know all three amounts up front. The discovery comes before that and is quoted after the call.`,
+  },
+  {
     question: "How long does a build take?",
     answer:
       "It depends on how much the application has to do and how many people it has to work for. The written plan from the discovery comes with estimates, so you see them before you commit to the build.",
@@ -109,6 +116,10 @@ export const customApplicationsFaqs: FAQ[] = [
     question: "Do you build mobile apps too?",
     answer:
       "Yes, I build for web and mobile. An app for both costs more than the starting price, so the discovery works out which one your team or your customers need. You don't pay for both when one will do.",
+  },
+  {
+    question: "Who looks after a mobile app once it's live?",
+    answer: `I can, on the care plan. ${CARE_BOTH_PLATFORMS_TEXT} Looking after both is ${formatUsd(CARE_PLAN_MAX)} a month. The app store accounts are yours, and I handle the releases.`,
   },
   {
     question: "Do I have to start with something this big?",
