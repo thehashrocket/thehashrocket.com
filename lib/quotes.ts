@@ -34,6 +34,15 @@ export const confidenceQuote: Quote = {
   client: true,
 };
 
+/** /care-plan, under the prices. */
+export const repeatClientQuote: Quote = {
+  text: "Our company has worked with Jason on multiple projects over the years because we have found him to be not only talented but also reliable.",
+  name: "Kevin A.",
+  who: "a client from my earlier web work",
+  year: 2013,
+  client: true,
+};
+
 /** /about: people Jason worked with in a job, not clients. */
 export const coworkerQuotes: Quote[] = [
   {

@@ -46,7 +46,7 @@ const pages: PageRow[] = [
     path: "/ai-app-review",
     source: "ai-app-review",
     h1: /Find out what's risky in your AI-built app\./,
-    fact: /\$[\d,]+ · 3 weeks · fixed scope/,
+    fact: /\$[\d,]+ · \d+ weeks · fixed scope/,
     ctaText: /Book a 20-minute call|Send a message/,
     firstScreen: 560,
     localLine: true,
@@ -58,6 +58,14 @@ const pages: PageRow[] = [
     fact: /\$[\d,]+–\$[\d,]+\/month · \d+–\d+ hours included/,
     ctaText: /Book a 20-minute call|Send a message/,
     firstScreen: 560,
+  },
+  {
+    path: "/custom-applications",
+    source: "custom-applications",
+    h1: /Software built around how your business works\./,
+    fact: /From \$[\d,]+ · starts with a paid discovery/,
+    ctaText: /Book a 20-minute call|Start a conversation/,
+    firstScreen: false,
   },
   {
     path: "/start-with-ai",

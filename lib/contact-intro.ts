@@ -2,11 +2,13 @@
 // page module because app-router pages may only export page fields.
 import { AI_PROJECT_TYPE, CARE_PROJECT_TYPE, REVIEW_PROJECT_TYPE, SPRINT_PROJECT_TYPE, type ProjectType } from "@/lib/contact-options";
 import {
+  BUILD_PRICE_FLOOR,
   REVIEW_TURNAROUND,
   formatCareHours,
   formatCarePrice,
   formatReviewPrice,
   formatSprintPrice,
+  formatUsd,
   offerLadderText,
 } from "@/lib/offers";
 
@@ -97,6 +99,15 @@ export function contactIntro(source: string | undefined): ContactIntro {
         terms: {
           text: `It's ${formatCarePrice()} a month, with ${formatCareHours()} hours included.`,
           termsType: CARE_PROJECT_TYPE,
+        },
+      };
+    case "custom-applications":
+      return {
+        text: "Tell me what the software has to do, who would use it and how the work gets done today.",
+        context: "You came from the custom applications page.",
+        terms: {
+          text: `Builds start at ${formatUsd(BUILD_PRICE_FLOOR)}. A paid discovery comes first, quoted after the call.`,
+          termsType: "New build",
         },
       };
     case "talks":

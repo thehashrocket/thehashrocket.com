@@ -21,7 +21,7 @@ export const careerEntries: CareerEntry[] = [
     highlights: [
       "Lead infrastructure and engineering for a fleet of cloud servers and 125+ production sites while staying hands-on in the code",
       "Ran a fleet-wide security audit and remediation program, from scripted discovery to a prioritized, estimated workplan",
-      "Consolidating nine legacy e-commerce storefronts into a single multi-tenant Next.js platform",
+      "Consolidated nine legacy e-commerce storefronts into a single multi-tenant Next.js platform",
       "Modernized aging WordPress sites onto PHP 8, Git-based deploys, and managed hosting",
       "Built a CRM system for a commercial printing company, improving sales workflow efficiency by 19%",
       "Developed ERP modules for inventory management and production scheduling",

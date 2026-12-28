@@ -276,7 +276,7 @@ it("/care-plan says planned days off are the exception to the reply, told ahead 
 });
 
 // Value: protects=/care-plan renders its range, hours, coverage, terms and cap from lib/offers and lib/offer-content,
-//   publishes a monthly price spec, keeps updates out of the hours with system-count pricing, and the two offer pages link to it (#89);
+//   publishes a monthly price spec, keeps updates out of the hours, priced by how many it covers, and the two offer pages link to it (#89);
 //   fails_when=a number is retyped, a coverage row or term drops, the cap line uses the monthly wording, or a link is lost;
 //   why_new=/care-plan is new; seam=none; no_claim=whether the coverage promises are kept (owner sign-off)
 describe("/care-plan", () => {
@@ -291,17 +291,17 @@ describe("/care-plan", () => {
       expect(text, row.title).toContain(row.body);
     }
     expect(text).toContain(content.careReplyWindow);
-    // #89: updates are part of the base price, and the price is scoped by system count from lib/offers.
+    // #89: updates are part of the base price, and the price is scoped by how many sites, apps and automations it covers.
     expect(text).toContain("Updates are included and don't use your hours.");
     // The hours-out line must not promise that every update is free of hours (the terms say a breaking one isn't).
     expect(content.careHoursOut).toContain("Routine and security updates never count toward your hours");
-    // Both tiers spelled out, so two systems is never a guess.
+    // Both tiers spelled out, so two apps is never a guess.
     const tiers = container.querySelector('[data-testid="care-tiers"]')?.textContent ?? "";
-    expect(tiers).toContain(`1 system${offers.formatUsd(offers.CARE_PLAN_MIN)} a month${offers.CARE_PLAN_HOURS} hours included`);
+    expect(tiers).toContain(`1 site, app or automation${offers.formatUsd(offers.CARE_PLAN_MIN)} a month${offers.CARE_PLAN_HOURS} hours included`);
     expect(tiers).toContain(
-      `2–${offers.CARE_PLAN_MAX_SYSTEMS} systems${offers.formatUsd(offers.CARE_PLAN_MAX)} a month${offers.CARE_PLAN_MAX_HOURS} hours included`,
+      `2–${offers.CARE_PLAN_MAX_ITEMS} sites, apps or automations${offers.formatUsd(offers.CARE_PLAN_MAX)} a month${offers.CARE_PLAN_MAX_HOURS} hours included`,
     );
-    expect(tiers).toContain(`More than ${offers.CARE_PLAN_MAX_SYSTEMS}Quoted`);
+    expect(tiers).toContain(`More than ${offers.CARE_PLAN_MAX_ITEMS}Quoted`);
     // Every onboarding path names its cost, and the AI-built path links the review at its real price.
     for (const row of content.careOnboarding) expect(text, row.from).toContain(row.detail);
     expect(text).toContain(`The AI-built app review is the onboarding check: ${offers.formatReviewPrice()}.`);
@@ -317,21 +317,22 @@ describe("/care-plan", () => {
   });
 
   // Value: protects=an owner with an automation can see that wrong results are watched for, what the checks can't do,
-  //   and what a two- or three-system sprint costs, on both pages; fails_when=the row or its limit goes, it promises an answer
-  //   outside office hours, or the pages give different prices; why_new=the plan only covered outages and an automation
-  //   read as one system (buyer review, 2026-12-23); seam=none; no_claim=which checks a client gets
-  it("covers bad or missing data and prices a sprint by the systems it connects", () => {
+  //   and that one automation costs the one-item price however many systems it connects, on both pages; fails_when=the row or its limit goes, it promises an answer
+  //   outside office hours, or a page counts connected systems again; why_new=the plan only covered outages (buyer review,
+  //   2026-12-23) and a sprint's upkeep went by the systems it connects until 2026-12-27; seam=none; no_claim=which checks a client gets
+  it("covers bad or missing data and prices one automation as one, however many systems it connects", () => {
     const care = renderPage(CarePage).text;
     const row = content.careCoverage.find((r) => r.title === "Bad or missing data")!;
     expect(row.body).toContain("For one I built or fixed, monitoring also runs checks we agree on before coverage starts");
     expect(row.body).toContain("not every possible mistake");
     expect(row.note).toBe(content.careReplyWindow);
-    const price = `a sprint that connects 2 or ${offers.SPRINT_MAX_SYSTEMS} systems is ${offers.formatUsd(offers.CARE_PLAN_MAX)} a month`;
-    expect(offers.SPRINT_MAX_SYSTEMS).toBeLessThanOrEqual(offers.CARE_PLAN_MAX_SYSTEMS);
+    const one = offers.formatUsd(offers.CARE_PLAN_MIN);
+    const price = `An automation counts as one, however many systems it connects, so what one sprint builds is ${one} a month.`;
     expect(care).toContain(price);
     expect(content.careFaqs[0].answer).toContain(price);
     const sprint = renderPage(SprintPage).text;
-    expect(sprint).toContain(price);
+    expect(sprint).toContain(`The care plan keeps it running: ${one} a month, ${offers.CARE_PLAN_HOURS} hours included.`);
+    expect(sprint).toContain("can move the sprint's price, but not this one.");
     expect(sprint).toContain("I also watch for bad or missing data");
   });
 
@@ -348,6 +349,13 @@ describe("/care-plan", () => {
     expect(blocks.find((b) => b["@type"] === "FAQPage").mainEntity).toHaveLength(content.careFaqs.length);
   });
 
+  // Value: protects=the review page names the one-app price on its care plan link; fails_when=the price drops out or becomes
+  //   the range; why_new=the link had no price (buyer review, 2026-12-27); seam=none; no_claim=an app that is more than one system
+  it("has its one-app price on the review page's link", () => {
+    const link = renderPage(ReviewPage).container.querySelector('a[href="/care-plan"]')!;
+    expect(link.textContent).toContain(`${offers.formatUsd(offers.CARE_PLAN_MIN)} a month for one app`);
+  });
+
   it("is linked from both offer pages, and the sprint no longer says upkeep is on request", () => {
     for (const Page of [SprintPage, ReviewPage]) {
       const hrefs = [...renderPage(Page).container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
@@ -355,7 +363,6 @@ describe("/care-plan", () => {
     }
     const sprint = renderPage(SprintPage).text;
     expect(sprint).not.toContain("on request");
-    expect(sprint).toContain(`${offers.formatCarePrice()} a month, ${offers.formatCareHours()} hours included`);
   });
 });
 
@@ -367,6 +374,36 @@ describe("/print-shops", () => {
     for (const result of study.results) expect(text).toContain(result);
     for (const step of study.diagram) expect(text).toContain(step);
     expect(text).toContain("One print shop, after rollout:");
+  });
+
+  // Value: protects=a print shop owner sees what connecting, building and upkeep cost, from lib/offers, beside each answer
+  //   and in the FAQ; fails_when=a cost drops out, a build is priced like a sprint, or the care plan loses its link;
+  //   why_new=the page had no price and no care plan (buyer review, 2026-12-27); seam=none; no_claim=what a given shop pays
+  it("prices each answer, with the care plan after the sprint and the build", () => {
+    const { container } = renderPage(PrintPage);
+    const cost = (path: string) => {
+      const row = [...container.querySelectorAll("h3")].find((h) => h.textContent === path)!.parentElement!;
+      const dd = [...row.querySelectorAll("dt")].find((dt) => dt.textContent === "Cost")!.nextElementSibling!;
+      return { text: dd.textContent!.trim(), hrefs: [...dd.querySelectorAll("a")].map((a) => a.getAttribute("href")) };
+    };
+    const buy = cost("Configure a packaged print MIS");
+    expect(buy.text).not.toMatch(/\$/);
+    expect(buy.hrefs).toEqual([]);
+    const connect = cost("Connect what you already run");
+    expect(connect.text).toContain(`one automation sprint: ${offers.formatSprintPrice()}, ${offers.SPRINT_WEEKS} weeks`);
+    expect(connect.text).toContain(`Then I keep it running for ${offers.formatSingleCarePrice()} a month, if you want it.`);
+    expect(connect.hrefs).toEqual(["/care-plan"]);
+    const build = cost("Build custom");
+    expect(build.text).toContain(`Larger builds start at ${offers.formatUsd(offers.BUILD_PRICE_FLOOR)}.`);
+    expect(build.text).toContain(`Then I keep it running for ${offers.careRangeText()}, if you want it.`);
+    expect(build.text).not.toContain(offers.formatSprintPrice());
+    expect(build.hrefs).toEqual(["/care-plan"]);
+
+    const faq = jsonLd(container).find((b) => b["@type"] === "FAQPage");
+    const answer = faq.mainEntity.find((q: { name: string }) => q.name === "What does it cost?").acceptedAnswer.text;
+    for (const price of [offers.formatSprintPrice(), offers.formatUsd(offers.BUILD_PRICE_FLOOR), offers.careTiersText()]) {
+      expect(answer).toContain(price);
+    }
   });
 
   it("keeps the MIS comparison out of the FAQ JSON-LD and mounts no scene", () => {

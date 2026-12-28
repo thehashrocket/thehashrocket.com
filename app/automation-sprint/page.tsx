@@ -21,7 +21,6 @@ import {
 } from "@/components/ui/styles";
 import { caseStudies } from "@/lib/case-studies";
 import {
-  careSprintPrice,
   sprintExamples,
   sprintExclusion,
   sprintFaqs,
@@ -33,14 +32,14 @@ import {
   sprintTooBig,
 } from "@/lib/offer-content";
 import {
+  CARE_PLAN_HOURS,
   SPRINT_MAX_SYSTEMS,
   SPRINT_MONTHLY_CAP,
   SPRINT_PRICE_MAX,
   SPRINT_PRICE_MIN,
   SPRINT_WEEKS,
   capLine,
-  formatCareHours,
-  formatCarePrice,
+  formatSingleCarePrice,
   formatSprintPrice,
 } from "@/lib/offers";
 import { confidenceQuote } from "@/lib/quotes";
@@ -137,6 +136,9 @@ export default function AutomationSprintPage() {
             ))}
           </ul>
           <p className={`mt-4 ${heroFact}`}>{sprintTooBig}</p>
+          <Link href="/custom-applications" className={`mt-2 ${accentLink}`}>
+            Need a whole application? See what I build →
+          </Link>
         </div>
       </section>
 
@@ -184,8 +186,8 @@ export default function AutomationSprintPage() {
         <div className="mx-auto max-w-[720px]">
           <h2 className={sectionHeading}>After handoff</h2>
           <p className="mt-6 text-lg leading-relaxed text-[var(--text-secondary)]">
-            The care plan keeps it running: {formatCarePrice()} a month, {formatCareHours()} hours included.
-            The price depends on how many systems it connects: {careSprintPrice}. I also watch for bad or missing
+            The care plan keeps it running: {formatSingleCarePrice()} a month, {CARE_PLAN_HOURS} hours included. How many
+            systems it connects can move the sprint&apos;s price, but not this one. I also watch for bad or missing
             data, using checks we agree on first.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">

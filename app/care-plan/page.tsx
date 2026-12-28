@@ -6,6 +6,7 @@ import { FAQSection } from "@/components/ui/geo/FAQSection";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { DimCanvasBelow } from "@/components/ui/DimCanvasBelow";
 import { OfferHeroActions } from "@/components/ui/OfferHeroActions";
+import { Quote } from "@/components/ui/Quote";
 import {
   accentLink,
   eyebrow,
@@ -34,6 +35,7 @@ import {
   formatCareHours,
   formatCarePrice,
 } from "@/lib/offers";
+import { repeatClientQuote } from "@/lib/quotes";
 
 const SOURCE = "care-plan";
 const PAGE_URL = "https://www.jasonshultz.com/care-plan";
@@ -106,16 +108,17 @@ export default function CarePlanPage() {
           <dl className="mt-10 flex flex-col" data-testid="care-tiers">
             {careTiers.map((tier) => (
               <div
-                key={tier.systems}
+                key={tier.covers}
                 className="grid gap-1 border-t border-[var(--border)] py-5 sm:grid-cols-[200px_1fr_1fr] sm:gap-6"
               >
-                <dt className="font-medium text-[var(--text-primary)]">{tier.systems}</dt>
+                <dt className="font-medium text-[var(--text-primary)]">{tier.covers}</dt>
                 <dd className="font-mono text-[var(--text-primary)] tabular-nums">{tier.price}</dd>
                 <dd className="text-[var(--text-secondary)]">{tier.hours}</dd>
               </div>
             ))}
           </dl>
           <p className={`mt-6 ${heroFact}`}>{carePriceLine}</p>
+          <Quote quote={repeatClientQuote} className="mt-16" />
         </div>
       </section>
 

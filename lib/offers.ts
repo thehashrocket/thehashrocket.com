@@ -5,7 +5,8 @@
 
 /** AI-built app review: flat fee in US dollars. */
 export const REVIEW_PRICE = 1500;
-export const REVIEW_TURNAROUND = "3 weeks";
+/** From the agreed start date to the written report. Down from 3 weeks (owner decision, 2026-12-27). */
+export const REVIEW_TURNAROUND = "2 weeks";
 /** Reviews taken per month; null hides the line. Revisit with real hours (TODOS.md, 90-day read). */
 export const REVIEW_MONTHLY_CAP: number | null = 2;
 export const REVIEW_MAX_INTEGRATIONS = 3;
@@ -27,15 +28,17 @@ export const SPRINT_MONTHLY_CAP: number | null = 1;
 export const SPRINT_MAX_SYSTEMS = 3;
 
 /**
- * Care plan: two tiers by system count (#89). One system is CARE_PLAN_MIN a month with
- * CARE_PLAN_HOURS; two up to CARE_PLAN_MAX_SYSTEMS is CARE_PLAN_MAX with CARE_PLAN_MAX_HOURS.
- * More is quoted. Unused hours don't roll over; routine and security updates never use them.
+ * Care plan: two tiers by how many sites, apps and automations it covers (#89). One is CARE_PLAN_MIN
+ * a month with CARE_PLAN_HOURS; two up to CARE_PLAN_MAX_ITEMS is CARE_PLAN_MAX with CARE_PLAN_MAX_HOURS.
+ * An automation counts as one, however many systems it connects (owner decision, 2026-12-27). That is not
+ * SPRINT_MAX_SYSTEMS, which counts the systems one sprint may touch. More is quoted. Unused hours don't
+ * roll over; routine and security updates never use them.
  */
 export const CARE_PLAN_MIN = 300;
 export const CARE_PLAN_MAX = 600;
 export const CARE_PLAN_HOURS = 2;
 export const CARE_PLAN_MAX_HOURS = 3;
-export const CARE_PLAN_MAX_SYSTEMS = 3;
+export const CARE_PLAN_MAX_ITEMS = 3;
 /** Total care-plan clients, not per month; null hides the line. Capacity math: docs/DOMAIN.md. */
 export const CARE_PLAN_MAX_CLIENTS: number | null = 5;
 
@@ -45,6 +48,8 @@ export const TALK_MINUTES_MAX = 45;
 
 /** Larger builds. */
 export const BUILD_PRICE_FLOOR = 10000;
+/** Goes with the build price wherever the copy offers web and mobile together. How much more is quoted, never published (owner decision, 2026-12-27). */
+export const BUILD_BOTH_PLATFORMS_TEXT = "An app for both web and mobile costs more than the starting price.";
 
 /** Know Your Way Out's town study (knowyourwayout.com), quoted in the launch post. Not a consulting offer; it lives here so the price guard in test/claims.test.ts still covers it. */
 export const KYWO_STUDY_PRICE = 99;
@@ -79,14 +84,19 @@ export function formatCarePrice(): string {
   return formatUsdRange(CARE_PLAN_MIN, CARE_PLAN_MAX);
 }
 
-/** "$600": the care plan for two or three systems. Use it where the work always connects two or more (owner decision, 2026-12-23). */
-export function formatConnectedCarePrice(): string {
-  return formatUsd(CARE_PLAN_MAX);
+/** "$300": the care plan for one site or app with one production deployment, or one automation (so, one sprint). */
+export function formatSingleCarePrice(): string {
+  return formatUsd(CARE_PLAN_MIN);
 }
 
-/** Both care tiers in a sentence, for pages where a job may touch one system or several. */
+/** "$300–$600 a month (up to 3 apps or automations)": the range with its limit, for a build that may end up as more than one. */
+export function careRangeText(): string {
+  return `${formatCarePrice()} a month (up to ${CARE_PLAN_MAX_ITEMS} apps or automations)`;
+}
+
+/** Both care tiers in a sentence, for answers about what upkeep costs after a sprint or a build. */
 export function careTiersText(): string {
-  return `${formatUsd(CARE_PLAN_MIN)} a month if the job touches one system, ${formatUsd(CARE_PLAN_MAX)} if it connects 2 or ${CARE_PLAN_MAX_SYSTEMS}`;
+  return `${formatUsd(CARE_PLAN_MIN)} a month for one app or automation, however many systems it connects, or ${formatUsd(CARE_PLAN_MAX)} for 2 or ${CARE_PLAN_MAX_ITEMS}`;
 }
 
 /** "2–3": included hours across the two tiers. Throws on an inverted range, like formatUsdRange. */
@@ -158,7 +168,7 @@ export function offerLadderParts(framing: ReviewFraming = REVIEW_FRAMING): Ladde
   }
   parts.push(
     { offer: null, text: ". " },
-    { offer: "build", text: `Larger builds start at ${formatUsd(BUILD_PRICE_FLOOR)}` },
+    { offer: "build", text: `Larger builds start at ${formatUsd(BUILD_PRICE_FLOOR)}`, href: "/custom-applications" },
     { offer: null, text: ". Keep it running for " },
     { offer: "care", text: `${formatCarePrice()} a month`, href: "/care-plan" },
     { offer: null, text: "." },

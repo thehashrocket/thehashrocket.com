@@ -10,6 +10,7 @@ const internalLinks = [
   { href: "/start-with-ai", label: "Where to start with AI" },
   { href: "/automation-sprint", label: "Automation sprint" },
   { href: "/care-plan", label: "Care plan" },
+  { href: "/custom-applications", label: "Custom applications" },
   { href: "/quickbooks-integration", label: "QuickBooks integration" },
   { href: "/spreadsheet-replacement", label: "Spreadsheet replacement" },
   { href: "/print-shops", label: "Print shops" },

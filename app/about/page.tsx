@@ -3,9 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/ui/ClosingCta";
 import { Quote } from "@/components/ui/Quote";
+import { SprintThenCare } from "@/components/ui/SprintThenCare";
 import { Timeline } from "@/components/ui/Timeline";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import { careerEntries, coreStack, domains } from "@/lib/experience";
-import { TALK_MINUTES_MAX, TALK_MINUTES_MIN } from "@/lib/offers";
+import { BUILD_BOTH_PLATFORMS_TEXT, BUILD_PRICE_FLOOR, TALK_MINUTES_MAX, TALK_MINUTES_MIN, formatUsd } from "@/lib/offers";
 import { coworkerQuotes } from "@/lib/quotes";
 import { inlineLink } from "@/components/ui/styles";
 import { GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
@@ -60,6 +62,30 @@ export default function AboutPage() {
             When you hire me, the person who designs your system is the same
             person who knows what happens when it breaks. I help teams make
             architectural decisions they won&apos;t regret in two years.
+          </p>
+          <p>
+            I work with AI too. I built a pipeline that{" "}
+            <Link href="/work/grant-discovery" className={inlineLink}>
+              matches applicants with grants
+            </Link>{" "}
+            they would otherwise miss. On my own product, VolunteerReady, I had AI{" "}
+            <Link href="/work/volunteerready" className={inlineLink}>
+              sort the email coming in
+            </Link>
+            , and no reply went out until I approved it.{" "}
+            <Link href="/start-with-ai" className={inlineLink}>
+              See where to start with AI →
+            </Link>
+          </p>
+          <p data-testid="about-offers">
+            You can start small. <SprintThenCare placement="about" />
+          </p>
+          <p data-testid="about-builds">
+            When a business needs software of its own, I design and build that too, for web and mobile.{" "}
+            <TrackedLink href="/custom-applications" placement="about" className={inlineLink}>
+              Custom applications
+            </TrackedLink>{" "}
+            start at {formatUsd(BUILD_PRICE_FLOOR)}, after a paid discovery. {BUILD_BOTH_PLATFORMS_TEXT}
           </p>
           <p>
             I give a free {TALK_MINUTES_MIN}–{TALK_MINUTES_MAX} minute talk for chambers and business groups.{" "}

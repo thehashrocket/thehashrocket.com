@@ -66,22 +66,24 @@ export function getContactHref(source?: string): string {
 /**
  * Offer and talk pages, not only priced offers. The sitemap, metadata,
  * first-screen and canvas-dimming checks all iterate this list. /llms.txt lists them in
- * this order, so it follows the buyer's path: the sprint, the care plan after it, the page
- * for owners still deciding about AI, three places a sprint often starts, then the app work.
+ * this order, so it follows the buyer's path: the sprint, the care plan after it, custom
+ * applications for a job bigger than a sprint, the page for owners still deciding about AI,
+ * three places a sprint often starts, then the app work.
  */
-export const OFFER_ROUTES = ["/automation-sprint", "/care-plan", "/start-with-ai", "/quickbooks-integration", "/spreadsheet-replacement", "/print-shops", "/ai-app-review", "/app-rescue", "/talks"] as const;
+export const OFFER_ROUTES = ["/automation-sprint", "/care-plan", "/custom-applications", "/start-with-ai", "/quickbooks-integration", "/spreadsheet-replacement", "/print-shops", "/ai-app-review", "/app-rescue", "/talks"] as const;
 
 export type OfferRoute = (typeof OFFER_ROUTES)[number];
 
 /** Sitemap lastModified per offer route (YYYY-MM-DD). Refresh a route's date when its page changes. */
 export const OFFER_ROUTE_UPDATED: Record<OfferRoute, string> = {
-  "/automation-sprint": "2026-12-26",
-  "/care-plan": "2026-12-26",
-  "/start-with-ai": "2026-12-24",
-  "/quickbooks-integration": "2026-12-24",
-  "/spreadsheet-replacement": "2026-12-24",
-  "/print-shops": "2026-12-21",
-  "/ai-app-review": "2026-12-25",
-  "/app-rescue": "2026-12-14",
+  "/automation-sprint": "2026-12-27",
+  "/care-plan": "2026-12-27",
+  "/custom-applications": "2026-12-27",
+  "/start-with-ai": "2026-12-27",
+  "/quickbooks-integration": "2026-12-27",
+  "/spreadsheet-replacement": "2026-12-27",
+  "/print-shops": "2026-12-27",
+  "/ai-app-review": "2026-12-27",
+  "/app-rescue": "2026-12-27",
   "/talks": "2026-12-21",
 };
