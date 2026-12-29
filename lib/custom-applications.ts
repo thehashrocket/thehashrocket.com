@@ -111,7 +111,7 @@ export const customApplicationsFaqs: FAQ[] = [
   },
   {
     question: "What if something isn't right after launch?",
-    answer: `${BUILD_FREE_FIX_TEXT} That's long enough to take it through a month-end, and it still applies after you've paid the last third. After the ${BUILD_FREE_FIX_DAYS} days, the care plan's included hours cover fixes, if you want it.`,
+    answer: `${BUILD_FREE_FIX_TEXT} Thirty days is long enough to take it through a month-end, and the free fixes still apply after you've paid the last third. After the ${BUILD_FREE_FIX_DAYS} days, the care plan's included hours cover fixes, if you want it.`,
   },
   {
     question: "How long does a build take?",
