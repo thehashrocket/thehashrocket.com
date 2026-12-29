@@ -97,6 +97,18 @@ describe("/custom-applications", () => {
     expect(upkeep).toContain("The app store accounts are yours, and I handle the releases.");
   });
 
+  // Value: protects=the page says what is fixed free after launch, for how long, and that new features aren't part of it;
+  //   fails_when=the steps or the FAQ drop the free fixes; why_new=the last third fell due at launch with nothing promised
+  //   after it (buyer review, 2026-12-29); seam=none; no_claim=what counts as matching a given client's plan
+  it("fixes what doesn't match the plan for 30 days after launch", () => {
+    const { container } = render(<Page />);
+    expect(offers.BUILD_FREE_FIX_DAYS).toBe(30);
+    expect(offers.BUILD_FREE_FIX_TEXT).toMatch(/^For 30 days after launch, .*written plan is fixed at no charge\. New features are extra\.$/);
+    expect(container.querySelector("ol")!.textContent).toContain(offers.BUILD_FREE_FIX_TEXT);
+    const answer = customApplicationsFaqs.find((faq) => /isn't right after launch/.test(faq.question))!.answer;
+    expect(answer).toContain(offers.BUILD_FREE_FIX_TEXT);
+  });
+
   it("rules out buying and a single sprint before a build", () => {
     const { container } = render(<Page />);
     const row = [...container.querySelectorAll("h3")].find((h) => h.textContent === "Automate one process")!.parentElement!;

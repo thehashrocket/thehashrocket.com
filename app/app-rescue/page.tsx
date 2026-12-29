@@ -167,6 +167,9 @@ export default function AppRescuePage() {
               </div>
             ))}
           </div>
+          <Link href="/custom-applications" className={`mt-8 inline-flex min-h-11 items-center ${accentLink}`}>
+            See how a larger build works →
+          </Link>
         </div>
       </section>
 

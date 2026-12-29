@@ -144,9 +144,14 @@ export default function PrintShopsPage() {
               </div>
             ))}
           </div>
-          <Link href="/automation-sprint" className={`mt-8 ${accentLink}`}>
-            See how the automation sprint works →
-          </Link>
+          <div className="mt-8 flex flex-col gap-2">
+            <Link href="/automation-sprint" className={accentLink}>
+              See how the automation sprint works →
+            </Link>
+            <Link href="/custom-applications" className={accentLink}>
+              See how a larger build works →
+            </Link>
+          </div>
         </div>
       </section>
 

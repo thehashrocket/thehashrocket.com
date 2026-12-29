@@ -54,6 +54,16 @@ export const BUILD_BOTH_PLATFORMS_TEXT = "An app for both web and mobile costs m
 /** When a build is paid. The working version is one the client and Jason go through together (owner decision, 2026-12-28). */
 export const BUILD_PAYMENT_TEXT =
   "You pay a third to start, a third once we've gone through a working version together, and a third at launch.";
+/** Free fixes after a build launches, counted from launch: long enough to include a month-end (owner decision, 2026-12-29). */
+export const BUILD_FREE_FIX_DAYS = 30;
+export const BUILD_FREE_FIX_TEXT = `For ${BUILD_FREE_FIX_DAYS} days after launch, anything that doesn't match the written plan is fixed at no charge. New features are extra.`;
+
+/** When a rescue fix is paid for, the same halves as a sprint (owner decision, 2026-12-29). */
+export const RESCUE_FIX_PAYMENT_TEXT = "You pay half to start and half when the fix is live.";
+/** How long a rescue fix is covered if the same problem returns, counted from the day it goes live (owner decision, 2026-12-29). */
+export const RESCUE_FREE_FIX_DAYS = 14;
+export const RESCUE_FREE_FIX_TEXT = `If the same problem comes back within ${RESCUE_FREE_FIX_DAYS} days of the fix going live, I fix it again at no charge.`;
+
 /** How the care plan counts one product on both platforms, so it falls in the second tier (owner decision, 2026-12-28). */
 export const CARE_BOTH_PLATFORMS_TEXT = "A web app and its mobile app count as two.";
 
