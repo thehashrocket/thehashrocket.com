@@ -3,6 +3,7 @@
 // on lib/offers.ts so this copy stays out of client bundles.
 import type { FAQ } from "@/lib/locations";
 import {
+  BUILD_FREE_FIX_DAYS,
   BUILD_PRICE_FLOOR,
   CARE_BOTH_PLATFORMS_TEXT,
   CARE_PLAN_HOURS,
@@ -10,6 +11,7 @@ import {
   CARE_PLAN_MAX_HOURS,
   CARE_PLAN_MAX_ITEMS,
   CARE_PLAN_MIN,
+  RESCUE_FREE_FIX_DAYS,
   REVIEW_CREDIT_DAYS,
   REVIEW_CREDIT_TEXT,
   REVIEW_MAX_INTEGRATIONS,
@@ -297,8 +299,8 @@ export const careTerms: { term: string; detail: string }[] = [
   },
   { term: "Unused hours", detail: "Don't roll over to the next month." },
   {
-    term: "After a sprint",
-    detail: "Fixes under a sprint's 14-day acceptance window are free and never use care hours.",
+    term: "Free fixes",
+    detail: `Fixes in the free period after a sprint (14 days), a larger build (${BUILD_FREE_FIX_DAYS} days) or a rescue fix (${RESCUE_FREE_FIX_DAYS} days) never use care hours.`,
   },
   { term: "Commitment", detail: "Month to month. Cancel with 30 days' notice." },
 ];

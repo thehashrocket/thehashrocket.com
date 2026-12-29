@@ -7,6 +7,8 @@
 import type { FAQ } from "@/lib/locations";
 import {
   BUILD_BOTH_PLATFORMS_TEXT,
+  BUILD_FREE_FIX_DAYS,
+  BUILD_FREE_FIX_TEXT,
   BUILD_PAYMENT_TEXT,
   BUILD_PRICE_FLOOR,
   CARE_BOTH_PLATFORMS_TEXT,
@@ -68,7 +70,7 @@ export const buildSteps = [
   "We start with a 20-minute call. You tell me what the software has to do and who would use it, and I tell you whether you need a custom application at all.",
   "Then comes a paid discovery. I map how the work gets done today, find the real problems and give you a written plan with estimates. You own that plan, whatever you decide next.",
   `If you go ahead, we agree on the scope and the price before the build starts. ${BUILD_PAYMENT_TEXT}`,
-  "The application ships, and you get a handoff you can follow. You own the code, and the accounts it runs on are in your name.",
+  `The application ships, and you get a handoff you can follow. ${BUILD_FREE_FIX_TEXT} You own the code, and the accounts it runs on are in your name.`,
 ];
 
 export interface BuildPath {
@@ -106,6 +108,10 @@ export const customApplicationsFaqs: FAQ[] = [
   {
     question: "When do I pay for a build?",
     answer: `${BUILD_PAYMENT_TEXT} We agree on the price before the build starts, so you know all three amounts up front. The discovery comes before that and is quoted after the call.`,
+  },
+  {
+    question: "What if something isn't right after launch?",
+    answer: `${BUILD_FREE_FIX_TEXT} That's long enough to take it through a month-end, and it still applies after you've paid the last third. After the ${BUILD_FREE_FIX_DAYS} days, the care plan's included hours cover fixes, if you want it.`,
   },
   {
     question: "How long does a build take?",

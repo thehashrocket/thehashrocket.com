@@ -6,9 +6,12 @@
 import type { FAQ } from "@/lib/locations";
 import {
   BUILD_PRICE_FLOOR,
+  RESCUE_FIX_PAYMENT_TEXT,
+  RESCUE_FREE_FIX_TEXT,
   REVIEW_CREDIT_TEXT,
   REVIEW_TURNAROUND,
   formatReviewPrice,
+  formatSingleCarePrice,
   formatUsd,
 } from "@/lib/offers";
 
@@ -75,8 +78,8 @@ export const rescueStories: RescueStory[] = [
 export const rescueSteps = [
   "I map it before I touch it: what the app does, where it runs, what it connects to, and who holds the keys to each account.",
   "You get a written report in plain language: what's risky, what to fix first, and whether to fix, rebuild or replace it.",
-  "If fixing is the right call, the top items get a fixed price before work starts.",
-  "Once it's stable, a monthly care plan keeps it patched, backed up and watched, if you want one.",
+  `If fixing is the right call, the top items get a fixed price before work starts. ${RESCUE_FIX_PAYMENT_TEXT} ${RESCUE_FREE_FIX_TEXT}`,
+  `Once it's stable, a monthly care plan keeps it patched, backed up and watched, if you want one. For one app, that's ${formatSingleCarePrice()} a month.`,
 ];
 
 export const rescuePaths = [
@@ -121,5 +124,9 @@ export const appRescueFaqs: FAQ[] = [
   {
     question: "What does it cost?",
     answer: `For a single app, the first step is the review: a flat ${formatReviewPrice()}, with the written report within ${REVIEW_TURNAROUND}. Larger systems get a quote for the assessment instead. Fixes are priced before work starts. ${REVIEW_CREDIT_TEXT}`,
+  },
+  {
+    question: "When do I pay for a fix, and what if it doesn't hold?",
+    answer: `${RESCUE_FIX_PAYMENT_TEXT} The price is fixed before work starts, so you know both amounts up front. ${RESCUE_FREE_FIX_TEXT}`,
   },
 ];

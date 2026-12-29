@@ -30,6 +30,7 @@ const styles = await import("@/components/ui/styles");
 const SprintPage = (await import("@/app/automation-sprint/page")).default;
 const ReviewPage = (await import("@/app/ai-app-review/page")).default;
 const PrintPage = (await import("@/app/print-shops/page")).default;
+const RescuePage = (await import("@/app/app-rescue/page")).default;
 const TalksPage = (await import("@/app/talks/page")).default;
 const CarePage = (await import("@/app/care-plan/page")).default;
 const talk = await import("@/lib/talk");
@@ -412,6 +413,7 @@ describe("/print-shops", () => {
     expect(build.text).toContain(`Then I keep it running for ${offers.careRangeText()}, if you want it.`);
     expect(build.text).not.toContain(offers.formatSprintPrice());
     expect(build.hrefs).toEqual(["/care-plan"]);
+    expect([...container.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toContain("/custom-applications");
 
     const faq = jsonLd(container).find((b) => b["@type"] === "FAQPage");
     const answer = faq.mainEntity.find((q: { name: string }) => q.name === "What does it cost?").acceptedAnswer.text;
@@ -426,6 +428,30 @@ describe("/print-shops", () => {
     expect(JSON.stringify(faq)).not.toMatch(/packaged print MIS/i);
     expect(text).toMatch(/packaged print MIS/i);
     expect(container.querySelector('[data-testid="current-scene"]')).toBeNull();
+    expect(container.innerHTML).not.toMatch(/undefined|NaN/);
+  });
+});
+
+// Value: protects=an owner with a troubled app sees when a fix is paid for, what happens if it doesn't hold, what upkeep
+//   costs, and where a rebuild is explained; fails_when=the steps or the FAQ drop a term, the care plan loses its price, or
+//   the build page loses its link; why_new=the page named none of them (buyer review, 2026-12-29); seam=none;
+//   no_claim=what a given fix costs
+describe("/app-rescue", () => {
+  it("says how a fix is paid for and covered, prices one app's upkeep and links the build page", () => {
+    const { container } = renderPage(RescuePage);
+    expect(offers.RESCUE_FREE_FIX_DAYS).toBe(14);
+    expect(offers.RESCUE_FIX_PAYMENT_TEXT).toMatch(/half to start and half when the fix is live/);
+    expect(offers.RESCUE_FREE_FIX_TEXT).toMatch(/same problem comes back within 14 days of the fix going live, I fix it again at no charge/);
+    const steps = container.querySelector("ol")!.textContent!;
+    const faq = jsonLd(container).find((b) => b["@type"] === "FAQPage");
+    const answer = faq.mainEntity.find((q: { name: string }) => /When do I pay for a fix/.test(q.name)).acceptedAnswer.text;
+    for (const term of [offers.RESCUE_FIX_PAYMENT_TEXT, offers.RESCUE_FREE_FIX_TEXT]) {
+      expect(steps).toContain(term);
+      expect(answer).toContain(term);
+    }
+    expect(steps).toContain(`For one app, that's ${offers.formatSingleCarePrice()} a month.`);
+    const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    expect(hrefs).toEqual(expect.arrayContaining(["/care-plan", "/custom-applications"]));
     expect(container.innerHTML).not.toMatch(/undefined|NaN/);
   });
 });

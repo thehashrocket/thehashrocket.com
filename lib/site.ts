@@ -77,13 +77,13 @@ export type OfferRoute = (typeof OFFER_ROUTES)[number];
 /** Sitemap lastModified per offer route (YYYY-MM-DD). Refresh a route's date when its page changes. */
 export const OFFER_ROUTE_UPDATED: Record<OfferRoute, string> = {
   "/automation-sprint": "2026-12-27",
-  "/care-plan": "2026-12-28",
-  "/custom-applications": "2026-12-28",
+  "/care-plan": "2026-12-29",
+  "/custom-applications": "2026-12-29",
   "/start-with-ai": "2026-12-27",
   "/quickbooks-integration": "2026-12-27",
   "/spreadsheet-replacement": "2026-12-27",
-  "/print-shops": "2026-12-27",
+  "/print-shops": "2026-12-29",
   "/ai-app-review": "2026-12-27",
-  "/app-rescue": "2026-12-27",
+  "/app-rescue": "2026-12-29",
   "/talks": "2026-12-21",
 };
