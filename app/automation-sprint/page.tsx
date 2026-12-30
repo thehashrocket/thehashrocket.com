@@ -33,6 +33,7 @@ import {
 } from "@/lib/offer-content";
 import {
   CARE_PLAN_HOURS,
+  HAS_ROOM_FOR_CLIENTS,
   SPRINT_MAX_SYSTEMS,
   SPRINT_MONTHLY_CAP,
   SPRINT_PRICE_MAX,
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
 
 
 export default function AutomationSprintPage() {
-  const cap = capLine(SPRINT_MONTHLY_CAP, "sprint", "sprints");
+  const cap = capLine(SPRINT_MONTHLY_CAP, "sprint", "sprints", HAS_ROOM_FOR_CLIENTS);
   return (
     <div className="relative">
       <ServiceJsonLd

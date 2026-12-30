@@ -103,16 +103,18 @@ describe("owner gate inputs", () => {
     expect(capLine(0, "sprint", "sprints")).toBeNull();
     expect(capLine(1, "sprint", "sprints")).toBe("I take 1 sprint a month. Ask about the next available start.");
     expect(capLine(2, "review", "reviews")).toBe("I take 2 reviews a month. Ask about the next available start.");
+    expect(capLine(1, "sprint", "sprints", true)).toBe("I take 1 sprint a month. I have room for new clients.");
   });
 
   // Value: protects=the care plan's standing client cap reads as a total, not "a month", and hides like capLine;
   //   fails_when=clientCapLine reuses capLine's monthly wording or shows a zero cap; why_new=new helper; seam=none;
   //   no_claim=none beyond protects
   it("words the care-plan client cap as a total and hides it when unset or not positive", () => {
-    expect(clientCapLine(null)).toBeNull();
-    expect(clientCapLine(0)).toBeNull();
-    expect(clientCapLine(1)).toBe("I take on up to 1 care-plan client. Ask about the next opening.");
-    expect(clientCapLine(10)).toBe("I take on up to 10 care-plan clients. Ask about the next opening."); // pregate-literal: CARE_PLAN_MAX_CLIENTS=10 a deliberate plural input, independent of the live cap
+    expect(clientCapLine(null, true)).toBeNull();
+    expect(clientCapLine(0, true)).toBeNull();
+    expect(clientCapLine(1, false)).toBe("I take on up to 1 care-plan client. Ask about the next opening.");
+    expect(clientCapLine(10, false)).toBe("I take on up to 10 care-plan clients. Ask about the next opening."); // pregate-literal: CARE_PLAN_MAX_CLIENTS=10 a deliberate plural input, independent of the live cap
+    expect(clientCapLine(5, true)).toBe("I take on up to 5 care-plan clients. I have room for new clients.");
   });
 
   // Value: protects=the published caps match #101 (1 sprint, 2 reviews); fails_when=a cap is raised without
@@ -124,11 +126,11 @@ describe("owner gate inputs", () => {
     expect(CARE_PLAN_MAX_CLIENTS).toBe(5);
   });
 
-  // Value: protects=the published credit matches the term the owner approved; fails_when=the wording drops the sprint, cap or no-cash clause;
-  //   why_new=terms changed at the gate; seam=none; no_claim=how credits are applied on invoices
+  // Value: protects=the published credit matches the term the owner approved; fails_when=the wording drops the rebuild, sprint, cap or no-cash clause;
+  //   why_new=terms changed at the gate, and a rebuild counts since 2026-12-30; seam=none; no_claim=how credits are applied on invoices
   it("states the approved review credit", () => {
     expect(REVIEW_CREDIT_TEXT).toBe(
-      `If you sign a scope for a fix or an automation sprint within ${REVIEW_CREDIT_DAYS} days of the report, the review fee is credited toward it, up to that work's price. The work can start later. Unused credit isn't paid out.`,
+      `If you sign a scope for a fix, a rebuild or an automation sprint within ${REVIEW_CREDIT_DAYS} days of the report, the review fee is credited toward it, up to that work's price. The work can start later. Unused credit isn't paid out.`,
     );
   });
 });

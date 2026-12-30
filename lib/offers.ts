@@ -10,7 +10,7 @@ export const REVIEW_TURNAROUND = "2 weeks";
 /** Reviews taken per month; null hides the line. Revisit with real hours (TODOS.md, 90-day read). */
 export const REVIEW_MONTHLY_CAP: number | null = 2;
 export const REVIEW_MAX_INTEGRATIONS = 3;
-/** The fee is credited toward a fix or sprint whose scope is signed within this many days of the report. */
+/** The fee is credited toward a fix, rebuild or sprint whose scope is signed within this many days of the report. */
 export const REVIEW_CREDIT_DAYS = 30;
 /**
  * "small-door": the review sits in the starter ladder beside the sprint.
@@ -41,6 +41,14 @@ export const CARE_PLAN_MAX_HOURS = 3;
 export const CARE_PLAN_MAX_ITEMS = 3;
 /** Total care-plan clients, not per month; null hides the line. Capacity math: docs/DOMAIN.md. */
 export const CARE_PLAN_MAX_CLIENTS: number | null = 5;
+
+/**
+ * Whether Jason can take a new sprint client and a new care-plan client now (yes, owner decision, 2026-12-30).
+ * It sets the end of the capacity line on /automation-sprint and /care-plan. When either fills up, set this
+ * to false and both pages go back to asking about the next start or opening. No date, so nothing goes stale.
+ */
+export const HAS_ROOM_FOR_CLIENTS: boolean = true;
+export const ROOM_FOR_CLIENTS_TEXT = "I have room for new clients.";
 
 /** The free talk for chambers, SBDCs and business groups, in minutes. */
 export const TALK_MINUTES_MIN = 30;
@@ -124,25 +132,28 @@ export function formatCareHours(): string {
 }
 
 // Counts from signing, not from the start date: with low monthly caps, a full calendar
-// must never cost a client their credit (owner decision on #101).
-export const REVIEW_CREDIT_TEXT = `If you sign a scope for a fix or an automation sprint within ${REVIEW_CREDIT_DAYS} days of the report, the review fee is credited toward it, up to that work's price. The work can start later. Unused credit isn't paid out.`;
+// must never cost a client their credit (owner decision on #101). A rebuild counts too (owner decision, 2026-12-30).
+export const REVIEW_CREDIT_TEXT = `If you sign a scope for a fix, a rebuild or an automation sprint within ${REVIEW_CREDIT_DAYS} days of the report, the review fee is credited toward it, up to that work's price. The work can start later. Unused credit isn't paid out.`;
 
 /** One rule for every capacity line: an unset or non-positive cap hides it. */
 function isShownCap(cap: number | null): cap is number {
   return cap !== null && cap > 0;
 }
 
-/** A monthly capacity line ("1 sprint", "2 reviews"), or null when the cap is hidden. */
-export function capLine(cap: number | null, one: string, many: string): string | null {
+/**
+ * A monthly capacity line ("1 sprint", "2 reviews"), or null when the cap is hidden. It says there's room only
+ * when the caller passes that in: HAS_ROOM_FOR_CLIENTS covers sprints and the care plan, not reviews.
+ */
+export function capLine(cap: number | null, one: string, many: string, hasRoom = false): string | null {
   return isShownCap(cap)
-    ? `I take ${cap} ${cap === 1 ? one : many} a month. Ask about the next available start.`
+    ? `I take ${cap} ${cap === 1 ? one : many} a month. ${hasRoom ? ROOM_FOR_CLIENTS_TEXT : "Ask about the next available start."}`
     : null;
 }
 
 /** The care plan's total client cap. Not capLine: that says "a month", which is wrong for a standing cap. */
-export function clientCapLine(cap: number | null): string | null {
+export function clientCapLine(cap: number | null, hasRoom: boolean): string | null {
   return isShownCap(cap)
-    ? `I take on up to ${cap} care-plan ${cap === 1 ? "client" : "clients"}. Ask about the next opening.`
+    ? `I take on up to ${cap} care-plan ${cap === 1 ? "client" : "clients"}. ${hasRoom ? ROOM_FOR_CLIENTS_TEXT : "Ask about the next opening."}`
     : null;
 }
 

@@ -26,6 +26,7 @@ const { render } = await import("@testing-library/react");
 const { caseStudies } = await import("@/lib/case-studies");
 const offers = await import("@/lib/offers");
 const content = await import("@/lib/offer-content");
+const { startWithAiFaqs, startWithAiInboxStory } = await import("@/lib/start-with-ai");
 const styles = await import("@/components/ui/styles");
 const SprintPage = (await import("@/app/automation-sprint/page")).default;
 const ReviewPage = (await import("@/app/ai-app-review/page")).default;
@@ -89,7 +90,7 @@ describe("/ai-app-review", () => {
     const faq = jsonLd(container).find((b) => b["@type"] === "FAQPage");
     const answer = faq.mainEntity.find((q: { name: string }) => /When do I pay/.test(q.name)).acceptedAnswer.text;
     expect(answer).toContain(`Half to start, and half when I deliver the report: ${offers.formatUsd(offers.REVIEW_PRICE / 2)} each time.`);
-    expect(answer).toContain("both halves count toward the credit");
+    expect(answer).toContain("a fix, a rebuild or an automation sprint, both halves count toward the credit");
   });
 
   // Value: protects=setting REVIEW_MONTHLY_CAP to null hides the capacity line instead of printing "null reviews";
@@ -191,7 +192,7 @@ describe("/automation-sprint", () => {
     expect(text).toContain(offers.formatUsdRange(offers.SPRINT_PRICE_MIN, offers.SPRINT_PRICE_MAX));
     expect(text).toContain(`${offers.SPRINT_WEEKS} weeks`);
     expect(text).toContain(`up to ${offers.SPRINT_MAX_SYSTEMS}`);
-    const cap = offers.capLine(offers.SPRINT_MONTHLY_CAP, "sprint", "sprints");
+    const cap = offers.capLine(offers.SPRINT_MONTHLY_CAP, "sprint", "sprints", offers.HAS_ROOM_FOR_CLIENTS);
     if (cap) expect(text).toContain(cap);
     for (const term of content.sprintTerms) expect(text).toContain(term);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
@@ -229,6 +230,25 @@ describe("/automation-sprint", () => {
       expect(caseStudies[example.proofSlug], example.title).toBeDefined();
       expect(container.querySelector(`a[href="/work/${example.proofSlug}"]`), example.title).not.toBeNull();
     }
+  });
+
+  // Value: protects=an owner sent here from /start-with-ai finds an AI job and what happens to customer data, as Jason's own
+  //   product with a person approving replies; fails_when=the example goes, drifts from the story it retells or reads as a
+  //   client's, or the scope step drops the data promise /start-with-ai makes; why_new=the main text never mentioned AI (buyer
+  //   review, 2026-12-30); seam=none; no_claim=what a given AI job needs
+  it("shows an AI job from his own product and settles customer data in the scope", () => {
+    const { container } = renderPage(SprintPage);
+    const example = [...container.querySelectorAll("h3")].find((h) => /with AI/.test(h.textContent ?? ""))!.parentElement!;
+    expect(example.querySelector('a[href="/work/volunteerready"]')).not.toBeNull();
+    expect(example.textContent).toContain("my own product");
+    const story = startWithAiInboxStory.join(" ");
+    for (const fact of ["twice a day", "a note on what each one needed", "No reply went out until I approved it."]) {
+      expect(example.textContent, fact).toContain(fact);
+      expect(story, fact).toContain(fact);
+    }
+    const promise = "before anything gets connected: which data the job needs, where it goes and what stays out.";
+    expect(container.querySelector("ol")!.textContent).toContain(promise);
+    expect(startWithAiFaqs.map((faq) => faq.answer).join(" ")).toContain(promise);
   });
 
   it("publishes the price range and FAQ as JSON-LD and mounts no scene", () => {
@@ -311,7 +331,7 @@ describe("/care-plan", () => {
     expect(links).toContain("/ai-app-review");
     const terms = [...container.querySelectorAll('[data-testid="care-terms"] dt')].map((dt) => dt.textContent);
     expect(terms).toEqual(content.careTerms.map((t) => t.term));
-    expect(text).toContain(offers.clientCapLine(offers.CARE_PLAN_MAX_CLIENTS)!);
+    expect(text).toContain(offers.clientCapLine(offers.CARE_PLAN_MAX_CLIENTS, offers.HAS_ROOM_FOR_CLIENTS)!);
     expect(text).not.toContain("a month. Ask about the next available start.");
     const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(hrefs).toContain("/automation-sprint");
@@ -450,6 +470,9 @@ describe("/app-rescue", () => {
       expect(answer).toContain(term);
     }
     expect(steps).toContain(`For one app, that's ${offers.formatSingleCarePrice()} a month.`);
+    // The review's price sits in the steps, not only in a closed FAQ, and a rebuild earns the credit (2026-12-30).
+    expect(steps).toContain(`For a single app, that's the review: a flat ${offers.formatReviewPrice()}`);
+    expect(container.querySelector("dl")!.closest("section")!.textContent).toContain("the review fee is credited toward the rebuild");
     const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(hrefs).toEqual(expect.arrayContaining(["/care-plan", "/custom-applications"]));
     expect(container.innerHTML).not.toMatch(/undefined|NaN/);
