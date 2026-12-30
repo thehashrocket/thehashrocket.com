@@ -30,6 +30,7 @@ import {
   scannerQuestions,
 } from "@/lib/offer-content";
 import {
+  HAS_ROOM_FOR_CLIENTS,
   REVIEW_CREDIT_TEXT,
   REVIEW_MONTHLY_CAP,
   REVIEW_PRICE,
@@ -57,7 +58,7 @@ const related = RELATED_SLUGS.flatMap((slug) => caseStudies[slug] ?? []);
 
 
 export default function AiAppReviewPage() {
-  const cap = capLine(REVIEW_MONTHLY_CAP, "review", "reviews");
+  const cap = capLine(REVIEW_MONTHLY_CAP, "review", "reviews", HAS_ROOM_FOR_CLIENTS);
   return (
     <div className="relative">
       <ServiceJsonLd name="AI-built app review" description={DESCRIPTION} url={PAGE_URL} offer={{ kind: "fixed", price: REVIEW_PRICE }} />

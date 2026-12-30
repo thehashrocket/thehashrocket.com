@@ -43,9 +43,9 @@ export const CARE_PLAN_MAX_ITEMS = 3;
 export const CARE_PLAN_MAX_CLIENTS: number | null = 5;
 
 /**
- * Whether Jason can take a new sprint client and a new care-plan client now (yes, owner decision, 2026-12-30).
- * It sets the end of the capacity line on /automation-sprint and /care-plan. When either fills up, set this
- * to false and both pages go back to asking about the next start or opening. No date, so nothing goes stale.
+ * Whether Jason can take a new sprint, a new app review and a new care-plan client now (yes, owner decision, 2026-12-30).
+ * It sets the end of the capacity line on /automation-sprint, /ai-app-review and /care-plan. When any of them fills up,
+ * set this to false and all three go back to asking about the next start or opening. No date, so nothing goes stale.
  */
 export const HAS_ROOM_FOR_CLIENTS: boolean = true;
 export const ROOM_FOR_CLIENTS_TEXT = "I have room for new clients.";
@@ -140,11 +140,8 @@ function isShownCap(cap: number | null): cap is number {
   return cap !== null && cap > 0;
 }
 
-/**
- * A monthly capacity line ("1 sprint", "2 reviews"), or null when the cap is hidden. It says there's room only
- * when the caller passes that in: HAS_ROOM_FOR_CLIENTS covers sprints and the care plan, not reviews.
- */
-export function capLine(cap: number | null, one: string, many: string, hasRoom = false): string | null {
+/** A monthly capacity line ("1 sprint", "2 reviews"), or null when the cap is hidden. Pages pass HAS_ROOM_FOR_CLIENTS. */
+export function capLine(cap: number | null, one: string, many: string, hasRoom: boolean): string | null {
   return isShownCap(cap)
     ? `I take ${cap} ${cap === 1 ? one : many} a month. ${hasRoom ? ROOM_FOR_CLIENTS_TEXT : "Ask about the next available start."}`
     : null;
