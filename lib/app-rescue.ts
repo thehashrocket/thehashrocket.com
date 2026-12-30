@@ -8,6 +8,7 @@ import {
   BUILD_PRICE_FLOOR,
   RESCUE_FIX_PAYMENT_TEXT,
   RESCUE_FREE_FIX_TEXT,
+  REVIEW_CREDIT_DAYS,
   REVIEW_CREDIT_TEXT,
   REVIEW_TURNAROUND,
   formatReviewPrice,
@@ -77,7 +78,7 @@ export const rescueStories: RescueStory[] = [
 
 export const rescueSteps = [
   "I map it before I touch it: what the app does, where it runs, what it connects to, and who holds the keys to each account.",
-  "You get a written report in plain language: what's risky, what to fix first, and whether to fix, rebuild or replace it.",
+  `You get a written report in plain language: what's risky, what to fix first, and whether to fix, rebuild or replace it. For a single app, that's the review: a flat ${formatReviewPrice()}, with the report within ${REVIEW_TURNAROUND}. Larger systems get a quote instead.`,
   `If fixing is the right call, the top items get a fixed price before work starts. ${RESCUE_FIX_PAYMENT_TEXT} ${RESCUE_FREE_FIX_TEXT}`,
   `Once it's stable, a monthly care plan keeps it patched, backed up and watched, if you want one. For one app, that's ${formatSingleCarePrice()} a month.`,
 ];
@@ -91,7 +92,7 @@ export const rescuePaths = [
   {
     path: "Rebuild it",
     bestFit: "Patching it costs more every year than replacing it would, or it can't be made safe where it stands.",
-    cost: `Quoted after the review. Larger builds start at ${formatUsd(BUILD_PRICE_FLOOR)}.`,
+    cost: `Quoted after the review. Larger builds start at ${formatUsd(BUILD_PRICE_FLOOR)}. Sign the scope within ${REVIEW_CREDIT_DAYS} days of the report and the review fee is credited toward the rebuild.`,
   },
   {
     path: "Replace it",

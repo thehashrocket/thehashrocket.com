@@ -289,6 +289,7 @@
 ### [P3] "Next opening" state when a month is full
 - **What:** One constant in `lib/offers.ts` (e.g. `SPRINT_NEXT_OPENING`) that, when set, replaces the cap line with "Next opening: {month}".
 - **Why:** With caps of 1 sprint and 2 reviews, a full month needs honest copy; build when it first fills.
+- **Until then:** `HAS_ROOM_FOR_CLIENTS` in `lib/offers.ts` (2026-12-30) puts "I have room for new clients" on the sprint and care plan pages. Set it to false when either fills.
 - **Effort:** S | **Priority:** P3 | **Depends on:** a month filling up
 
 ### ~~[P2] Homepage booking button sits below the fold on a 375×667 phone~~ ✓ COMPLETED

@@ -31,6 +31,7 @@ import {
   CARE_PLAN_MAX,
   CARE_PLAN_MAX_CLIENTS,
   CARE_PLAN_MIN,
+  HAS_ROOM_FOR_CLIENTS,
   clientCapLine,
   formatCareHours,
   formatCarePrice,
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
 const subheading = "font-display text-3xl md:text-[32px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]";
 
 export default function CarePlanPage() {
-  const cap = clientCapLine(CARE_PLAN_MAX_CLIENTS);
+  const cap = clientCapLine(CARE_PLAN_MAX_CLIENTS, HAS_ROOM_FOR_CLIENTS);
   return (
     <div className="relative">
       <ServiceJsonLd

@@ -84,7 +84,7 @@ export const reviewFaqs: FAQ[] = [
   },
   {
     question: "When do I pay for the review?",
-    answer: `Half to start, and half when I deliver the report: ${formatUsd(REVIEW_PRICE / 2)} each time. If you go on to a fix or an automation sprint, both halves count toward the credit.`,
+    answer: `Half to start, and half when I deliver the report: ${formatUsd(REVIEW_PRICE / 2)} each time. If you go on to a fix, a rebuild or an automation sprint, both halves count toward the credit.`,
   },
   {
     question: "What happens after the review?",
@@ -119,6 +119,13 @@ export const sprintExamples: SprintExample[] = [
     proofSlug: "print-portal",
   },
   {
+    // From startWithAiInboxStory (lib/start-with-ai.ts) and the VolunteerReady study: keep the facts the same. His own
+    // product, never a client's, and in the past tense, as there.
+    title: "Sorting an inbox with AI",
+    body: "Replies to my own product's outreach emails weren't reaching my inbox. AI read everything that came in, twice a day, skipped the junk and sent me the real ones with a note on what each one needed. No reply went out until I approved it.",
+    proofSlug: "volunteerready",
+  },
+  {
     title: "An automation that broke",
     body: "An automation the business relies on stopped working reliably. I work out what it does, then repair it.",
     proofSlug: "automation-rescue",
@@ -144,9 +151,10 @@ export const sprintStartingPoints: { href: string; label: string; note?: string 
 
 export const sprintTooBig = "Bigger than one sprint? I'll tell you on the call and quote it separately.";
 
+// The customer-information half of the scope step is the same promise as that answer on /start-with-ai: change them together.
 export const sprintSteps = [
   "A 20-minute call about the process that's costing you the most time.",
-  "A one-page scope: the one process, the systems it touches, a fixed price, and one success metric we both sign.",
+  "A one-page scope: the one process, the systems it touches, a fixed price, and one success metric we both sign. If the job uses AI, the scope also settles your customers' information before anything gets connected: which data the job needs, where it goes and what stays out.",
   "The build.",
   "Handoff: we check the result against the success metric together.",
   "For the first two weeks after handoff it runs next to the old way, and the person who owns the process compares the two before the old way goes away.",
