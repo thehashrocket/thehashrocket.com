@@ -99,10 +99,10 @@ describe("owner gate inputs", () => {
   //   fails_when=capLine goes back to one unit form; why_new=#101 lowers the sprint cap to 1; seam=none;
   //   no_claim=none beyond protects
   it("words the capacity line for one and many, and hides it when unset or not positive", () => {
-    expect(capLine(null, "sprint", "sprints")).toBeNull();
-    expect(capLine(0, "sprint", "sprints")).toBeNull();
-    expect(capLine(1, "sprint", "sprints")).toBe("I take 1 sprint a month. Ask about the next available start.");
-    expect(capLine(2, "review", "reviews")).toBe("I take 2 reviews a month. Ask about the next available start.");
+    expect(capLine(null, "sprint", "sprints", true)).toBeNull();
+    expect(capLine(0, "sprint", "sprints", true)).toBeNull();
+    expect(capLine(1, "sprint", "sprints", false)).toBe("I take 1 sprint a month. Ask about the next available start.");
+    expect(capLine(2, "review", "reviews", false)).toBe("I take 2 reviews a month. Ask about the next available start.");
     expect(capLine(1, "sprint", "sprints", true)).toBe("I take 1 sprint a month. I have room for new clients.");
   });
 

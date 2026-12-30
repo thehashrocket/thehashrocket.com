@@ -55,7 +55,7 @@ describe("/ai-app-review", () => {
     expect(text).toContain(offers.REVIEW_TURNAROUND);
     expect(text).toContain(`within ${offers.REVIEW_CREDIT_DAYS} days`);
     if (offers.REVIEW_MONTHLY_CAP !== null) {
-      expect(text).toContain(offers.capLine(offers.REVIEW_MONTHLY_CAP, "review", "reviews")!);
+      expect(text).toContain(offers.capLine(offers.REVIEW_MONTHLY_CAP, "review", "reviews", offers.HAS_ROOM_FOR_CLIENTS)!);
       expect(text).toContain(offers.REVIEW_CREDIT_TEXT);
     }
     expect(text).toContain(`up to ${offers.REVIEW_MAX_INTEGRATIONS} third-party integrations`);
