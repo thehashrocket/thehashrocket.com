@@ -54,7 +54,7 @@ describe("ClosingCta", () => {
     vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", CAL_URL);
     const { container } = render(<ClosingCta source="stockton" />);
     expect(links(container)).toEqual([
-      { text: "Book a 20-minute call", href: `${CAL_URL}?source=stockton` },
+      { text: "Book a free 20-minute call", href: `${CAL_URL}?source=stockton` },
       { text: "Send a message", href: "/contact?source=stockton" },
     ]);
     const booking = container.querySelector(`a[href^='${CAL_URL}']`);
@@ -78,14 +78,14 @@ describe("ContactPage", () => {
     vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", CAL_URL);
     const known = (await renderContactPage("home")).container;
     expect(links(known)).toContainEqual({
-      text: "Book a 20-minute call",
+      text: "Book a free 20-minute call",
       href: `${CAL_URL}?source=home`,
     });
 
     // No source is how the nav's "Let's Talk" arrives.
     for (const unknown of [undefined, "evil&x=1", ["home", "work"]]) {
       const page = (await renderContactPage(unknown)).container;
-      expect(links(page)).toContainEqual({ text: "Book a 20-minute call", href: `${CAL_URL}?source=contact` });
+      expect(links(page)).toContainEqual({ text: "Book a free 20-minute call", href: `${CAL_URL}?source=contact` });
       expect(page.querySelector("input[name='source']")).toBeNull();
     }
   });

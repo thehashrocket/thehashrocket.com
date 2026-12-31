@@ -63,6 +63,11 @@ export default function AboutPage() {
             person who knows what happens when it breaks. I help teams make
             architectural decisions they won&apos;t regret in two years.
           </p>
+          {/* The first sentence is the owner's wording (2026-12-31); the exception is careReplyWindow's (lib/offer-content.ts). */}
+          <p data-testid="about-client-work">
+            I do client work alongside my engineering job, and clients hear back the same business day. Planned days
+            off are the exception, and I tell clients about those ahead of time.
+          </p>
           <p>
             I work with AI too. I built a pipeline that{" "}
             <Link href="/work/grant-discovery" className={inlineLink}>

@@ -86,7 +86,7 @@ const sideDoors: { title: string; body: string; links: { href: string; label: st
 
 const steps: { title: string; body: ReactNode }[] = [
   {
-    title: "A 20-minute call.",
+    title: "A free 20-minute call.",
     body: "You tell me what's broken or what you need. I tell you honestly whether I'm the right fit.",
   },
   {

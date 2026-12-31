@@ -35,7 +35,7 @@ const pages: PageRow[] = [
     source: "automation-sprint",
     h1: /One process, automated\./,
     fact: /\$[\d,]+–\$[\d,]+ · fixed before work starts/,
-    ctaText: /Book a 20-minute call|Send a message/,
+    ctaText: /Book a free 20-minute call|Send a message/,
     // The primary button ends at about 559px of 560 here (measured 2026-11-15), so any longer
     // hero copy, an extra fact line or a font change fails this row. Before editing the sprint
     // hero, trim words or mobile spacing, or move this row to 667 as the owner allowed for the review.
@@ -47,7 +47,7 @@ const pages: PageRow[] = [
     source: "ai-app-review",
     h1: /Find out what's risky in your AI-built app\./,
     fact: /\$[\d,]+ · \d+ weeks · fixed scope/,
-    ctaText: /Book a 20-minute call|Send a message/,
+    ctaText: /Book a free 20-minute call|Send a message/,
     firstScreen: 560,
     localLine: true,
   },
@@ -56,7 +56,7 @@ const pages: PageRow[] = [
     source: "care-plan",
     h1: /Your systems, looked after\./,
     fact: /\$[\d,]+–\$[\d,]+\/month · \d+–\d+ hours included/,
-    ctaText: /Book a 20-minute call|Send a message/,
+    ctaText: /Book a free 20-minute call|Send a message/,
     firstScreen: 560,
   },
   {
@@ -64,7 +64,7 @@ const pages: PageRow[] = [
     source: "custom-applications",
     h1: /Software built around how your business works\./,
     fact: /From \$[\d,]+ · starts with a paid discovery/,
-    ctaText: /Book a 20-minute call|Start a conversation/,
+    ctaText: /Book a free 20-minute call|Start a conversation/,
     firstScreen: false,
   },
   {
@@ -72,7 +72,7 @@ const pages: PageRow[] = [
     source: "start-with-ai",
     h1: "Where do I start with AI?",
     fact: /pick the tool last/,
-    ctaText: /Book a 20-minute call|Send a message/,
+    ctaText: /Book a free 20-minute call|Send a message/,
     firstScreen: false,
   },
   {
@@ -80,7 +80,7 @@ const pages: PageRow[] = [
     source: "print-shops",
     h1: /without the paper/i,
     fact: /200 jobs a week/,
-    ctaText: /Book a 20-minute call|Start a conversation/,
+    ctaText: /Book a free 20-minute call|Start a conversation/,
     firstScreen: false,
   },
   {
@@ -88,7 +88,7 @@ const pages: PageRow[] = [
     source: "quickbooks-integration",
     h1: /QuickBooks twice/,
     fact: /pharmaceutical wholesaler/,
-    ctaText: /Book a 20-minute call|Start a conversation/,
+    ctaText: /Book a free 20-minute call|Start a conversation/,
     firstScreen: false,
   },
   {
@@ -96,7 +96,7 @@ const pages: PageRow[] = [
     source: "app-rescue",
     h1: /nobody wants to touch/,
     fact: /recruiting firm/,
-    ctaText: /Book a 20-minute call|Start a conversation/,
+    ctaText: /Book a free 20-minute call|Start a conversation/,
     firstScreen: false,
   },
   {
@@ -104,7 +104,7 @@ const pages: PageRow[] = [
     source: "spreadsheet-replacement",
     h1: /only one person understands/,
     fact: /pharmaceutical distributor/,
-    ctaText: /Book a 20-minute call|Start a conversation/,
+    ctaText: /Book a free 20-minute call|Start a conversation/,
     firstScreen: false,
   },
   {
@@ -321,7 +321,7 @@ test("the print case study links to /print-shops, and the footer does too", asyn
 //   no_claim=other viewport sizes. The name contains "first screen" so the booking-on project runs it.
 test("the homepage hero shows the sprint and the call in the first screen", async ({ page }) => {
   const hero = () => page.locator("main section").first();
-  const heroCall = () => hero().getByRole("link", { name: /^(Book a 20-minute call|Start a conversation)$/ });
+  const heroCall = () => hero().getByRole("link", { name: /^(Book a free 20-minute call|Start a conversation)$/ });
   const sprint = () => hero().getByRole("link", { name: /^Automation sprint · \$[\d,]+–\$[\d,]+$/ });
   for (const [width, height] of [
     [1440, 900],

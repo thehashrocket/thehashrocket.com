@@ -65,6 +65,8 @@ export const reviewSteps = [
 export const reviewScope = [
   `One codebase, one production deployment, one database, a single tenant, and up to ${REVIEW_MAX_INTEGRATIONS} third-party integrations. Anything larger gets a quote instead.`,
   "What I need from you: read access to the repository, read access to the hosting console, and a 30-minute walkthrough.",
+  // Both owner-confirmed, 2026-12-31. The sample report says a client's report is private too.
+  "Your report is private, and my access to your code and hosting ends when the work does.",
   "The turnaround starts on the agreed start date, once access works and the walkthrough is done. Incomplete access delays the start.",
   "You pay half the fee to start and half when I deliver the report.",
   "Anything urgent, like a live exposed secret or open admin access, is reported the same day I find it.",
@@ -156,7 +158,7 @@ export const sprintSteps = [
   "A 20-minute call about the process that's costing you the most time.",
   "A one-page scope: the one process, the systems it touches, a fixed price, and one success metric we both sign. If the job uses AI, the scope also settles your customers' information before anything gets connected: which data the job needs, where it goes and what stays out.",
   "The build.",
-  "Handoff: we check the result against the success metric together.",
+  "Handoff: we check the result against the success metric together. The second half of the price is due the day it passes.",
   "For the first two weeks after handoff it runs next to the old way, and the person who owns the process compares the two before the old way goes away.",
 ];
 
@@ -167,9 +169,11 @@ export const sprintPrerequisites = [
 
 // The two weeks next to the old way and the 14 days of free fixes are one window, both starting at
 // handoff. /quickbooks-integration, /start-with-ai and the first post promise the same two weeks.
+// The second half is due when the result passes, not just at go-live (owner decision, 2026-12-31). A review, a rescue fix
+// and a build have their own payment terms.
 export const sprintTerms = [
   "The clock starts when the one-page scope is signed and access works.",
-  "You pay half the price to start and half on the day it goes live, which is the day I hand it off.",
+  "You pay half the price to start and half on the day the result passes the success metric. We check that on handoff day, the day it goes live. If it misses, the second half waits until it passes.",
   "Third-party subscriptions are yours and billed to you directly.",
   "If the process changes mid-sprint, the change gets its own scope. Nothing expands quietly.",
   "Cleaning up data beyond what the process needs is quoted separately.",
@@ -188,7 +192,7 @@ export const sprintFaqs: FAQ[] = [
   {
     question: "When do I pay for a sprint?",
     answer:
-      "Half to start, and half on the day it goes live. The price is fixed in the one-page scope, so you know both amounts before work starts. The 14 days of free fixes still apply after you've paid the second half.",
+      "Half to start, and half on the day the result passes the success metric in your scope. We check that together on handoff day, the day it goes live. If it misses, the second half waits until it passes. The price is fixed in the one-page scope, so you know both amounts before work starts. The 14 days of free fixes still apply after you've paid the second half.",
   },
   {
     question: "Who owns the code and the logins, and what if you're away?",

@@ -66,7 +66,7 @@ export const BUILD_PAYMENT_TEXT =
 export const BUILD_FREE_FIX_DAYS = 30;
 export const BUILD_FREE_FIX_TEXT = `For ${BUILD_FREE_FIX_DAYS} days after launch, anything that doesn't match the written plan is fixed at no charge. New features are extra.`;
 
-/** When a rescue fix is paid for, the same halves as a sprint (owner decision, 2026-12-29). */
+/** When a rescue fix is paid for (owner decision, 2026-12-29). Not the sprint's term: its second half waits for the result to pass. */
 export const RESCUE_FIX_PAYMENT_TEXT = "You pay half to start and half when the fix is live.";
 /** How long a rescue fix is covered if the same problem returns, counted from the day it goes live (owner decision, 2026-12-29). */
 export const RESCUE_FREE_FIX_DAYS = 14;

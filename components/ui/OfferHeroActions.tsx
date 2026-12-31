@@ -19,9 +19,9 @@ interface OfferHeroActionsProps {
  * data-testid="booking-cta" (the hero's primary action, even when it opens the
  * contact form), whether or not Cal.com is configured:
  *
- *   lead="booking", booking on  → [Book a 20-minute call]* [Send a message]
+ *   lead="booking", booking on  → [Book a free 20-minute call]* [Send a message]
  *   lead="booking", booking off → [Send a message]*
- *   lead="message", booking on  → [Send a message]* [Book a 20-minute call]
+ *   lead="message", booking on  → [Send a message]* [Book a free 20-minute call]
  *   lead="message", booking off → [Send a message]*
  *
  * (* = booking-cta, primary style; the other is secondary). Labels shown are the

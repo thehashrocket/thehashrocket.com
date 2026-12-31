@@ -33,7 +33,7 @@ export const SITE_DESCRIPTION =
   "Custom software, automation, and rescues of legacy or AI-built apps for owner-operated businesses, from a consultant with 20+ years of experience.";
 
 /**
- * Every booking button says "Book a 20-minute call", so a Cal.com profile URL is sent
+ * Every booking button says "Book a free 20-minute call", so a Cal.com profile URL is sent
  * straight to that event. The profile page lists every event type (15, 20 and 30 minutes)
  * and makes the visitor choose again.
  */
@@ -76,14 +76,14 @@ export type OfferRoute = (typeof OFFER_ROUTES)[number];
 
 /** Sitemap lastModified per offer route (YYYY-MM-DD). Refresh a route's date when its page changes. */
 export const OFFER_ROUTE_UPDATED: Record<OfferRoute, string> = {
-  "/automation-sprint": "2026-12-30",
+  "/automation-sprint": "2026-12-31",
   "/care-plan": "2026-12-30",
   "/custom-applications": "2026-12-29",
   "/start-with-ai": "2026-12-27",
   "/quickbooks-integration": "2026-12-27",
   "/spreadsheet-replacement": "2026-12-27",
   "/print-shops": "2026-12-29",
-  "/ai-app-review": "2026-12-30",
+  "/ai-app-review": "2026-12-31",
   "/app-rescue": "2026-12-30",
   "/talks": "2026-12-21",
 };
