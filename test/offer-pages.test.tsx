@@ -93,6 +93,13 @@ describe("/ai-app-review", () => {
     expect(answer).toContain("a fix, a rebuild or an automation sprint, both halves count toward the credit");
   });
 
+  // Value: protects=an owner handing over access reads that the report is private and the access ends, on the page that asks
+  //   for it; fails_when=either half drops off; why_new=only the sample report said it (buyer review, 2026-12-31); seam=none;
+  //   no_claim=how access is removed
+  it("says the report is private and access ends when the work does", () => {
+    expect(renderPage(ReviewPage).text).toContain("Your report is private, and my access to your code and hosting ends when the work does.");
+  });
+
   // Value: protects=setting REVIEW_MONTHLY_CAP to null hides the capacity line instead of printing "null reviews";
   //   fails_when=the null gate is dropped or changed to a truthy check that still renders the sentence;
   //   why_new=the test above only runs with the shipped cap of 3, so the null branch never renders;
@@ -135,7 +142,7 @@ describe.each([
     const on = renderPage(Page).container;
     const ctaOn = on.querySelectorAll('[data-testid="booking-cta"]');
     expect(ctaOn).toHaveLength(1);
-    expect(ctaOn[0].textContent).toBe("Book a 20-minute call");
+    expect(ctaOn[0].textContent).toBe("Book a free 20-minute call");
 
     vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", "");
     const off = renderPage(Page).container;
@@ -210,14 +217,19 @@ describe("/automation-sprint", () => {
   });
 
   // Value: protects=the sprint page says when the money is due, in the terms and as a question buyers ask;
-  //   fails_when=either place drops half of the schedule or the free fixes stop surviving the second payment;
-  //   why_new=the page never said when to pay (buyer review, 2026-12-23); seam=none; no_claim=how he invoices
-  it("says half is due to start and half the day it goes live", () => {
+  //   fails_when=any place drops half of the schedule, makes the second half due with the result unmet, or the free fixes
+  //   stop surviving the second payment; why_new=the second half was due at go-live even if the result missed (buyer review,
+  //   2026-12-31); seam=none; no_claim=how he invoices
+  it("says half is due to start and half the day the result passes", () => {
     const { container, text } = renderPage(SprintPage);
-    expect(text).toContain("You pay half the price to start and half on the day it goes live");
+    expect(text).toContain("You pay half the price to start and half on the day the result passes the success metric.");
+    expect(container.querySelector("ol")!.textContent).toContain("The second half of the price is due the day it passes.");
+    expect(content.sprintTerms.join(" ")).toContain("If it misses, the second half waits until it passes.");
+    expect(text).not.toMatch(/half on the day it goes live/);
     const faq = jsonLd(container).find((b) => b["@type"] === "FAQPage");
     const answer = faq.mainEntity.find((q: { name: string }) => /When do I pay/.test(q.name)).acceptedAnswer.text;
-    expect(answer).toMatch(/^Half to start, and half on the day it goes live\./);
+    expect(answer).toMatch(/^Half to start, and half on the day the result passes the success metric in your scope\./);
+    expect(answer).toContain("If it misses, the second half waits until it passes.");
     expect(answer).toContain("14 days of free fixes still apply");
   });
 

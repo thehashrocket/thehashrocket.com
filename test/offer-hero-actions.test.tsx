@@ -66,7 +66,7 @@ describe("OfferHeroActions", () => {
     vi.stubEnv("NEXT_PUBLIC_CALCOM_URL", CAL);
     const { container } = render(<OfferHeroActions source="automation-sprint" />);
     expect([...container.querySelectorAll("a")].map((a) => a.textContent)).toEqual([
-      "Book a 20-minute call",
+      "Book a free 20-minute call",
       "Send a message",
     ]);
   });

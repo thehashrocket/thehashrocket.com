@@ -71,6 +71,15 @@ describe("custom applications", () => {
 });
 
 describe("/about", () => {
+  // Value: protects=a buyer who sees a current job on the timeline reads how client work fits, with the care plan's exception;
+  //   fails_when=the line or its exception drops out; why_new=About never said it (buyer review, 2026-12-31); seam=as above;
+  //   no_claim=how fast he replies
+  it("says client work runs alongside his job, with the same reply promise as the care plan", () => {
+    const line = render(<AboutPage />).container.querySelector('[data-testid="about-client-work"]')!;
+    expect(line.textContent).toContain("I do client work alongside my engineering job, and clients hear back the same business day.");
+    expect(line.textContent).toContain("Planned days off are the exception, and I tell clients about those ahead of time.");
+  });
+
   it("says what he has built with AI, as far as the case studies go", () => {
     const { container } = render(<AboutPage />);
     const line = [...container.querySelectorAll("p")].find((p) => p.textContent?.startsWith("I work with AI too."))!;

@@ -19,7 +19,7 @@ interface BookingLinkProps {
   fallback?: "contact" | "hide";
   /** "primary" (default) or "secondary" button style, for both the booking and fallback links. */
   variant?: "primary" | "secondary";
-  /** Overrides "Book a 20-minute call". The contact fallback keeps "Start a conversation". */
+  /** Overrides "Book a free 20-minute call". The contact fallback keeps "Start a conversation". */
   label?: string;
 }
 
@@ -29,7 +29,7 @@ export function BookingLink({
   testId,
   fallback = "contact",
   variant = "primary",
-  label = "Book a 20-minute call",
+  label = "Book a free 20-minute call",
 }: BookingLinkProps) {
   const bookingUrl = getBookingUrl(source);
   const className = variant === "primary" ? primaryButton : secondaryButton;

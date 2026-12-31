@@ -47,7 +47,7 @@ export function buildLlmsTxt(): string {
     ...services,
     "",
     "## Contact",
-    `- Book a 20-minute call or send a message: ${SITE_URL}/contact`,
+    `- Book a free 20-minute call or send a message: ${SITE_URL}/contact`,
     `- Email: ${CONTACT_EMAIL}`,
     ...(phone ? [`- Phone: ${phone.display}. ${PHONE_NOTE}`] : []),
     "",
