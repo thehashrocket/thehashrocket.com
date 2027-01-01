@@ -248,6 +248,21 @@ describe(".github/workflows/ci.yml", () => {
     });
   });
 
+  it("names the repo when it creates a label", () => {
+    // These jobs have no checkout, so a bare `gh label create` fails with "not
+    // a git repository". The `|| true` after it hid that, and the --add-label
+    // that follows then failed on a label that never existed.
+    const creates = Object.values(workflow.jobs)
+      .flatMap((job) => job.steps ?? [])
+      .flatMap((step) => (step.run ?? "").replace(/\\\n\s*/g, " ").split("\n"))
+      .filter((line) => line.trim().startsWith("gh label create"));
+
+    expect(creates.length).toBeGreaterThan(0);
+    for (const line of creates) {
+      expect(line).toContain('--repo "$GITHUB_REPOSITORY"');
+    }
+  });
+
   it("only auto-merges patch and minor security updates", () => {
     const mergeStep = autoMerge.steps?.find((s) =>
       (s.run ?? "").includes("gh pr merge"),
