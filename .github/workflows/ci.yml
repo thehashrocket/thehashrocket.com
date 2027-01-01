@@ -119,11 +119,9 @@ jobs:
            steps.metadata.outputs.update-type == 'version-update:semver-minor')
         run: pnpm audit --dev --ignore-unfixable && pnpm audit --dev
 
-      # Non-blocking: main already has 12 react-hooks/react-compiler errors
-      # predating this workflow. Flip to blocking once those are cleared —
-      # until then a red lint would permanently block Dependabot auto-merge.
+      # Blocking: one lint error fails verify, which also holds back Dependabot
+      # auto-merge. Keep main at zero errors. Warnings still pass.
       - run: pnpm run lint
-        continue-on-error: true
 
       # Explicitly the TypeScript 6 compiler. `typescript7` is installed
       # alongside as an alias and wins the node_modules/.bin/tsc name, so a

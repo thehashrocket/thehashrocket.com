@@ -23,15 +23,15 @@
 ### ~~[P2] Upgrade dev toolchain — Vitest 4, eslint 10, then TypeScript 6~~ PARTIALLY COMPLETE (PR4)
 - **Completed (PR4, 2026-05-12):** Removed dead `@vitejs/plugin-react` devDep; upgraded `vitest` 3.2.4 → 4.0.18; upgraded `typescript` 5.9.3 → 6.0.3.
 - **Remaining:** `eslint` 9.x → 10.x is **blocked** — `eslint-plugin-react@7.x` (transitive dep of `eslint-config-next@16.2.3`) uses `context.getFilename()` which was removed in ESLint 10. Cannot upgrade until `eslint-config-next` ships a version that bundles a compatible `eslint-plugin-react`.
-- **Also found (PR4):** 12 pre-existing React Compiler lint errors in scene/hook source files (flagged by `eslint-plugin-react-compiler` via `eslint-config-next`). Not introduced by PR4. Should be fixed in a separate PR.
+- **Also found (PR4), fixed 2027-01-01:** 12 pre-existing React Compiler lint errors in scene, hook and form source files.
 - **What:** Upgrade `eslint` 9.x → 10.x when unblocked
 - **Why:** ESLint 10 standardizes flat config and removes legacy APIs; staying on 9.x is fine but gap grows over time.
 - **Effort:** S (CC: ~15 min) | **Priority:** P2
 - **Depends on:** `eslint-config-next` shipping with `eslint-plugin-react` ≥8 (which supports ESLint 10) — check on Next.js 16.x.y patch release notes
 - **Checked (2026-05-14):** Bumped to Next 16.2.6; `eslint-config-next@16.2.6` still pins `eslint-plugin-react@^7.37.0`. Still blocked. Re-check on the next minor (16.3.x) or major (17.x) bump.
 - **Checked (2026-08-05):** Bumped to Next 16.2.11; `eslint-config-next` still pinned at 16.2.3 and still on `eslint-plugin-react@7.37.5`. Still blocked.
-- **Now blocks CI (2026-08-05):** v0.2.4.0 added `.github/workflows/ci.yml` with `pnpm run lint` set to `continue-on-error: true` specifically because of these 12 errors. A red lint would permanently block Dependabot auto-merge. Clear the 12 errors, then remove `continue-on-error` from the lint step.
-- **Context:** PR4 (2026-05-12). Pre-existing lint errors need a separate cleanup PR before ESLint upgrade is worthwhile.
+- **Lint now blocks CI (2027-01-01):** the 12 errors are cleared and `continue-on-error` is off the lint step in `.github/workflows/ci.yml`, so a new lint error fails the required check. `test/typescript-toolchain.test.ts` keeps it that way.
+- **Context:** PR4 (2026-05-12).
 
 ### [P2] Finish the TypeScript 7 migration once typescript-eslint supports it
 - **What:** Drop the `typescript7` alias, move `typescript` to ^7, add `experimental.useTypeScriptCli: true` to `next.config.ts`, and point both typecheck scripts back at a bare `tsc`. Then delete the alias-specific assertions in `test/typescript-toolchain.test.ts` and the CI comment that explains them.

@@ -1,23 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { Tag } from "@/components/ui/Tag";
+import { useMediaQuery } from "@/lib/hooks";
 import type { CareerEntry } from "@/lib/experience";
 
 const MAX_ANIMATION_DELAY = 0.4;
-
-function useIsMobile(breakpoint = 768) {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
-    setIsMobile(mql.matches);
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mql.addEventListener("change", handler);
-    return () => mql.removeEventListener("change", handler);
-  }, [breakpoint]);
-  return isMobile;
-}
 
 function TimelineEntry({
   entry,
@@ -125,7 +114,7 @@ function getTier(
 }
 
 export function Timeline({ entries }: { entries: CareerEntry[] }) {
-  const isMobile = useIsMobile();
+  const isMobile = useMediaQuery("(max-width: 767px)");
 
   if (entries.length === 0) return null;
 

@@ -64,8 +64,7 @@ describe("package.json lint and runtime toolchain", () => {
     // and "contextOrFilename.getFilename is not a function" before linting a
     // single file. 7.37.5 is the newest eslint-plugin-react and is not fixed.
     //
-    // CI runs lint with continue-on-error, so this crash would NOT turn CI red.
-    // That is exactly why the pin needs a test.
+    // CI lint blocks, so the crash would turn CI red too. This says why.
     expect(pkg.devDependencies.eslint).toMatch(/^\^?9\./);
   });
 
@@ -122,6 +121,15 @@ describe(".github/workflows/ci.yml TypeScript step", () => {
 
   it("type checks via the pinned typecheck script", () => {
     expect(verifyRunSteps).toContain("pnpm run typecheck");
+  });
+
+  it("blocks on lint errors", () => {
+    // Lint ran with continue-on-error while main carried 12 old errors, so CI
+    // stayed green whatever lint found. Those are gone; this keeps it blocking.
+    const lint = workflow.jobs.verify.steps?.find((s) => s.run === "pnpm run lint");
+    expect(lint).toBeDefined();
+    expect(lint?.["continue-on-error"]).toBeUndefined();
+    expect(lint?.if).toBeUndefined();
   });
 
   it("never invokes a bare tsc, which would resolve to TypeScript 7", () => {

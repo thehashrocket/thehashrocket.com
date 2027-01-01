@@ -331,6 +331,36 @@ describe("ContactForm while sending", () => {
     expect(projectSelect(container).disabled).toBe(false);
   });
 
+  // Value: protects=a stalled send's "Still sending" notice goes away when the send settles and does not show at the
+  //   start of the next send, only once that one stalls too; fails_when=the timed-out flag or its timer survives the
+  //   first send; why_new=the other stall test covers a single send; seam=fake timers and a mocked action
+  it("starts the stall clock over for a second send", async () => {
+    const { CONTACT_FORM_TIMEOUT_MS } = await import("@/lib/constants");
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const wait = (ms: number) => act(async () => void vi.advanceTimersByTime(ms));
+    try {
+      const settleFirst = pendingSend();
+      const { container } = render(<ContactForm source="home" />);
+      await submit(container);
+      await wait(CONTACT_FORM_TIMEOUT_MS + 1);
+      expect(container.textContent).toContain("Still sending");
+      await act(async () => settleFirst());
+      expect(container.textContent).not.toContain("Still sending");
+
+      const settleSecond = pendingSend();
+      await submit(container);
+      expect(container.textContent).not.toContain("Still sending");
+      await wait(CONTACT_FORM_TIMEOUT_MS - 1);
+      expect(container.textContent).not.toContain("Still sending");
+      await wait(2);
+      expect(container.textContent).toContain("Still sending");
+      // React holds every later transition behind an unfinished one, other tests' included.
+      await act(async () => settleSecond());
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("offers email and booking while a send is taking too long", async () => {
     const { CONTACT_FORM_TIMEOUT_MS } = await import("@/lib/constants");
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });

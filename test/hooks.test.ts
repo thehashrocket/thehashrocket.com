@@ -2,7 +2,9 @@
  * @vitest-environment jsdom
  */
 
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, it, expect, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import { usePrefersReducedMotion, useMediaQuery } from "@/lib/hooks";
 
@@ -24,6 +26,7 @@ function mockMatchMedia(matches: boolean) {
     dispatchEvent: () => false,
     // Helper to simulate a media query change
     triggerChange(newMatches: boolean) {
+      mql.matches = newMatches; // a real list updates before it fires
       const event = { matches: newMatches } as MediaQueryListEvent;
       (listeners.get("change") ?? []).forEach((h) => h(event));
     },
@@ -36,11 +39,17 @@ function mockMatchMedia(matches: boolean) {
 }
 
 describe("usePrefersReducedMotion", () => {
-  it("returns false initially (SSR-safe default)", () => {
-    mockMatchMedia(true); // media query says reduced, but useState starts false
-    const { result } = renderHook(() => usePrefersReducedMotion());
-    // After effect runs it reads the real value from the mock
-    expect(result.current).toBe(true);
+  it("is false in the server render, whatever the browser would say", () => {
+    mockMatchMedia(true);
+    const Probe = () => createElement("i", null, String(usePrefersReducedMotion()));
+    expect(renderToString(createElement(Probe))).toBe("<i>false</i>");
+  });
+
+  it("is already true on the first client render, so no animation frame slips through", () => {
+    mockMatchMedia(true);
+    const seen: boolean[] = [];
+    renderHook(() => seen.push(usePrefersReducedMotion()));
+    expect(seen[0]).toBe(true);
   });
 
   it("returns true when prefers-reduced-motion matches", () => {
