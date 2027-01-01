@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useMemo } from "react";
+import { useRef, useEffect, useMemo, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3, type Group, type Mesh, type MeshBasicMaterial } from "three";
 import { usePrefersReducedMotion } from "@/lib/hooks";
@@ -15,6 +15,20 @@ const TEXT_REFRESH_SECONDS = 0.2;
 /** While scrolling or resizing, re-measure sooner, but at most this often (scroll fires about once a frame). */
 const SCROLL_REFRESH_SECONDS = 0.05;
 
+/** Dots spread at random over a thin shell around the central form. */
+function scatterDots(): [number, number, number][] {
+  return Array.from({ length: 60 }, (_, i) => {
+    const theta = (i / 60) * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = 2.5 + Math.random() * 0.5;
+    return [
+      r * Math.sin(phi) * Math.cos(theta),
+      r * Math.sin(phi) * Math.sin(theta),
+      r * Math.cos(phi),
+    ];
+  });
+}
+
 export function HeroScene({ progress, active }: SceneProps) {
   const meshRef = useRef<Mesh>(null);
   const particlesRef = useRef<Group>(null);
@@ -25,20 +39,8 @@ export function HeroScene({ progress, active }: SceneProps) {
   const { camera, size } = useThree();
   const prefersReduced = usePrefersReducedMotion();
 
-  const particlePositions = useMemo(
-    () =>
-      [...Array(60)].map((_, i) => {
-        const theta = (i / 60) * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        const r = 2.5 + Math.random() * 0.5;
-        return [
-          r * Math.sin(phi) * Math.cos(theta),
-          r * Math.sin(phi) * Math.sin(theta),
-          r * Math.cos(phi),
-        ] as [number, number, number];
-      }),
-    [],
-  );
+  // State, not a memo: rendering has to stay pure, and only a state initializer may be random.
+  const [particlePositions] = useState(scatterDots);
 
   // Text moves on scroll and resize; re-measure within SCROLL_REFRESH_SECONDS instead of waiting out the
   // interval, without measuring on every frame of a long scroll.

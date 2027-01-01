@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import { Canvas } from "@react-three/fiber";
 import { setConsoleFunction, getConsoleFunction } from "three";
 import { SceneRouter } from "../scenes/SceneRouter";
@@ -19,15 +19,14 @@ setConsoleFunction((type, message, ...rest) => {
   }
 });
 
+// WebGL support never changes while the page is open, so there is nothing to subscribe to.
+const noSubscribe = () => () => {};
+
 export default function SceneCanvas() {
-  const [webgl, setWebgl] = useState<boolean | null>(null);
+  const webgl = useSyncExternalStore(noSubscribe, isWebGLSupported, () => false);
   const dimmed = useSceneStore((s) => s.canvasDimmed);
 
-  useEffect(() => {
-    setWebgl(isWebGLSupported());
-  }, []);
-
-  if (webgl === null || !webgl) {
+  if (!webgl) {
     return <StaticFallback />;
   }
 

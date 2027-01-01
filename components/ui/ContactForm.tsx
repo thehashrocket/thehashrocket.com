@@ -109,7 +109,6 @@ export function ContactForm({
   const stepsType = showReceipt ? sentType : projectType;
   const stepsAnnouncement = `Next steps updated for ${stepsType || "your message"}.`;
   const formRef = useRef<HTMLFormElement>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
   const [timedOut, setTimedOut] = useState(false);
 
   // Keyed on state, not state.success, so a second message in a row also resets.
@@ -178,25 +177,14 @@ export function ContactForm({
     }
   }, [state, source]);
 
+  // Each send gets its own clock: when it settles, the cleanup stops the timer and clears
+  // the flag, so the next send never opens with the last one's "Still sending…" notice.
   useEffect(() => {
-    if (isPending) {
-      setTimedOut(false);
-      timeoutRef.current = setTimeout(() => {
-        setTimedOut(true);
-        timeoutRef.current = null;
-      }, CONTACT_FORM_TIMEOUT_MS);
-    } else {
-      setTimedOut(false);
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-        timeoutRef.current = null;
-      }
-    }
+    if (!isPending) return;
+    const timer = setTimeout(() => setTimedOut(true), CONTACT_FORM_TIMEOUT_MS);
     return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-        timeoutRef.current = null;
-      }
+      clearTimeout(timer);
+      setTimedOut(false);
     };
   }, [isPending]);
 

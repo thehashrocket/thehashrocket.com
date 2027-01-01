@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useMemo } from "react";
+import { useRef, useEffect, useMemo, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { BufferAttribute, BufferGeometry, PointsMaterial } from "three";
 import { usePrefersReducedMotion, useMediaQuery } from "@/lib/hooks";
@@ -19,6 +19,13 @@ function easeProgress(p: number): number {
   return Math.pow(p, 0.6);
 }
 
+// 80% scatter radius so particles are visible at progress=0
+function scatterPoints(): Float32Array {
+  const arr = new Float32Array(N * 3);
+  for (let i = 0; i < arr.length; i++) arr[i] = (Math.random() - 0.5) * 2.4;
+  return arr;
+}
+
 export function GrantScene({ progress, active, accent = "#f59e0b" }: SceneProps) {
   const geoRef = useRef<BufferGeometry>(null);
   const matRef = useRef<PointsMaterial>(null);
@@ -27,16 +34,8 @@ export function GrantScene({ progress, active, accent = "#f59e0b" }: SceneProps)
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery("(max-width: 767px)");
 
-  // Start positions: 80% scatter radius so particles are visible at progress=0
-  const startPositions = useMemo(() => {
-    const arr = new Float32Array(N * 3);
-    for (let i = 0; i < N; i++) {
-      arr[i * 3] = (Math.random() - 0.5) * 2.4;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 2.4;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 2.4;
-    }
-    return arr;
-  }, []);
+  // State, not a memo: rendering has to stay pure, and only a state initializer may be random.
+  const [startPositions] = useState(scatterPoints);
 
   const clusterAssignments = useMemo(() => {
     const arr = new Int32Array(N);
@@ -44,7 +43,7 @@ export function GrantScene({ progress, active, accent = "#f59e0b" }: SceneProps)
     return arr;
   }, []);
 
-  // Working copy mutated in-place each frame
+  // The copy the geometry draws. The frame loop moves it through the attribute, never through this name.
   const workingPositions = useMemo(
     () => new Float32Array(startPositions),
     [startPositions],
@@ -62,26 +61,28 @@ export function GrantScene({ progress, active, accent = "#f59e0b" }: SceneProps)
       prevProgress.current = -1;
       return;
     }
-    if (!geoRef.current?.attributes?.position) return;
+    const position = posAttrRef.current;
+    if (!position || !geoRef.current?.attributes?.position) return;
     if (prefersReduced || isMobile) return;
     if (prevProgress.current === progress) return;
 
     prevProgress.current = progress;
     const eased = easeProgress(progress);
+    const moved = position.array;
 
     for (let i = 0; i < N; i++) {
       const cluster = CLUSTERS[clusterAssignments[i]];
-      workingPositions[i * 3] =
+      moved[i * 3] =
         startPositions[i * 3] + (cluster[0] - startPositions[i * 3]) * eased;
-      workingPositions[i * 3 + 1] =
+      moved[i * 3 + 1] =
         startPositions[i * 3 + 1] +
         (cluster[1] - startPositions[i * 3 + 1]) * eased;
-      workingPositions[i * 3 + 2] =
+      moved[i * 3 + 2] =
         startPositions[i * 3 + 2] +
         (cluster[2] - startPositions[i * 3 + 2]) * eased;
     }
 
-    if (posAttrRef.current) posAttrRef.current.needsUpdate = true;
+    position.needsUpdate = true;
   });
 
   if (!active) return null;
