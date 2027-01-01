@@ -60,9 +60,13 @@ resolves postcss to 8.4.31 and sharp to 0.34.5, both of which carry open advisor
 
 Those four are the only overrides left, and each one is load-bearing: `next` still depends
 on a vulnerable postcss, the sharp that `next` pulls in is below the libvips advisory floor,
-`typescript-estree` pins a vulnerable minimatch, and Sentry's bundler plugin pulled a vulnerable
-glob before 11.11. The last two are scoped to those parents. Drop the glob pin once Sentry is
-on 11.11+. Keep the block that small. An override is dead the moment the upstream package
+`typescript-estree` allows a vulnerable minimatch, and Sentry's bundler plugin asks for glob 14,
+which has two advisories fixed only in glob 15. The last two are scoped to those parents.
+
+The glob pin takes Sentry past the major it declares. The Turbopack build is fine with it, but
+the plugin's webpack upload filter calls glob's `Ignore.ignored()` with an object glob 15
+rejects, so don't switch to `next build --webpack` while the pin is there. Drop the pin once
+`@sentry/bundler-plugins` depends on glob 15 itself. Keep the block that small. An override is dead the moment the upstream package
 fixes its own range, and a dead override silently pins the tree to an old resolution.
 To re-audit: delete the `overrides` block from `pnpm-workspace.yaml`, run `pnpm install --lockfile-only`, run
 `pnpm audit`, and put back only what the audit actually flags — then `git checkout` the
