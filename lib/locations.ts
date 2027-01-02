@@ -3,6 +3,8 @@ import { formatCareHours, formatCarePrice, offerLadderText } from "@/lib/offers"
 export interface FAQ {
   question: string;
   answer: string;
+  /** A page on this site that says more, shown under the answer. Not part of the FAQ JSON-LD. */
+  link?: { href: string; label: string };
 }
 
 export interface CaseStudyConnector {

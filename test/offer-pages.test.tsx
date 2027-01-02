@@ -27,6 +27,7 @@ const { caseStudies } = await import("@/lib/case-studies");
 const offers = await import("@/lib/offers");
 const content = await import("@/lib/offer-content");
 const { startWithAiFaqs, startWithAiInboxStory } = await import("@/lib/start-with-ai");
+const { quickbooksFaqs } = await import("@/lib/quickbooks");
 const styles = await import("@/components/ui/styles");
 const SprintPage = (await import("@/app/automation-sprint/page")).default;
 const ReviewPage = (await import("@/app/ai-app-review/page")).default;
@@ -472,6 +473,21 @@ describe("/print-shops", () => {
     for (const price of [offers.formatSprintPrice(), offers.formatUsd(offers.BUILD_PRICE_FLOOR), offers.careTiersText()]) {
       expect(answer).toContain(price);
     }
+  });
+
+  // Value: protects=a print shop on QuickBooks Desktop reads that he works with it, in the words of the page it links;
+  //   fails_when=either version drops out of the answer, the two pages disagree, or the link goes; why_new=the answer named
+  //   only QuickBooks Online (buyer review, 2027-01-02); seam=none; no_claim=that a given shop's file can be connected
+  it("says QuickBooks Online or Desktop, and links the QuickBooks page", () => {
+    const { container } = renderPage(PrintPage);
+    const row = [...container.querySelectorAll("details")].find((d) => /Will it work with QuickBooks\?/.test(d.textContent ?? ""))!;
+    expect(row.textContent).toContain("Yes, Online or Desktop.");
+    expect([...row.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/quickbooks-integration"]);
+    const source = quickbooksFaqs.find((faq) => /Online or Desktop/.test(faq.question))!.answer;
+    expect(source).toMatch(/^Both\./);
+    const fact = "I built the print shop's integration on QuickBooks Desktop, then moved it to QuickBooks Online when the shop switched";
+    expect(source).toContain(fact);
+    expect(row.textContent).toContain(fact);
   });
 
   it("keeps the MIS comparison out of the FAQ JSON-LD and mounts no scene", () => {

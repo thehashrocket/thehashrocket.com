@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { accentLink } from "@/components/ui/styles";
 import type { FAQ } from "@/lib/locations";
 
 export function FAQSection({ faqs }: { faqs: FAQ[] }) {
@@ -21,7 +23,12 @@ export function FAQSection({ faqs }: { faqs: FAQ[] }) {
                   +
                 </span>
               </summary>
-              <p className="pb-5 text-[var(--text-secondary)]">{faq.answer}</p>
+              <p className={`${faq.link ? "pb-2" : "pb-5"} text-[var(--text-secondary)]`}>{faq.answer}</p>
+              {faq.link && (
+                <Link href={faq.link.href} className={`mb-3 ${accentLink}`}>
+                  {faq.link.label} →
+                </Link>
+              )}
             </details>
           ))}
         </div>
