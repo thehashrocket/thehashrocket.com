@@ -79,7 +79,9 @@ export const printShopFaqs: FAQ[] = [
   },
   {
     question: "Will it work with QuickBooks?",
+    // The same facts as the Online or Desktop answer on /quickbooks-integration (lib/quickbooks.ts): change them together.
     answer:
-      "Yes. The print shop portal syncs customers, invoices, and payments with QuickBooks Online in both directions, so nobody re-keys invoices.",
+      "Yes, Online or Desktop. I built the print shop's integration on QuickBooks Desktop, then moved it to QuickBooks Online when the shop switched. Customers, invoices, and payments sync in both directions, so nobody re-keys invoices.",
+    link: { href: "/quickbooks-integration", label: "See how I connect QuickBooks" },
   },
 ];
