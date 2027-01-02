@@ -190,7 +190,7 @@ describe("project type by source", () => {
     expect(projectTypeForSource("ai-app-review")).toBe("AI-built app review");
     expect(projectTypeForSource("automation-sprint")).toBe("Automation sprint");
     expect(projectTypeForSource("start-with-ai")).toBe("Starting with AI");
-    expect(projectTypeForSource("care-plan")).toBe("Ongoing support");
+    expect(projectTypeForSource("care-plan")).toBe("Care plan");
     expect(projectTypeForSource("talks")).toBe("A talk for my group");
     expect(projectTypeForSource(undefined)).toBeUndefined();
     expect(projectTypeForSource("home")).toBeUndefined();
@@ -218,7 +218,7 @@ describe("contact flows by project type", () => {
         return "talk";
       case "New build":
       case "Rescue":
-      case "Ongoing support":
+      case "Care plan":
       case "Not sure":
         return "generic";
       default: {

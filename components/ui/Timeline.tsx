@@ -1,8 +1,10 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useInView } from "motion/react";
 import { Tag } from "@/components/ui/Tag";
+import { accentLink } from "@/components/ui/styles";
 import { useMediaQuery } from "@/lib/hooks";
 import type { CareerEntry } from "@/lib/experience";
 
@@ -23,6 +25,11 @@ function TimelineEntry({
   const dateRange = `${entry.startYear}–${entry.endYear ?? "Present"}`;
   const summary = entry.summary && (
     <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">{entry.summary}</p>
+  );
+  const study = entry.caseStudy && (
+    <Link href={`/work/${entry.caseStudy}`} className={`mt-1 ${accentLink}`}>
+      Read the case study →
+    </Link>
   );
 
   return (
@@ -51,6 +58,7 @@ function TimelineEntry({
               {entry.description}
             </p>
             {summary}
+            {study}
           </>
         ) : (
           <>
@@ -70,6 +78,7 @@ function TimelineEntry({
             </p>
 
             {summary}
+            {study}
 
             {/* Highlights (expanded only) */}
             {tier === "expanded" && entry.highlights.length > 0 && (

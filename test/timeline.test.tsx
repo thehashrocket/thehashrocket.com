@@ -114,7 +114,7 @@ describe("Timeline", () => {
   it.each([
     ["desktop", false],
     ["phone", true],
-  ])("shows an older entry's summary on %s", (_size, isPhone) => {
+  ])("shows an older entry's summary and case study link on %s", (_size, isPhone) => {
     const original = window.matchMedia;
     window.matchMedia = ((query: string) => ({ ...original(query), matches: isPhone })) as typeof window.matchMedia;
     try {
@@ -125,9 +125,12 @@ describe("Timeline", () => {
         endYear: startYear + 2,
         highlights: [`Highlight ${startYear}`],
         summary: `Summary ${startYear}`,
+        caseStudy: `study-${startYear}`,
       }));
       render(<Timeline entries={older} />);
       for (const { summary } of older) expect(screen.getByText(summary)).toBeInTheDocument();
+      const links = screen.getAllByRole("link", { name: /Read the case study/ });
+      expect(links.map((link) => link.getAttribute("href"))).toEqual(older.map(({ caseStudy }) => `/work/${caseStudy}`));
       expect(screen.queryByText("Highlight 2012")).toBeNull();
     } finally {
       window.matchMedia = original;

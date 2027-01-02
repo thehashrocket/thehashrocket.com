@@ -34,7 +34,8 @@ const { caseStudies, caseStudySlugs } = await import("@/lib/case-studies");
 const offers = await import("@/lib/offers");
 const { SCORECARD_QUESTIONS, scorecardOrigin } = await import("@/lib/scorecard");
 const { normalizeSource } = await import("@/lib/sources");
-const { startWithAiFaqs, startWithAiInboxStory, startWithAiStory } = await import("@/lib/start-with-ai");
+const { startWithAiFaqs, startWithAiInboxStory, startWithAiRunningCost, startWithAiStory } = await import("@/lib/start-with-ai");
+const { AGENCY_SERVER_MONTHLY, paragraphText, posts } = await import("@/lib/posts");
 
 const hrefs = (el: Element) => [...el.querySelectorAll("a")].map((a) => a.getAttribute("href"));
 
@@ -92,6 +93,20 @@ describe("/start-with-ai", () => {
     expect(before).toContain("my own product");
     expect(after).toContain("No reply went out until I approved it.");
     expect(hrefs(container)).toContain("/work/volunteerready");
+  });
+
+  // Value: protects=an owner gets one real running cost that matches the post it links, and isn't told it's the whole bill;
+  //   fails_when=the figure drifts from the post, the link goes, or the line on what it leaves out goes; why_new=the page said
+  //   tools are billed to the client and gave no figure (buyer review, 2027-01-01); seam=next/link mocked; no_claim=what
+  //   another business would pay
+  it("gives a real monthly running cost, what it leaves out and the post behind it", () => {
+    const { container } = render(<StartWithAiPage />);
+    expect(container.textContent).toContain(startWithAiRunningCost);
+    const post = posts["four-dashboards-one-question"].body.map(paragraphText).join(" ");
+    expect(post).toContain(`about ${AGENCY_SERVER_MONTHLY} a month`);
+    expect(startWithAiRunningCost).toContain(`about ${AGENCY_SERVER_MONTHLY} a month`);
+    expect(startWithAiRunningCost).toContain("It doesn't cover the separate database");
+    expect(hrefs(container)).toContain("/writing/four-dashboards-one-question");
   });
 });
 
