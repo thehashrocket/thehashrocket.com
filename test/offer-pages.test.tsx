@@ -226,11 +226,31 @@ describe("/automation-sprint", () => {
     expect(container.querySelector("ol")!.textContent).toContain("The second half of the price is due the day it passes.");
     expect(content.sprintTerms.join(" ")).toContain("If it misses, the second half waits until it passes.");
     expect(text).not.toMatch(/half on the day it goes live/);
+    // What happens if it never passes (owner decision, 2027-01-02): in the terms, the example scope and the FAQ below.
+    expect(content.sprintTerms).toContain(offers.SPRINT_NEVER_PASSES_TEXT);
+    expect(container.querySelector('[data-testid="sample-scope"]')!.textContent).toContain(offers.SPRINT_NEVER_PASSES_TEXT);
     const faq = jsonLd(container).find((b) => b["@type"] === "FAQPage");
     const answer = faq.mainEntity.find((q: { name: string }) => /When do I pay/.test(q.name)).acceptedAnswer.text;
     expect(answer).toMatch(/^Half to start, and half on the day the result passes the success metric in your scope\./);
     expect(answer).toContain("If it misses, the second half waits until it passes.");
+    expect(answer).toContain(offers.SPRINT_NEVER_PASSES_TEXT);
     expect(answer).toContain("14 days of free fixes still apply");
+  });
+
+  // Value: protects=a buyer sees an example scope, labeled as made up, whose metric can be checked on the day the second
+  //   payment depends on; fails_when=the label goes, a row drops out, or its price, weeks or payment drift from the terms;
+  //   why_new=the page never showed a success metric (buyer review, 2027-01-01); seam=none; no_claim=what a real scope says
+  it("shows an example scope with a metric that can be checked on handoff day", () => {
+    const { container, text } = renderPage(SprintPage);
+    expect(text).toContain("I made this job up to show you what you'd be signing. It isn't a client's project.");
+    const scope = container.querySelector('[data-testid="sample-scope"]')!;
+    expect(scope.querySelectorAll("dt")).toHaveLength(content.sampleScope.length);
+    const row = (label: string) => [...scope.querySelectorAll("dt")].find((dt) => dt.textContent === label)!.nextElementSibling!.textContent;
+    expect(row("Success metric")).toMatch(/^On handoff day, 20 complete orders/);
+    expect(row("Price")).toContain(offers.formatSprintPrice());
+    expect(row("Price")).toContain("Half to start, and half on the day all 20 orders pass.");
+    expect(row("Time")).toContain(`${offers.SPRINT_WEEKS} weeks`);
+    expect(row("After handoff")).toContain("For 14 days");
   });
 
   // Value: protects=every sprint example links the case study that backs it (claims rule);

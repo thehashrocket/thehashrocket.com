@@ -24,6 +24,7 @@ import {
   startWithAiFaqs,
   startWithAiHero,
   startWithAiInboxStory,
+  startWithAiRunningCost,
   startWithAiSteps,
   startWithAiStory,
   startingPoints,
@@ -185,6 +186,15 @@ export default function StartWithAiPage() {
               See the care plan →
             </Link>
           </div>
+          <h3 className="mt-16 font-display text-2xl font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+            What the tools cost to run
+          </h3>
+          <p className="mt-4 max-w-[720px] text-lg leading-relaxed text-[var(--text-secondary)]">
+            {startWithAiRunningCost}
+          </p>
+          <Link href="/writing/four-dashboards-one-question" className={`mt-4 ${accentLink}`}>
+            Read how the agency&apos;s setup works →
+          </Link>
         </div>
       </section>
 

@@ -6,7 +6,7 @@ export const PROJECT_TYPES = [
   "Starting with AI",
   "Rescue",
   "AI-built app review",
-  "Ongoing support",
+  "Care plan",
   "A talk for my group",
   "Not sure",
 ] as const;
@@ -24,7 +24,7 @@ export const SPRINT_PROJECT_TYPE = "Automation sprint" satisfies ProjectType;
 export const AI_PROJECT_TYPE = "Starting with AI" satisfies ProjectType;
 export const REVIEW_PROJECT_TYPE = "AI-built app review" satisfies ProjectType;
 export const TALK_PROJECT_TYPE = "A talk for my group" satisfies ProjectType;
-export const CARE_PROJECT_TYPE = "Ongoing support" satisfies ProjectType;
+export const CARE_PROJECT_TYPE = "Care plan" satisfies ProjectType;
 
 /** Preselects the form's project type for visitors arriving from an offer page. Still editable. */
 export const PROJECT_TYPE_BY_SOURCE = {
@@ -58,7 +58,7 @@ export const FLOW_BY_PROJECT_TYPE = {
   "Starting with AI": "ai",
   Rescue: "generic",
   "AI-built app review": "review",
-  "Ongoing support": "generic",
+  "Care plan": "generic",
   "A talk for my group": "talk",
   "Not sure": "generic",
 } as const satisfies Record<ProjectType, FlowKind>;

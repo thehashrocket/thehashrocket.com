@@ -18,10 +18,13 @@ import {
   REVIEW_PRICE,
   REVIEW_TURNAROUND,
   SPRINT_MAX_SYSTEMS,
+  SPRINT_NEVER_PASSES_TEXT,
   SPRINT_PRICE_MAX,
   SPRINT_PRICE_MIN,
+  SPRINT_WEEKS,
   formatReviewPrice,
   formatSingleCarePrice,
+  formatSprintPrice,
   formatUsd,
 } from "@/lib/offers";
 import { OFFICE_HOURS } from "@/lib/site";
@@ -162,6 +165,53 @@ export const sprintSteps = [
   "For the first two weeks after handoff it runs next to the old way, and the person who owns the process compares the two before the old way goes away.",
 ];
 
+/**
+ * A made-up scope for the sprint page, so a buyer can see what they'd sign (buyer review, 2027-01-01). Always labeled as an
+ * example, never a client's job or a result. Its metric has to be one both sides can check on handoff day, because the
+ * second payment waits for it. Its terms repeat sprintTerms and sprintSteps: change them together.
+ */
+export const sampleScopeIntro =
+  "I made this job up to show you what you'd be signing. It isn't a client's project. The success metric is something we can check together on handoff day, because the second half of the price waits for it.";
+
+export const sampleScope: { label: string; body: string }[] = [
+  {
+    label: "The one process",
+    body: "Orders from the website get typed into QuickBooks by hand. After the sprint, they go in on their own. An order with something missing goes to a person instead of being guessed at.",
+  },
+  {
+    label: "Systems it touches",
+    body: "Two: the website's order form and QuickBooks Online.",
+  },
+  {
+    label: "Success metric",
+    body: "On handoff day, 20 complete orders that nobody has typed in yet go through it. All 20 show up in QuickBooks once, with the right customer, items and total.",
+  },
+  {
+    label: "Not included",
+    body: "Refunds, and cleaning up old orders or duplicate customers already in QuickBooks. Those would be quoted separately.",
+  },
+  {
+    label: "Needed from you",
+    body: "Access to both systems on the start date, and the person who types in the orders today to answer questions.",
+  },
+  {
+    label: "AI and customer data",
+    body: "This job doesn't need AI. If yours does, this part says which data it needs, where it goes and what stays out.",
+  },
+  {
+    label: "Time",
+    body: `${SPRINT_WEEKS} weeks, starting when we've both signed and access works.`,
+  },
+  {
+    label: "Price",
+    body: `One fixed amount in the ${formatSprintPrice()} range, written here before you sign. Half to start, and half on the day all 20 orders pass. ${SPRINT_NEVER_PASSES_TEXT}`,
+  },
+  {
+    label: "After handoff",
+    body: "For 14 days it runs next to the old way, and anything that misses the success metric is fixed at no charge.",
+  },
+];
+
 export const sprintPrerequisites = [
   "Access to every system the process touches, ready on the start date.",
   "One person on your side who owns the process and can answer questions within a day or two.",
@@ -174,6 +224,7 @@ export const sprintPrerequisites = [
 export const sprintTerms = [
   "The clock starts when the one-page scope is signed and access works.",
   "You pay half the price to start and half on the day the result passes the success metric. We check that on handoff day, the day it goes live. If it misses, the second half waits until it passes.",
+  SPRINT_NEVER_PASSES_TEXT,
   "Third-party subscriptions are yours and billed to you directly.",
   "If the process changes mid-sprint, the change gets its own scope. Nothing expands quietly.",
   "Cleaning up data beyond what the process needs is quoted separately.",
@@ -191,8 +242,7 @@ export const sprintFaqs: FAQ[] = [
   },
   {
     question: "When do I pay for a sprint?",
-    answer:
-      "Half to start, and half on the day the result passes the success metric in your scope. We check that together on handoff day, the day it goes live. If it misses, the second half waits until it passes. The price is fixed in the one-page scope, so you know both amounts before work starts. The 14 days of free fixes still apply after you've paid the second half.",
+    answer: `Half to start, and half on the day the result passes the success metric in your scope. We check that together on handoff day, the day it goes live. If it misses, the second half waits until it passes. ${SPRINT_NEVER_PASSES_TEXT} The price is fixed in the one-page scope, so you know both amounts before work starts. The 14 days of free fixes still apply after you've paid the second half.`,
   },
   {
     question: "Who owns the code and the logins, and what if you're away?",

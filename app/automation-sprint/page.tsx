@@ -21,6 +21,8 @@ import {
 } from "@/components/ui/styles";
 import { caseStudies } from "@/lib/case-studies";
 import {
+  sampleScope,
+  sampleScopeIntro,
   sprintExamples,
   sprintExclusion,
   sprintFaqs,
@@ -148,6 +150,29 @@ export default function AutomationSprintPage() {
         <div className="mx-auto max-w-[1280px]">
           <h2 className={sectionHeading}>How it works</h2>
           <NumberedSteps steps={sprintSteps} />
+        </div>
+      </section>
+
+      {/* What the client signs in step 2, on a made-up job */}
+      <section className={section}>
+        <div className="mx-auto max-w-[1280px]">
+          <p className={eyebrow}>Example</p>
+          <h2 className={sectionHeading}>What a one-page scope looks like</h2>
+          <p className="mt-6 max-w-[720px] text-lg leading-relaxed text-[var(--text-secondary)]">{sampleScopeIntro}</p>
+          <dl
+            data-testid="sample-scope"
+            className="mt-10 max-w-[960px] rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-6 md:px-8"
+          >
+            {sampleScope.map((row) => (
+              <div
+                key={row.label}
+                className="grid gap-2 border-t border-[var(--border)] py-5 first:border-t-0 md:grid-cols-[1fr_3fr] md:gap-8"
+              >
+                <dt className="font-display text-lg font-semibold text-[var(--text-primary)]">{row.label}</dt>
+                <dd className="leading-relaxed text-[var(--text-secondary)]">{row.body}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

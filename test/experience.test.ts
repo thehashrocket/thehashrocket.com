@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { caseStudies } from "../lib/case-studies";
 import { careerEntries, coreStack, domains } from "../lib/experience";
 import { locationSlugs } from "../lib/locations";
 
@@ -39,6 +40,20 @@ describe("experience", () => {
         expect(locationSlugs).toContain(entry.locationSlug);
       }
     }
+  });
+
+  // Value: protects=the job where he built the $200M+ warehouse system says so and links the study, at every size;
+  //   fails_when=the claim moves back to the highlights (hidden on older jobs), the slug stops matching a study, or the figure
+  //   leaves the study; why_new=the claim sat in highlights the page never showed (buyer review, 2027-01-01); seam=none;
+  //   no_claim=the figure itself, which Jason confirmed
+  it("names the warehouse system in the 2018 job's summary and links its case study", () => {
+    for (const entry of careerEntries) {
+      if (entry.caseStudy) expect(caseStudies[entry.caseStudy], entry.description).toBeDefined();
+    }
+    const job = careerEntries.find((entry) => entry.startYear === 2018)!;
+    expect(job.summary).toMatch(/^Built a warehouse management system that handles \$200M\+ a year/);
+    expect(job.caseStudy).toBe("pharma-wms");
+    expect(caseStudies["pharma-wms"].results.join()).toContain("$200M+");
   });
 
   it("core stack stays short enough to read as a choice", () => {

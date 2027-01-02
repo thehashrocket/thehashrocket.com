@@ -40,8 +40,8 @@ const CAMP_FIRE = "https://www.fire.ca.gov/our-impact/remembering-the-camp-fire"
 
 // What the agency's self-hosted automation server cost to run each month. A
 // hosting cost from a client story, not something Jason sells, so it lives
-// here and not in lib/offers.ts.
-const AGENCY_SERVER_MONTHLY = formatUsd(40);
+// here and not in lib/offers.ts. /start-with-ai quotes it too.
+export const AGENCY_SERVER_MONTHLY = formatUsd(40);
 
 const N8N_FORUM_TOPIC =
   "https://community.n8n.io/t/multi-worker-queue-mode-on-n8n-3-6-5-how-are-you-alerting-when-1-of-2-workers-ooms-exit-137-while-healthz-and-canaries-stay-green/339657";

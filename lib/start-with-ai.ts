@@ -6,6 +6,7 @@
 // 2026-12-22: it claims how fast a reply reached him, never a customer won or hours saved, and it
 // names nobody. Don't add a client result here without a case study behind it.
 import type { FAQ } from "@/lib/locations";
+import { AGENCY_SERVER_MONTHLY } from "@/lib/posts";
 import { REVIEW_TURNAROUND, SPRINT_WEEKS, careTiersText, formatReviewPrice, formatSprintPrice } from "@/lib/offers";
 
 export const START_WITH_AI_SOURCE = "start-with-ai";
@@ -98,6 +99,12 @@ export const startWithAiSteps = [
   "For the first two weeks it runs next to the old way, and the person who owns the job compares the two.",
   `The care plan keeps it running after that and watches for bad or missing data, month to month: ${careTiersText()}.`,
 ];
+
+/**
+ * A real running cost, from "Four dashboards, one question" (lib/posts.ts): change them together. The figure is the server
+ * alone. The model runs on that server, so it covers the AI, but not the data warehouse (a separate service) or upkeep.
+ */
+export const startWithAiRunningCost = `The tools are billed to you directly, apart from my price, and the amount depends on what you run. Here's one real figure: a marketing agency I worked with pays about ${AGENCY_SERVER_MONTHLY} a month for the server that runs its automations and its AI model. The AI runs on that same server, so the figure covers it. It doesn't cover the separate database that holds the agency's data, or someone's time to look after the server. If your job uses a paid AI service instead, that service sends its own bill.`;
 
 export const startWithAiFaqs: FAQ[] = [
   {

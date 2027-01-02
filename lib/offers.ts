@@ -26,6 +26,9 @@ export const SPRINT_WEEKS = "2–3";
 /** Sprints taken per month; null hides the line. Revisit with real hours (TODOS.md, 90-day read). */
 export const SPRINT_MONTHLY_CAP: number | null = 1;
 export const SPRINT_MAX_SYSTEMS = 3;
+/** What a client owes when a sprint's result never passes its success metric (owner decision, 2027-01-02). */
+export const SPRINT_NEVER_PASSES_TEXT =
+  "If the result never passes, you don't owe the second half, and you keep everything I built. The first half stays paid, for the work done.";
 
 /**
  * Care plan: two tiers by how many sites, apps and automations it covers (#89). One is CARE_PLAN_MIN
